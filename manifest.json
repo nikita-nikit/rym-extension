@@ -4,6 +4,13 @@
     "version": "1.0",
     "description": "A modern redesign of RateYourMusic's UI.",
     "permissions": ["activeTab", "scripting"],
+    "host_permissions": [
+      "*://rateyourmusic.com/*",
+      "*://*.rateyourmusic.com/*"
+    ],
+    "background": {
+      "service_worker": "src/background.js"
+    },
       "content_scripts": [
     {
       "matches": ["*://*.rateyourmusic.com/*"],
@@ -18,10 +25,12 @@
         "src/cleanup.js",
         "src/release.js",
         "src/globe.js",
+        "src/visual-collection.js",
+        "src/visual-overlay.js",
         "src/theme-controller.js",
         "src/main.js"
       ],
-      "css": ["styles/themes.css", "styles/rym-elements.css", "styles/header.css", "styles/search.css", "styles/listening.css", "styles/profile.css", "styles/body.css", "styles/musicmap.css", "styles/ratings-polish.css", "styles/release.css", "styles/release-navigation.css", "styles/release-tracklist.css", "styles/release-comments.css"]
+      "css": ["styles/themes.css", "styles/rym-elements.css", "styles/header.css", "styles/search.css", "styles/listening.css", "styles/profile.css", "styles/body.css", "styles/musicmap.css", "styles/ratings-polish.css", "styles/release.css", "styles/release-navigation.css", "styles/release-tracklist.css", "styles/release-comments.css", "styles/visual-collection.css"]
     }
   ],
   "web_accessible_resources": [

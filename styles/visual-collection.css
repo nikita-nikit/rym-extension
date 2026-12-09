@@ -1,0 +1,268 @@
+/* Collection visual overlay. Dark glass, ice-blue accent, same system type as the cover planet. */
+
+html body .rym-vc-launch,
+html body .rym-vc-overlay,
+html body .rym-vc-challenge-fallback {
+  --rym-vc-bg: #12161c;
+  --rym-vc-bg-raise: #1a2028;
+  --rym-vc-ink: #f4f7f8;
+  --rym-vc-muted: rgba(244, 247, 248, 0.68);
+  --rym-vc-line: rgba(102, 193, 238, 0.4);
+  --rym-vc-accent: #66c1ee;
+  --rym-vc-danger: #ff8d7a;
+  --rym-vc-radius: 12px;
+  --rym-vc-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+html.rym-vc-open,
+html.rym-vc-open body {
+  overflow: hidden !important;
+}
+
+html body .rym-vc-launch {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  border: 1px solid var(--rym-vc-line) !important;
+  border-radius: 999px !important;
+  background: var(--rym-vc-bg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  color: var(--rym-vc-ink) !important;
+  font-family: var(--rym-vc-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+}
+
+html body .rym-vc-launch:hover {
+  border-color: var(--rym-vc-accent) !important;
+  color: var(--rym-vc-accent) !important;
+}
+
+html body .rym-vc-launch:focus-visible,
+html body .rym-vc-overlay button:focus-visible {
+  outline: 2px solid var(--rym-vc-accent) !important;
+  outline-offset: 3px !important;
+}
+
+html body .rym-vc-launch:active {
+  transform: translateY(1px) !important;
+}
+
+html.rym-vc-open .rym-vc-launch {
+  visibility: hidden !important;
+}
+
+html body .rym-vc-overlay {
+  position: fixed !important;
+  z-index: 2147483001 !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+  padding: 20px 24px 24px !important;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(102, 193, 238, 0.14), transparent 32%),
+    var(--rym-vc-bg) !important;
+  color: var(--rym-vc-ink) !important;
+  font-family: var(--rym-vc-font) !important;
+}
+
+html body .rym-vc-bar {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+html body .rym-vc-kicker,
+html body .rym-vc-title,
+html body .rym-vc-status,
+html body .rym-vc-count,
+html body .rym-vc-note,
+html body .rym-vc-sample {
+  margin: 0 !important;
+  font-family: var(--rym-vc-font) !important;
+}
+
+html body .rym-vc-kicker {
+  color: var(--rym-vc-accent) !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+}
+
+html body .rym-vc-title {
+  color: var(--rym-vc-ink) !important;
+  font-size: clamp(1.4rem, 2vw, 1.8rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+}
+
+html body .rym-vc-actions {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+html body .rym-vc-overlay button {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--rym-vc-line) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--rym-vc-ink) !important;
+  font-family: var(--rym-vc-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+}
+
+html body .rym-vc-overlay button:hover:not(:disabled) {
+  border-color: var(--rym-vc-accent) !important;
+  color: var(--rym-vc-accent) !important;
+}
+
+html body .rym-vc-overlay button:disabled {
+  opacity: 0.45 !important;
+  cursor: default !important;
+}
+
+html body .rym-vc-close {
+  background: var(--rym-vc-bg-raise) !important;
+}
+
+html body .rym-vc-status {
+  min-height: 1.4em !important;
+  color: var(--rym-vc-muted) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+html body .rym-vc-status.is-error {
+  color: var(--rym-vc-danger) !important;
+}
+
+html body .rym-vc-meter {
+  height: 2px !important;
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  background: rgba(244, 247, 248, 0.12) !important;
+}
+
+html body .rym-vc-meter span {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--rym-vc-accent) !important;
+  transform: scaleX(var(--rym-vc-progress, 0)) !important;
+  transform-origin: left center !important;
+  transition: transform 0.25s ease !important;
+}
+
+html body .rym-vc-challenge[hidden] {
+  display: none !important;
+}
+
+html body .rym-vc-challenge:not([hidden]) {
+  overflow: hidden !important;
+  border: 1px solid var(--rym-vc-line) !important;
+  border-radius: var(--rym-vc-radius) !important;
+  background: #000 !important;
+}
+
+html body .rym-vc-frame.is-visible {
+  display: block !important;
+  width: 100% !important;
+  height: min(420px, 50vh) !important;
+  border: 0 !important;
+  background: #fff !important;
+}
+
+html body .rym-vc-stage {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding-top: 12px !important;
+}
+
+html body .rym-vc-count {
+  color: var(--rym-vc-ink) !important;
+  font-size: clamp(1.25rem, 2vw, 1.7rem) !important;
+  font-weight: 560 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.2 !important;
+}
+
+html body .rym-vc-note {
+  max-width: 62ch !important;
+  color: var(--rym-vc-muted) !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+html body .rym-vc-sample {
+  padding: 0 0 0 1.2rem !important;
+  color: var(--rym-vc-muted) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+html body .rym-vc-sample li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body .rym-vc-challenge-fallback {
+  position: fixed !important;
+  z-index: 2147483002 !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  width: min(480px, calc(100vw - 32px)) !important;
+  padding: 12px !important;
+  border: 1px solid var(--rym-vc-line) !important;
+  border-radius: var(--rym-vc-radius) !important;
+  background: var(--rym-vc-bg) !important;
+  color: var(--rym-vc-ink) !important;
+  font-family: var(--rym-vc-font) !important;
+}
+
+html body .rym-vc-challenge-fallback p {
+  margin: 0 0 8px !important;
+  color: var(--rym-vc-ink) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .rym-vc-meter span {
+    transition: none !important;
+  }
+
+  html body .rym-vc-launch:active {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html body .rym-vc-overlay {
+    padding: 16px !important;
+  }
+
+  html body .rym-vc-bar {
+    flex-direction: column !important;
+  }
+}

@@ -50,6 +50,9 @@ function initializeRYMExtension() {
     // Release page improvements
     moveTracklistTotalToHeader();
     setupReleasePageObserver();
+    if (typeof mountVisualCollectionOverlay === 'function') {
+      mountVisualCollectionOverlay();
+    }
     
     // Remove empty spacer rows detected on profile pages
     removeEmptySpacerRows();
