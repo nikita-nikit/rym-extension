@@ -1,5 +1,5 @@
 // Collection visual pages: read every cover, cache the set in IndexedDB,
-// and hand it to the fullscreen overlay. The 3D scene is a later step.
+// and hand it to the fullscreen overlay. Thumbnails live in the same database.
 //
 // If RateYourMusic changes the grid, edit the selectors below and nowhere else.
 
@@ -7,9 +7,14 @@ const VISUAL_COLLECTION = {
   // One request a second. RYM sits behind a verification check that gets
   // stricter when pages are opened in a burst.
   requestIntervalMs: 1000,
+  // The visual view only uses the first pages. A full history is slow, and
+  // a long burst of image requests is what gets RateYourMusic to start failing them.
+  coverLimit: 2000,
   dbName: 'rym-ext-visual-collection',
-  dbVersion: 1,
+  dbVersion: 2,
   storeName: 'collections',
+  // 128px JPEGs, keyed by image URL. Packed into atlases when the view opens.
+  thumbStoreName: 'thumbnails',
   // Cover images are protocol-relative URLs on this host. The thumbnail
   // step needs a host permission for it; page HTML does not.
   imageHost: 'cdn.sonemic.net',
@@ -431,6 +436,9 @@ function openVisualDatabase() {
       if (!db.objectStoreNames.contains(VISUAL_COLLECTION.storeName)) {
         db.createObjectStore(VISUAL_COLLECTION.storeName, { keyPath: 'key' });
       }
+      if (!db.objectStoreNames.contains(VISUAL_COLLECTION.thumbStoreName)) {
+        db.createObjectStore(VISUAL_COLLECTION.thumbStoreName, { keyPath: 'src' });
+      }
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => {
@@ -556,14 +564,38 @@ function markRecordComplete(record) {
   record.complete = record.pageCount > 0;
 }
 
-function duplicatePathCount(covers) {
-  const seen = new Set();
-  let dupes = 0;
+// Keep the first time a release or an image file appears. Later copies are
+// the same album listed twice, or a reissue using the exact same artwork.
+function uniqueCovers(covers) {
+  const seenPaths = new Set();
+  const seenSrcs = new Set();
+  const unique = [];
+  let repeatedReleases = 0;
+  let repeatedArt = 0;
   covers.forEach((cover) => {
-    if (seen.has(cover.path)) dupes += 1;
-    else seen.add(cover.path);
+    const path = cover.path || cover.href || '';
+    const src = cover.src || '';
+    if (path && seenPaths.has(path)) {
+      repeatedReleases += 1;
+      return;
+    }
+    if (src && seenSrcs.has(src)) {
+      repeatedArt += 1;
+      return;
+    }
+    if (path) seenPaths.add(path);
+    if (src) seenSrcs.add(src);
+    unique.push({
+      href: cover.href,
+      path: cover.path,
+      src: cover.src,
+      title: cover.title || '',
+      artist: cover.artist || '',
+      page: cover.page,
+      order: unique.length
+    });
   });
-  return dupes;
+  return { covers: unique, repeatedReleases, repeatedArt };
 }
 
 // New ratings are prepended, so page 1 grows and everything else shifts.
@@ -750,14 +782,19 @@ async function collectVisualCollectionNow(options) {
     }
 
     let page = 1;
+    const coverLimit = VISUAL_COLLECTION.coverLimit;
     while (page <= record.pageCount) {
+      const size = record.pageSize || domCovers.length || 1;
+      const gathered = uniqueCovers(flattenPages(record.pages, record.pageCount)).covers.length;
+      if (gathered >= coverLimit) break;
       throwIfAborted(signal);
       if (!pageList(record, page)) {
+        const pagesNeeded = Math.min(record.pageCount, Math.ceil(coverLimit / size));
         reportVisualProgress(options, {
           phase: 'page',
-          message: `Fetching page ${page} of ${record.pageCount}…`,
+          message: `Fetching page ${page} of ${pagesNeeded}…`,
           page,
-          pageCount: record.pageCount,
+          pageCount: pagesNeeded,
           fetched
         });
         const loaded = await loadCollectionPage(context, page, options);
@@ -785,7 +822,9 @@ async function collectVisualCollectionNow(options) {
     }
     if (!wrote) visualLog('showing covers without a saved cache');
 
-    const covers = flattenPages(record.pages, record.pageCount);
+    const deduped = uniqueCovers(flattenPages(record.pages, record.pageCount));
+    const available = deduped.covers;
+    const covers = available.slice(0, VISUAL_COLLECTION.coverLimit);
     let mode = 'fetch';
     if (options.refresh) mode = 'refresh';
     else if (prepended) mode = 'prepend';
@@ -800,11 +839,15 @@ async function collectVisualCollectionNow(options) {
       pageCount: record.pageCount,
       pageSize: record.pageSize,
       covers,
+      totalCovers: available.length,
+      limited: available.length > covers.length,
       fetched,
       fromCache: fetched === 0,
       mode,
       complete: record.complete,
-      duplicates: duplicatePathCount(covers)
+      duplicates: deduped.repeatedReleases + deduped.repeatedArt,
+      repeatedReleases: deduped.repeatedReleases,
+      repeatedArt: deduped.repeatedArt
     };
 
     visualLog('ready', {

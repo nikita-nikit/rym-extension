@@ -6,7 +6,8 @@
     "permissions": ["activeTab", "scripting"],
     "host_permissions": [
       "*://rateyourmusic.com/*",
-      "*://*.rateyourmusic.com/*"
+      "*://*.rateyourmusic.com/*",
+      "*://cdn.sonemic.net/*"
     ],
     "background": {
       "service_worker": "src/background.js"
@@ -26,6 +27,9 @@
         "src/release.js",
         "src/globe.js",
         "src/visual-collection.js",
+        "src/visual-layouts.js",
+        "src/visual-atlases.js",
+        "src/visual-scene.js",
         "src/visual-overlay.js",
         "src/theme-controller.js",
         "src/main.js"

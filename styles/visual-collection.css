@@ -65,9 +65,9 @@ html body .rym-vc-overlay {
   inset: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 12px !important;
+  gap: 8px !important;
   box-sizing: border-box !important;
-  padding: 20px 24px 24px !important;
+  padding: 10px 16px 12px !important;
   background:
     radial-gradient(circle at 18% 0%, rgba(102, 193, 238, 0.14), transparent 32%),
     var(--rym-vc-bg) !important;
@@ -77,17 +77,24 @@ html body .rym-vc-overlay {
 
 html body .rym-vc-bar {
   display: flex !important;
-  align-items: flex-start !important;
+  align-items: center !important;
   justify-content: space-between !important;
-  gap: 16px !important;
+  gap: 12px !important;
+}
+
+html body .rym-vc-heading {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  min-width: 0 !important;
 }
 
 html body .rym-vc-kicker,
 html body .rym-vc-title,
 html body .rym-vc-status,
 html body .rym-vc-count,
-html body .rym-vc-note,
-html body .rym-vc-sample {
+html body .rym-vc-note {
   margin: 0 !important;
   font-family: var(--rym-vc-font) !important;
 }
@@ -103,10 +110,10 @@ html body .rym-vc-kicker {
 
 html body .rym-vc-title {
   color: var(--rym-vc-ink) !important;
-  font-size: clamp(1.4rem, 2vw, 1.8rem) !important;
+  font-size: 1.05rem !important;
   font-weight: 600 !important;
-  letter-spacing: -0.03em !important;
-  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.2 !important;
 }
 
 html body .rym-vc-actions {
@@ -116,13 +123,13 @@ html body .rym-vc-actions {
 
 html body .rym-vc-overlay button {
   margin: 0 !important;
-  padding: 8px 14px !important;
+  padding: 5px 10px !important;
   border: 1px solid var(--rym-vc-line) !important;
-  border-radius: 999px !important;
+  border-radius: 3px !important;
   background: transparent !important;
   color: var(--rym-vc-ink) !important;
   font-family: var(--rym-vc-font) !important;
-  font-size: 13px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   cursor: pointer !important;
@@ -143,10 +150,10 @@ html body .rym-vc-close {
 }
 
 html body .rym-vc-status {
-  min-height: 1.4em !important;
+  min-height: 0 !important;
   color: var(--rym-vc-muted) !important;
-  font-size: 14px !important;
-  line-height: 1.4 !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
 }
 
 html body .rym-vc-status.is-error {
@@ -192,19 +199,19 @@ html body .rym-vc-frame.is-visible {
 html body .rym-vc-stage {
   flex: 1 1 auto !important;
   min-height: 0 !important;
-  overflow: auto !important;
+  overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 12px !important;
-  padding-top: 12px !important;
+  gap: 6px !important;
+  padding-top: 4px !important;
 }
 
 html body .rym-vc-count {
-  color: var(--rym-vc-ink) !important;
-  font-size: clamp(1.25rem, 2vw, 1.7rem) !important;
+  color: var(--rym-vc-muted) !important;
+  font-size: 12px !important;
   font-weight: 560 !important;
-  letter-spacing: -0.03em !important;
-  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3 !important;
 }
 
 html body .rym-vc-note {
@@ -214,16 +221,70 @@ html body .rym-vc-note {
   line-height: 1.5 !important;
 }
 
-html body .rym-vc-sample {
-  padding: 0 0 0 1.2rem !important;
-  color: var(--rym-vc-muted) !important;
-  font-size: 14px !important;
-  line-height: 1.55 !important;
+html body .rym-vc-note[hidden],
+html body .rym-vc-view[hidden] {
+  display: none !important;
 }
 
-html body .rym-vc-sample li {
+html body .rym-vc-view {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  position: relative !important;
+}
+
+html body .rym-vc-view canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none !important;
+  cursor: grab !important;
+}
+
+html body .rym-vc-view canvas.is-dragging {
+  cursor: grabbing !important;
+}
+
+html body .rym-vc-layouts {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html body .rym-vc-layouts[hidden] {
+  display: none !important;
+}
+
+html body .rym-vc-overlay button.rym-vc-layout.is-active {
+  border-color: var(--rym-vc-accent) !important;
+  background: rgba(102, 193, 238, 0.14) !important;
+  color: var(--rym-vc-accent) !important;
+}
+
+html body .rym-vc-caption {
+  position: absolute !important;
+  z-index: 2 !important;
+  left: 50% !important;
+  bottom: 16px !important;
+  max-width: min(42rem, calc(100% - 32px)) !important;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 8px 14px !important;
+  border: 1px solid var(--rym-vc-line) !important;
+  border-radius: 999px !important;
+  background: rgba(18, 22, 28, 0.88) !important;
+  color: var(--rym-vc-ink) !important;
+  font-family: var(--rym-vc-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) !important;
+}
+
+html body .rym-vc-caption[hidden] {
+  display: none !important;
 }
 
 html body .rym-vc-challenge-fallback {

@@ -1,5 +1,5 @@
-// Fullscreen shell for the collection visual. This step shows gather progress.
-// The three.js canvas replaces .rym-vc-stage's catalog note later.
+// Fullscreen shell for the collection visual. After the covers are cached,
+// thumbnails are packed into atlases and drawn as a grid in .rym-vc-view.
 
 const VISUAL_OVERLAY_LOG = '[RYM visual]';
 
@@ -32,14 +32,12 @@ function openVisualCollectionOverlay(launch) {
   bar.className = 'rym-vc-bar';
 
   const heading = document.createElement('div');
-  const kicker = document.createElement('p');
-  kicker.className = 'rym-vc-kicker';
-  kicker.textContent = '3D view';
+  heading.className = 'rym-vc-heading';
   const title = document.createElement('h2');
   title.id = 'rym-vc-title';
   title.className = 'rym-vc-title';
   title.textContent = context ? context.username : 'Collection';
-  heading.append(kicker, title);
+  heading.append(title);
 
   const actions = document.createElement('div');
   actions.className = 'rym-vc-actions';
@@ -66,6 +64,26 @@ function openVisualCollectionOverlay(launch) {
   const meterFill = document.createElement('span');
   meter.append(meterFill);
 
+  const layouts = document.createElement('div');
+  layouts.className = 'rym-vc-layouts';
+  layouts.hidden = true;
+  const layoutButtons = new Map();
+  (window.VISUAL_LAYOUTS || []).forEach((layout, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rym-vc-layout';
+    button.dataset.layout = layout.id;
+    button.textContent = layout.name;
+    button.title = `Layout ${index + 1}`;
+    if (index === 0) button.classList.add('is-active');
+    button.addEventListener('click', () => {
+      if (view) view.setLayout(layout.id);
+    });
+    layoutButtons.set(layout.id, button);
+    layouts.append(button);
+  });
+  heading.append(layouts);
+
   const challenge = document.createElement('div');
   challenge.className = 'rym-vc-challenge';
   challenge.hidden = true;
@@ -76,10 +94,11 @@ function openVisualCollectionOverlay(launch) {
   count.className = 'rym-vc-count';
   const note = document.createElement('p');
   note.className = 'rym-vc-note';
-  note.textContent = 'Collecting covers. The 3D layout is the next step.';
-  const sample = document.createElement('ol');
-  sample.className = 'rym-vc-sample';
-  stage.append(count, note, sample);
+  note.textContent = 'Collecting covers.';
+  const viewHost = document.createElement('div');
+  viewHost.className = 'rym-vc-view';
+  viewHost.hidden = true;
+  stage.append(count, note, viewHost);
 
   overlay.append(bar, status, meter, challenge, stage);
   document.body.append(overlay);
@@ -88,39 +107,40 @@ function openVisualCollectionOverlay(launch) {
 
   let controller = null;
   let token = 0;
+  let view = null;
 
   const setBusy = (busy) => {
     refresh.disabled = busy;
     overlay.classList.toggle('is-busy', busy);
   };
 
-  const renderSample = (covers) => {
-    sample.replaceChildren();
-    const shown = covers.slice(0, 8);
-    shown.forEach((cover) => {
-      const item = document.createElement('li');
-      const label = cover.artist && cover.title
-        ? `${cover.artist} — ${cover.title}`
-        : (cover.title || cover.artist || cover.path);
-      item.textContent = label;
-      sample.append(item);
+  const markLayout = (id) => {
+    layoutButtons.forEach((button, layoutId) => {
+      button.classList.toggle('is-active', layoutId === id);
     });
-    if (covers.length > shown.length) {
-      const item = document.createElement('li');
-      item.textContent = `… ${covers.length - shown.length} more`;
-      sample.append(item);
-    }
   };
 
   const onKey = (event) => {
-    if (event.key !== 'Escape') return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      shutdown();
+      return;
+    }
+    if (!view || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key < '1' || event.key > '9') return;
+    const layout = (window.VISUAL_LAYOUTS || [])[Number(event.key) - 1];
+    if (!layout) return;
     event.preventDefault();
-    shutdown();
+    view.setLayout(layout.id);
   };
 
   const shutdown = () => {
     token += 1;
     if (controller) controller.abort();
+    if (view) {
+      view.dispose();
+      view = null;
+    }
     document.removeEventListener('keydown', onKey);
     document.documentElement.classList.remove('rym-vc-open');
     overlay.remove();
@@ -134,8 +154,15 @@ function openVisualCollectionOverlay(launch) {
     setBusy(true);
     status.classList.remove('is-error');
     count.textContent = '';
-    sample.replaceChildren();
     note.hidden = false;
+    note.textContent = 'Collecting covers.';
+    viewHost.hidden = true;
+    layouts.hidden = true;
+    stage.classList.remove('is-view');
+    if (view) {
+      view.dispose();
+      view = null;
+    }
     challenge.hidden = true;
 
     collectVisualCollection({
@@ -154,12 +181,76 @@ function openVisualCollectionOverlay(launch) {
           meterFill.style.setProperty('--rym-vc-progress', String(ratio));
         }
       }
-    }).then((result) => {
+    }).then(async (result) => {
       if (myToken !== token) return;
       const cached = result.fetched === 0 ? 'cached' : `${result.fetched} fetched`;
       count.textContent = `${result.covers.length} covers · ${result.pageCount} pages · ${cached}`;
-      note.textContent = 'Covers are ready. The 3D layout is the next step.';
-      renderSample(result.covers);
+      note.textContent = 'Preparing cover images. The first pass downloads them; the next open uses the cache.';
+      meterFill.style.setProperty('--rym-vc-progress', '0');
+      status.textContent = 'Preparing thumbnails…';
+
+      let shown = false;
+      const showView = (pack) => {
+        if (myToken !== token || shown) return;
+        shown = true;
+        note.hidden = true;
+        viewHost.hidden = false;
+        layouts.hidden = false;
+        stage.classList.add('is-view');
+        view = mountVisualCoverView(viewHost, pack);
+        view.onLayout = (layout) => {
+          markLayout(layout.id);
+          if (status.classList.contains('is-error')) return;
+          status.textContent = layout.spin
+            ? 'Drag to spin. Scroll to zoom. Click a cover, then click again to open it.'
+            : 'Drag to pan. Scroll to zoom. Click a cover, then click again to open it.';
+        };
+        markLayout(view.getLayoutId());
+      };
+
+      const packed = await prepareVisualAtlases(result.covers, {
+        signal: controller.signal,
+        onReady: (partial) => {
+          if (myToken !== token) return;
+          showView(partial);
+        },
+        onUpdate: () => {
+          if (myToken !== token || !view) return;
+          view.refreshTextures();
+        },
+        onReplace: (next) => {
+          if (myToken !== token || !view) return;
+          view.present(next);
+        },
+        onProgress: (update) => {
+          if (myToken !== token) return;
+          if (update.message) status.textContent = update.message;
+          if (update.total) {
+            meterFill.style.setProperty('--rym-vc-progress', String(Math.min(1, update.done / update.total)));
+          }
+        }
+      });
+      if (myToken !== token) return;
+      if (!shown) showView(packed);
+      else if (view && view.getLayoutId() === 'spectrum') view.setLayout('spectrum', true);
+      view.refreshTextures();
+      const shownCount = packed.items.length;
+      const totalNote = result.limited && result.totalCovers > shownCount
+        ? ` of ${result.totalCovers}`
+        : '';
+      const dropped = result.covers.length > shownCount ? ` · ${result.covers.length - shownCount} skipped` : '';
+      const duplicateNote = result.duplicates ? ` · ${result.duplicates} duplicates hidden` : '';
+      count.textContent = `${shownCount}${totalNote} covers · ${packed.atlases.length} ${packed.atlases.length === 1 ? 'atlas' : 'atlases'}${dropped}${duplicateNote}`;
+      if (!shownCount || packed.failed === result.covers.length) {
+        status.textContent = packed.error
+          ? `Could not download covers. ${packed.error}`
+          : 'Could not download covers. Reload the extension and allow cdn.sonemic.net.';
+        status.classList.add('is-error');
+      } else {
+        status.textContent = result.limited
+          ? `Showing the first ${VISUAL_COLLECTION.coverLimit} covers so the load stays quick. Drag to pan, click a cover, then click again to open it.`
+          : 'Drag to pan. Scroll to zoom. Click a cover, then click again to open it. Keys 1–4 change the layout.';
+      }
       meterFill.style.setProperty('--rym-vc-progress', '1');
       setBusy(false);
     }).catch((error) => {
