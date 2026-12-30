@@ -16,6 +16,21 @@
     transition: background 0.3s ease, color 0.3s ease !important;
 }
 
+/* ============================================ */
+/* ADS / CREATIVE FRAMES (color-only theming) */
+/* ============================================ */
+
+/* Theme the ad container background without affecting the creative (no sizing/position changes). */
+.page_creative_frame.large-desk-leaderboard-multisize.desktop-sticky-persist-ad.lazyload-creative-initialized.lazyload-complete {
+    background-color: var(--rym-bg-secondary) !important;
+    border-color: var(--rym-border) !important;
+}
+
+.page_creative_frame.large-desk-leaderboard-multisize.desktop-sticky-persist-ad.lazyload-creative-initialized.lazyload-complete * {
+    border-color: var(--rym-border-light) !important;
+    outline-color: var(--rym-primary) !important;
+}
+
 /* Note: .bubble_header styles moved to profile.css to avoid conflicts */
 
 /* Content wrappers and containers */
@@ -538,6 +553,43 @@ a:hover,
         border-width: 2px !important;
         font-weight: 600 !important;
     }
+}
+
+/* Small blue buttons: quiet text actions, matching the rest of the extension. */
+html body :is(a, button, input).btn.blue_btn.btn_small:not(.rym-ext-profile-link, .rym-ext-island-set-btn, .rym-ext-island-edit-save, .rym-ext-island-edit-cancel, .contrib_btn, .profile_view_play_history_btn .btn) {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 16px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--rym-text-muted, rgba(255, 255, 255, 0.5)) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    transform: none !important;
+}
+
+html body :is(a, button, input).btn.blue_btn.btn_small:not(.rym-ext-profile-link, .rym-ext-island-set-btn, .rym-ext-island-edit-save, .rym-ext-island-edit-cancel, .contrib_btn, .profile_view_play_history_btn .btn):hover {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--rym-primary, rgb(var(--rym-ext-accent-rgb))) !important;
+    transform: none !important;
+}
+
+html body :is(a, button, input).btn.blue_btn.btn_small:not(.rym-ext-profile-link, .rym-ext-island-set-btn, .rym-ext-island-edit-save, .rym-ext-island-edit-cancel, .contrib_btn):focus-visible {
+    outline: 1px solid color-mix(in srgb, var(--rym-primary) 70%, transparent) !important;
+    outline-offset: 2px !important;
 }
 
 /* Reduced motion support */

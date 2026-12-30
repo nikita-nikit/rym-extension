@@ -20,7 +20,9 @@ function isVisualCollectionUrl(value) {
 
   const parts = url.pathname.split('/').filter(Boolean);
   // /collection/<user>/visual[options]/[page]
-  if (parts[0] !== 'collection' || parts.length < 3) return false;
+  // /film_collection/<user>/visual[options]/[page]
+  if (parts.length < 3) return false;
+  if (parts[0] !== 'collection' && parts[0] !== 'film_collection') return false;
   return parts[2].split(',').includes('visual');
 }
 

@@ -14,7 +14,15 @@ function mountVisualCollectionOverlay() {
   launch.className = 'rym-vc-launch';
   launch.textContent = '3D view';
   launch.addEventListener('click', () => openVisualCollectionOverlay(launch));
-  document.body.append(launch);
+  const row = document.createElement('div');
+  row.className = 'rym-vc-launch-row';
+  row.append(launch);
+  const pager = document.querySelector(VISUAL_COLLECTION.selectors.currentPage)
+    || document.querySelector(VISUAL_COLLECTION.selectors.pageNumberLink);
+  const nav = pager && pager.closest('span.navspan');
+  const anchor = nav || document.querySelector(VISUAL_COLLECTION.selectors.grid);
+  if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(row, anchor);
+  else document.body.append(row);
   console.log(VISUAL_OVERLAY_LOG, 'button ready', context.cacheKey);
 }
 
@@ -49,14 +57,26 @@ function openVisualCollectionOverlay(launch) {
   close.type = 'button';
   close.className = 'rym-vc-close';
   close.textContent = 'Close';
-  actions.append(refresh, close);
-  bar.append(heading, actions);
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.className = 'rym-vc-export';
+  save.textContent = 'Export';
+  save.addEventListener('click', () => {
+    if (view) view.exportImage();
+  });
+  actions.append(save, refresh, close);
 
+  const meta = document.createElement('div');
+  meta.className = 'rym-vc-meta';
   const status = document.createElement('p');
   status.className = 'rym-vc-status';
   status.setAttribute('role', 'status');
   status.setAttribute('aria-live', 'polite');
   status.textContent = 'Reading this page…';
+  const count = document.createElement('p');
+  count.className = 'rym-vc-count';
+  meta.append(status, count);
+  bar.append(heading, meta, actions);
 
   const meter = document.createElement('div');
   meter.className = 'rym-vc-meter';
@@ -90,17 +110,15 @@ function openVisualCollectionOverlay(launch) {
 
   const stage = document.createElement('div');
   stage.className = 'rym-vc-stage';
-  const count = document.createElement('p');
-  count.className = 'rym-vc-count';
   const note = document.createElement('p');
   note.className = 'rym-vc-note';
   note.textContent = 'Collecting covers.';
   const viewHost = document.createElement('div');
   viewHost.className = 'rym-vc-view';
   viewHost.hidden = true;
-  stage.append(count, note, viewHost);
+  stage.append(note, viewHost);
 
-  overlay.append(bar, status, meter, challenge, stage);
+  overlay.append(bar, meter, challenge, stage);
   document.body.append(overlay);
   document.documentElement.classList.add('rym-vc-open');
   close.focus();
@@ -201,9 +219,9 @@ function openVisualCollectionOverlay(launch) {
         view.onLayout = (layout) => {
           markLayout(layout.id);
           if (status.classList.contains('is-error')) return;
-          status.textContent = layout.spin
-            ? 'Drag to spin. Scroll to zoom. Click a cover, then click again to open it.'
-            : 'Drag to pan. Scroll to zoom. Click a cover, then click again to open it.';
+        status.textContent = layout.spin
+          ? 'Drag to turn the sphere. Tap a cover to zoom in. Double-tap to zoom back out.'
+          : 'Drag to pan. Tap a cover to zoom in. Double-tap to zoom back out.';
         };
         markLayout(view.getLayoutId());
       };
@@ -247,9 +265,7 @@ function openVisualCollectionOverlay(launch) {
           : 'Could not download covers. Reload the extension and allow cdn.sonemic.net.';
         status.classList.add('is-error');
       } else {
-        status.textContent = result.limited
-          ? `Showing the first ${VISUAL_COLLECTION.coverLimit} covers so the load stays quick. Drag to pan, click a cover, then click again to open it.`
-          : 'Drag to pan. Scroll to zoom. Click a cover, then click again to open it. Keys 1–4 change the layout.';
+        status.textContent = 'Drag to pan. Tap a cover to zoom in. Double-tap to zoom back out.';
       }
       meterFill.style.setProperty('--rym-vc-progress', '1');
       setBusy(false);

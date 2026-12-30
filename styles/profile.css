@@ -43,6 +43,31 @@
     min-height: 60px !important;
 }
 
+/* Member since / username / logos sit on the left; island stays centered */
+.bubble_header.profile_header > .rym-ext-profile-identity {
+    position: absolute !important;
+    left: 14px !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    max-width: calc(50% - 80px) !important;
+    text-align: left !important;
+    z-index: 5 !important;
+}
+
+.bubble_header.profile_header > .rym-ext-profile-identity #profilename,
+.bubble_header.profile_header > .rym-ext-profile-identity > div {
+    justify-content: flex-start !important;
+    align-self: flex-start !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+}
+
 .bubble_header.profile_header #profilename {
     order: -1 !important;
     margin-bottom: 0px !important;
@@ -52,6 +77,20 @@
     margin-left: 0em !important;
     font-family: "Trebuchet MS", Arial, Verdana, sans-serif !important;
     text-shadow: 0 2px 4px var(--rym-shadow) !important;
+}
+
+.bubble_header.profile_header .rym-ext-profile-name-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-wrap: nowrap !important;
+}
+
+.bubble_header.profile_header .rym-ext-profile-name-row .ribbon_frame {
+    margin: 0 !important;
+    line-height: 1 !important;
+    flex: 0 0 auto !important;
 }
 
 /* Hide RSS link from profile header */
@@ -79,9 +118,9 @@ div.bubble_header.profile_header {
 }
 
 /* Style for the repositioned platform logos (Sonemic, Glitchwave, etc.) */
-.bubble_header.profile_header a img[src*="sonemic"],
-.bubble_header.profile_header a img[src*="glitchwave"],
-.bubble_header.profile_header a img[src*="-64.png"] {
+.bubble_header.profile_header a:not(.rym-ext-island-vinyl) img[src*="sonemic"],
+.bubble_header.profile_header a:not(.rym-ext-island-vinyl) img[src*="glitchwave"],
+.bubble_header.profile_header a:not(.rym-ext-island-vinyl) img[src*="-64.png"] {
     width: 1.8em !important;
     height: 1.8em !important;
     vertical-align: middle !important;
@@ -91,9 +130,9 @@ div.bubble_header.profile_header {
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) !important;
 }
 
-.bubble_header.profile_header a:hover img[src*="sonemic"],
-.bubble_header.profile_header a:hover img[src*="glitchwave"],
-.bubble_header.profile_header a:hover img[src*="-64.png"] {
+.bubble_header.profile_header a:not(.rym-ext-island-vinyl):hover img[src*="sonemic"],
+.bubble_header.profile_header a:not(.rym-ext-island-vinyl):hover img[src*="glitchwave"],
+.bubble_header.profile_header a:not(.rym-ext-island-vinyl):hover img[src*="-64.png"] {
     opacity: 0.8 !important;
     filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)) !important;
 }
@@ -181,7 +220,7 @@ div.bubble_header.profile_header {
     border-bottom: none !important;
 }
 
-.profilehii .mbgen tr:first-child td {
+.profilehii:not(.rym-ext-profile-premium) .mbgen tr:first-child td {
     font-size: 20px !important;
     font-weight: 700 !important;
     color: var(--rym-text-inverse) !important;
@@ -209,8 +248,8 @@ div.bubble_header.profile_header {
     display: none !important;
 }
 
-/* Location link - simple styling without movement */
-.profilehii a[href*="/location/"] {
+/* Location link - simple styling without movement (non-premium only) */
+.profilehii:not(.rym-ext-profile-premium) a[href*="/location/"] {
     color: var(--rym-text-muted) !important;
     text-decoration: none !important;
     font-size: 14px !important;
@@ -221,7 +260,7 @@ div.bubble_header.profile_header {
     border-radius: 4px !important;
 }
 
-.profilehii a[href*="/location/"]:hover {
+.profilehii:not(.rym-ext-profile-premium) a[href*="/location/"]:hover {
     color: var(--rym-primary) !important;
     background: var(--rym-primary-alpha) !important;
 }
@@ -268,7 +307,7 @@ td[colspan="4"]:has(> :only-child:empty) {
 }
 
 /* Username row - Symmetrical and prominent */
-.rym-ext-profile-username-row {
+.rym-ext-profile-container:not(.rym-ext-profile-premium) .rym-ext-profile-username-row {
     background: var(--rym-primary-alpha) !important;
     font-weight: 700 !important;
     font-size: 1.25em !important;
@@ -277,7 +316,7 @@ td[colspan="4"]:has(> :only-child:empty) {
     border: none !important;
 }
 
-.rym-ext-profile-username-row td {
+.rym-ext-profile-container:not(.rym-ext-profile-premium) .rym-ext-profile-username-row td {
     font-size: 1.25em !important;
     font-weight: 700 !important;
     color: #fff !important;
@@ -614,13 +653,24 @@ td[colspan="4"]:has(> :only-child:empty) {
 .rym-ext-profile-table {
     background-color: transparent !important;
 }
-.rym-ext-profile-username-row,
-.rym-ext-profile-username-row td {
+.rym-ext-profile-container:not(.rym-ext-profile-premium) .rym-ext-profile-username-row,
+.rym-ext-profile-container:not(.rym-ext-profile-premium) .rym-ext-profile-username-row td {
     border-radius: 6px !important;
     background: var(--rym-primary-alpha) !important;
     position: relative !important;
 }
-.rym-ext-profile-username-row td {
+.rym-ext-profile-premium .rym-ext-profile-username-row,
+.rym-ext-profile-premium .rym-ext-profile-username-row td,
+.profilehii.rym-ext-profile-premium .mbgen.rym-ext-profile-table tr:first-child td,
+.profilehii.rym-ext-profile-premium .mbgen.rym-ext-profile-table td.rym-ext-profile-cell-0 {
+    background: transparent !important;
+    background-image: none !important;
+    border-bottom: none !important;
+    text-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+}
+.rym-ext-profile-container:not(.rym-ext-profile-premium) .rym-ext-profile-username-row td {
     font-size: 1.25em !important;
     font-weight: 700 !important;
     color: var(--rym-text-primary) !important;
@@ -856,14 +906,14 @@ td[colspan="4"]:has(> :only-child:empty) {
     background: var(--rym-profile-bg-hover) !important;
     transform: translateY(-2px) !important;
 }
-.profilehii .mbgen {
+.profilehii:not(.rym-ext-profile-premium) .mbgen {
     background: transparent !important;
     border: 1px solid var(--rym-border-light) !important;
     border-radius: 4px !important;
     box-shadow: 0 2px 8px var(--rym-shadow) !important;
     overflow: hidden !important;
 }
-.profilehii .mbgen tr:first-child td {
+.profilehii:not(.rym-ext-profile-premium) .mbgen tr:first-child td {
     font-size: 17px !important;
     font-weight: 700 !important;
     color: var(--rym-text-primary) !important;
@@ -888,7 +938,7 @@ td[colspan="4"]:has(> :only-child:empty) {
     color: var(--rym-text-primary) !important;
     background: var(--rym-hover-bg) !important;
 }
-.profilehii a[href*="/location/"] {
+.profilehii:not(.rym-ext-profile-premium) a[href*="/location/"] {
     color: var(--rym-text-secondary) !important;
     text-decoration: none !important;
     font-size: 14px !important;
@@ -897,7 +947,7 @@ td[colspan="4"]:has(> :only-child:empty) {
     padding: 2px 4px !important;
     display: inline-block !important;
 }
-.profilehii a[href*="/location/"]:hover {
+.profilehii:not(.rym-ext-profile-premium) a[href*="/location/"]:hover {
     color: var(--rym-text-primary) !important;
     background: var(--rym-hover-bg) !important;
     border: 1px solid var(--rym-primary-alpha) !important;
@@ -928,3 +978,1490 @@ body {
 table.mbgen[style*="margin"] {
     margin-left: 0px !important;
 }
+
+/* ============================================
+   PREMIUM PROFILE HEADER BAND
+   Avatar + info card; globe aside; notifications in card
+   ============================================ */
+
+.rym-ext-profile-band-wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 12px 0 16px !important;
+}
+
+/* Outer table is just a layout shell — not the painted band */
+.rym-ext-profile-band {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    display: block !important;
+}
+
+.rym-ext-profile-band > tbody {
+    display: block !important;
+    width: 100% !important;
+}
+
+.rym-ext-profile-band-row {
+    background: transparent !important;
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.rym-ext-profile-band-avatar-cell,
+.rym-ext-profile-band-info-cell {
+    background-color: color-mix(in srgb, var(--rym-bg-secondary) 78%, #000) !important;
+    border: 1px solid var(--rym-border-light) !important;
+    vertical-align: middle !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: visible !important;
+}
+
+.rym-ext-profile-band-avatar-cell {
+    /* No size clamps — RYM inline width/height on #profile_image win */
+    max-width: none !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    /* Keep RYM's inline background-image intact — never use background shorthand here */
+}
+
+.rym-ext-profile-band-info-cell {
+    /* Stretch to fill the space between avatar and the upcoming column */
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 14px 20px 14px 16px !important;
+    border-radius: 16px !important;
+    align-items: flex-start !important;
+}
+
+.rym-ext-profile-band-info-cell.rym-ext-profile-has-about-image {
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: right center !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-table tr.rym-ext-about-image-source,
+.rym-ext-about-image-source {
+    display: none !important;
+}
+
+/* Globe sits outside the band, pinned to the right */
+.rym-ext-profile-aside,
+.rym-ext-profile-band-side-cell {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    width: auto !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    align-items: flex-start !important;
+    vertical-align: top !important;
+}
+
+.rym-ext-profile-aside > div,
+.rym-ext-profile-band-side-cell > div {
+    width: 256px !important;
+    max-width: 256px !important;
+    margin: 0 !important;
+}
+
+/* Kill RYM / musicmap top margin so globe aligns with avatar + info */
+.rym-ext-profile-aside .rym-music-globe-container,
+.rym-ext-profile-band-side-cell .rym-music-globe-container,
+.bubble_content .rym-ext-profile-aside .rym-music-globe-container,
+.profile_content .rym-ext-profile-aside .rym-music-globe-container {
+    margin-top: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Soften avatar inside the band — no size caps; fill whatever RYM gives the cell */
+#profile_image.rym-ext-profile-band-avatar-cell,
+.rym-ext-profile-band-avatar-cell.rym-ext-profile-picture {
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--rym-border-light) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    background-image: none !important;
+    background-color: color-mix(in srgb, var(--rym-bg-secondary) 78%, #000) !important;
+}
+
+.rym-ext-profile-band-avatar-media,
+.rym-ext-profile-band .rym-ext-profile-band-avatar-media.rym-ext-profile-picture,
+#profile_image.rym-ext-profile-band-avatar-cell > .rym-ext-profile-band-avatar-media {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    background-color: transparent !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    position: relative !important;
+    flex: 1 1 auto !important;
+    align-self: stretch !important;
+}
+
+.rym-ext-profile-band-avatar-media:hover {
+    box-shadow: none !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    transform: none !important;
+}
+
+.rym-ext-profile-band-avatar-media .profile_caption {
+    background: rgba(0, 0, 0, 0.55) !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-top: none !important;
+    font-size: 12px !important;
+    padding: 5px 8px !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+
+/* ============================================
+   PREMIUM PROFILE CARD (inside the band)
+   Soft identity + stats + text nav / inbox pill
+   ============================================ */
+
+.profilehii.rym-ext-profile-container.rym-ext-profile-premium {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 8px 4px 4px !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    overflow: visible !important;
+    transform: none !important;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.profilehii.rym-ext-profile-container.rym-ext-profile-premium:hover {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.rym-ext-profile-premium > br,
+.rym-ext-profile-premium > .clear {
+    display: none !important;
+}
+
+.rym-ext-profile-premium .mbgen,
+.rym-ext-profile-premium .rym-ext-profile-table {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+}
+
+/* Identity table: username / demographics / location in one row */
+.rym-ext-profile-premium .rym-ext-profile-table,
+.rym-ext-profile-premium .rym-ext-profile-table tbody {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px 18px !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-table tr {
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-table tr.rym-ext-profile-location-row {
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: auto !important;
+    width: fit-content !important;
+    max-width: none !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-table td,
+.rym-ext-profile-premium .rym-ext-profile-table td.rym-ext-profile-cell-0,
+.profilehii.rym-ext-profile-premium .mbgen.rym-ext-profile-table tr td,
+.profilehii.rym-ext-profile-premium .mbgen.rym-ext-profile-table tr:first-child td,
+.profilehii.rym-ext-profile-premium .mbgen.rym-ext-profile-table tr:nth-child(2) td,
+.profilehii.rym-ext-profile-premium .mbgen.rym-ext-profile-table tr:nth-child(3) td {
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    text-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-username-row,
+.rym-ext-profile-premium .rym-ext-profile-demographics-row,
+.rym-ext-profile-premium .rym-ext-profile-location-row,
+.rym-ext-profile-premium .rym-ext-profile-cell-0 {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-username-row td,
+.rym-ext-profile-premium .rym-ext-profile-username-row td.rym-ext-profile-cell-0 {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.15 !important;
+    text-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    padding: 0 !important;
+}
+
+.profilehii.rym-ext-profile-container.rym-ext-profile-premium .rym-ext-profile-username-row td,
+.profilehii.rym-ext-profile-container.rym-ext-profile-premium .rym-ext-profile-username-row td.rym-ext-profile-cell-0,
+.rym-ext-profile-band .rym-ext-profile-premium .rym-ext-profile-username-row td {
+    color: #ffffff !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-demographics-row td,
+.rym-ext-profile-premium .rym-ext-profile-demographics-row td.rym-ext-profile-cell-0 {
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    color: var(--rym-text-muted) !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    padding: 0 !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-location-row td,
+.rym-ext-profile-premium .rym-ext-profile-location-row td.rym-ext-profile-cell-0 {
+    display: flex !important;
+    align-items: center !important;
+    width: fit-content !important;
+    max-width: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.rym-ext-profile-premium .rym-ext-profile-username-row:hover,
+.rym-ext-profile-premium .rym-ext-profile-username-row:hover td,
+.rym-ext-profile-premium .rym-ext-profile-demographics-row:hover,
+.rym-ext-profile-premium .rym-ext-profile-demographics-row:hover td,
+.rym-ext-profile-premium .rym-ext-profile-location-row:hover,
+.rym-ext-profile-premium .rym-ext-profile-location-row:hover td {
+    background: transparent !important;
+    background-image: none !important;
+    color: inherit !important;
+}
+
+.rym-ext-profile-premium .icon_globe {
+    display: none !important;
+}
+
+/* Location pill: chrome lives on the wrapper, not the <a> */
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: max-content !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 8px 18px !important;
+    margin: 0 0 0 4px !important;
+    background: rgba(0, 0, 0, 0.34) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 9999px !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+}
+
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill > a,
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill > a[href*="/location/"],
+.profilehii.rym-ext-profile-premium a.rym-ext-location-pill-link {
+    all: unset !important;
+    display: inline !important;
+    color: var(--rym-text-muted) !important;
+    font: 500 12.5px "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill > a::before,
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill > a::after,
+.profilehii.rym-ext-profile-premium a.rym-ext-location-pill-link::before,
+.profilehii.rym-ext-profile-premium a.rym-ext-location-pill-link::after {
+    content: none !important;
+    display: none !important;
+}
+
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill:hover {
+    background: rgba(0, 0, 0, 0.48) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.profilehii.rym-ext-profile-premium .rym-ext-location-pill:hover > a {
+    color: #fff !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stats {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 32px !important;
+    width: 100% !important;
+    padding: 4px 0 2px !important;
+    margin: 0 !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    text-decoration: none !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stat-value {
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stat-label {
+    color: var(--rym-text-muted) !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.07em !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stat {
+    cursor: pointer !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stat.is-active .rym-ext-premium-stat-value {
+    color: var(--rym-primary, #f9d477) !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-stat:hover .rym-ext-premium-stat-value {
+    color: var(--rym-text-primary) !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments {
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--rym-border-light) !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments-label {
+    margin: 0 0 6px !important;
+    color: color-mix(in srgb, var(--rym-primary) 78%, transparent) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments-body {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments-body a {
+    color: color-mix(in srgb, var(--rym-primary) 90%, transparent) !important;
+    text-decoration: none !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments-body a:hover {
+    color: #fff !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments.is-collapsed .rym-ext-other-comments-body {
+    position: relative !important;
+    max-height: 4.35em !important;
+    overflow: hidden !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments.is-collapsed .rym-ext-other-comments-body::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 1.6em !important;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--rym-bg-secondary) 78%, #000)) !important;
+    pointer-events: none !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: color-mix(in srgb, var(--rym-primary) 78%, transparent) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+}
+
+.rym-ext-profile-premium .rym-ext-other-comments-toggle:hover {
+    color: var(--rym-primary) !important;
+}
+
+html body .bubble_header.rym-ext-other-comments-source,
+html body .bubble_content.rym-ext-other-comments-source {
+    display: none !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    border-top: 1px solid var(--rym-border-light) !important;
+    padding-top: 14px !important;
+    margin-top: 2px !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-footer-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    position: relative !important;
+    z-index: 6 !important;
+}
+
+.rym-ext-profile-premium .rym-ext-premium-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex-wrap: wrap !important;
+    flex: 1 1 auto !important;
+}
+
+.rym-ext-profile-premium a.rym-ext-premium-nav-link,
+.rym-ext-profile-premium a.rym-ext-profile-link-2,
+.rym-ext-profile-premium a.rym-ext-profile-link-3,
+.rym-ext-profile-premium a.rym-ext-profile-link-4 {
+    display: inline-flex !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--rym-text-muted) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-transform: lowercase !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    filter: none !important;
+}
+
+.rym-ext-profile-premium a.rym-ext-premium-nav-link::before,
+.rym-ext-profile-premium a.rym-ext-profile-link-2::before,
+.rym-ext-profile-premium a.rym-ext-profile-link-3::before,
+.rym-ext-profile-premium a.rym-ext-profile-link-4::before {
+    display: none !important;
+}
+
+.rym-ext-profile-premium a.rym-ext-premium-nav-link:hover,
+.rym-ext-profile-premium a.rym-ext-profile-link-2:hover,
+.rym-ext-profile-premium a.rym-ext-profile-link-3:hover,
+.rym-ext-profile-premium a.rym-ext-profile-link-4:hover {
+    color: #fff !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.rym-ext-profile-premium a.rym-ext-premium-inbox,
+.rym-ext-profile-premium a.rym-ext-profile-link-1 {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+    background: rgba(0, 0, 0, 0.32) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 9999px !important;
+    color: var(--rym-text-secondary) !important;
+    padding: 8px 14px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    filter: none !important;
+    position: static !important;
+}
+
+.rym-ext-profile-premium a.rym-ext-premium-inbox::before,
+.rym-ext-profile-premium a.rym-ext-profile-link-1::before {
+    content: "✉" !important;
+    display: inline-block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: none !important;
+    font-size: 12px !important;
+    opacity: 0.85 !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.rym-ext-profile-premium a.rym-ext-premium-inbox:hover,
+.rym-ext-profile-premium a.rym-ext-profile-link-1:hover {
+    background: rgba(0, 0, 0, 0.45) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.rym-ext-profile-premium .rym-ext-inbox-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 22px !important;
+    height: 22px !important;
+    padding: 0 6px !important;
+    border-radius: 999px !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    color: #e28a9d !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+.rym-ext-profile-premium .small {
+    display: none !important;
+}
+
+.rym-ext-profile-premium .mbgen tr:hover,
+.rym-ext-profile-premium .mbgen tr:hover td {
+    background: transparent !important;
+}
+
+@media screen and (max-width: 768px) {
+    .rym-ext-profile-band,
+    .rym-ext-profile-band-row,
+    .rym-ext-profile-band-avatar-cell,
+    .rym-ext-profile-band-info-cell,
+    .rym-ext-profile-aside,
+    .rym-ext-profile-band-side-cell {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border: 1px solid var(--rym-border-light) !important;
+    }
+
+    .rym-ext-profile-aside,
+    .rym-ext-profile-band-side-cell {
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin-top: 12px !important;
+    }
+
+    .rym-ext-profile-band-avatar-cell {
+        border-radius: 0 !important;
+        border: 1px solid var(--rym-border-light) !important;
+    }
+
+    .rym-ext-profile-band-info-cell {
+        border-radius: 16px !important;
+        border: 1px solid var(--rym-border-light) !important;
+        margin-top: 12px !important;
+    }
+
+    .rym-ext-profile-band-avatar-media,
+    .rym-ext-profile-band .rym-ext-profile-band-avatar-media.rym-ext-profile-picture {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        flex-basis: auto !important;
+    }
+
+    .profilehii.rym-ext-profile-container.rym-ext-profile-premium {
+        padding: 12px 8px !important;
+        gap: 14px !important;
+    }
+
+    .rym-ext-profile-premium .rym-ext-premium-stats {
+        gap: 18px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .rym-ext-profile-premium .rym-ext-premium-stat-value {
+        font-size: 16px !important;
+    }
+
+    .rym-ext-profile-premium .rym-ext-premium-stat-label {
+        font-size: 8.5px !important;
+    }
+}
+
+/* ============================================
+   PREMIUM NOTIFICATIONS PANEL
+   Clean collapsed chip → expands on hover
+   ============================================ */
+
+.rym-ext-notifications-host {
+    position: relative !important;
+    width: 256px !important;
+    height: 40px !important;
+    margin-top: 10px !important;
+    z-index: 5 !important;
+}
+
+/* Hoisted into profile card footer — Inbox pill style */
+.rym-ext-premium-footer-actions .rym-ext-notifications-host,
+.rym-ext-notifications-host.rym-ext-notifications-in-card {
+    width: max-content !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    margin-top: 0 !important;
+    z-index: 30 !important;
+}
+
+/*
+ * Keep the expanded dropdown above the music section.
+ * Without this, the panel paints under later page content and hover is lost.
+ */
+.rym-ext-profile-band-wrap:has(.rym-ext-notifications-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-profile-band-info-cell:has(.rym-ext-notifications-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-profile-premium:has(.rym-ext-notifications-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-premium-footer-actions:has(.rym-ext-notifications-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-profile-band-wrap:has(.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-profile-band-info-cell:has(.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-profile-premium:has(.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open)),
+.rym-ext-premium-footer-actions:has(.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open)) {
+    position: relative !important;
+    z-index: 60 !important;
+}
+
+.rym-ext-notifications-host:is(:hover, :focus-within, .is-open),
+.rym-ext-notifications-host.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open) {
+    z-index: 90 !important;
+}
+
+.rym-ext-premium-footer-actions #allNotifications.rym-ext-notifications,
+.rym-ext-notifications-in-card #allNotifications.rym-ext-notifications {
+    left: auto !important;
+    right: 0 !important;
+    transform-origin: top right !important;
+}
+
+/* Collapsed = in-flow pill (so host gets real width), same chrome as Inbox */
+.rym-ext-premium-footer-actions .rym-ext-notifications-host:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications,
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: max-content !important;
+    height: 34px !important;
+    max-height: 34px !important;
+    background: rgba(0, 0, 0, 0.32) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 9999px !important;
+    box-shadow: none !important;
+}
+
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open)
+    .rym-ext-notifications-table,
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications .mbgen {
+    width: max-content !important;
+    min-width: 0 !important;
+}
+
+/* Rows must not reserve layout width while the chip is collapsed */
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications .rym-ext-notification,
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications tr.notification {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Expanded menu — same anchor as the pill, fade in (no size morph) */
+.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open) {
+    min-width: 148px !important;
+}
+
+.rym-ext-premium-footer-actions .rym-ext-notifications-host:is(:hover, :focus-within, .is-open)
+    #allNotifications.rym-ext-notifications,
+.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open)
+    #allNotifications.rym-ext-notifications {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 300px !important;
+    min-width: 300px !important;
+    height: min(340px, 55vh) !important;
+    max-height: min(340px, 55vh) !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
+    background: color-mix(in srgb, var(--rym-bg-secondary) 88%, #000) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 14px !important;
+    box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(0, 0, 0, 0.25) inset !important;
+}
+
+.rym-ext-notifications-in-card #allNotifications.rym-ext-notifications .rym-ext-notifications-header {
+    display: flex !important;
+    align-items: center !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+}
+
+.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open)
+    #allNotifications.rym-ext-notifications .rym-ext-notifications-header {
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 12px 14px !important;
+    justify-content: space-between !important;
+    background: rgba(0, 0, 0, 0.22) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 14px 14px 0 0 !important;
+}
+
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open) .rym-ext-notifications-clear {
+    display: none !important;
+}
+
+.rym-ext-notifications-in-card:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications .rym-ext-notifications-title,
+.rym-ext-notifications-in-card .rym-ext-notifications-title {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--rym-text-secondary) !important;
+}
+
+.rym-ext-notifications-in-card .rym-ext-notifications-title::before {
+    content: "\f0f3" !important; /* Font Awesome bell — matches Inbox ✉ treatment */
+    font-family: FontAwesome, "Font Awesome 5 Free", "Font Awesome 6 Free", sans-serif !important;
+    font-weight: 400 !important;
+    display: inline-block !important;
+    font-size: 12px !important;
+    opacity: 0.9 !important;
+    speak: none !important;
+}
+
+.rym-ext-notifications-in-card .rym-ext-notifications-count {
+    min-width: 22px !important;
+    height: 22px !important;
+    padding: 0 6px !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    color: #e28a9d !important;
+    font-size: 11px !important;
+    border-radius: 999px !important;
+}
+
+.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open) .rym-ext-notifications-title {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.rym-ext-premium-footer-actions .rym-ext-premium-inbox {
+    height: 34px !important;
+    box-sizing: border-box !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#allNotifications.rym-ext-notifications {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 256px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    background: color-mix(in srgb, var(--rym-bg-secondary) 78%, #000) !important;
+    border: 1px solid var(--rym-border-light) !important;
+    border-radius: 8px !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent !important;
+    /* No size/radius morph — open/close is a light fade */
+    transition: opacity 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+    z-index: 20 !important;
+}
+
+/* Hide list while collapsed — header chip only */
+#allNotifications.rym-ext-notifications .rym-ext-notification,
+#allNotifications.rym-ext-notifications tr.notification {
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.18s ease !important;
+}
+
+.rym-ext-notifications-host:hover #allNotifications.rym-ext-notifications,
+.rym-ext-notifications-host:focus-within #allNotifications.rym-ext-notifications,
+.rym-ext-notifications-host.is-open #allNotifications.rym-ext-notifications,
+#allNotifications.rym-ext-notifications:hover,
+#allNotifications.rym-ext-notifications:focus-within,
+#allNotifications.rym-ext-notifications.is-open {
+    width: 300px !important;
+    height: min(340px, 55vh) !important;
+    max-height: min(340px, 55vh) !important;
+    overflow: auto !important;
+    overflow-x: hidden !important;
+    border-radius: 14px !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(0, 0, 0, 0.25) inset !important;
+    z-index: 80 !important;
+    animation: rym-ext-notif-fade-in 0.2s ease !important;
+}
+
+.rym-ext-notifications-host:hover #allNotifications.rym-ext-notifications .rym-ext-notification,
+.rym-ext-notifications-host:hover #allNotifications.rym-ext-notifications tr.notification,
+.rym-ext-notifications-host:focus-within #allNotifications.rym-ext-notifications .rym-ext-notification,
+.rym-ext-notifications-host:focus-within #allNotifications.rym-ext-notifications tr.notification,
+.rym-ext-notifications-host.is-open #allNotifications.rym-ext-notifications .rym-ext-notification,
+.rym-ext-notifications-host.is-open #allNotifications.rym-ext-notifications tr.notification,
+#allNotifications.rym-ext-notifications:hover .rym-ext-notification,
+#allNotifications.rym-ext-notifications:hover tr.notification,
+#allNotifications.rym-ext-notifications:focus-within .rym-ext-notification,
+#allNotifications.rym-ext-notifications:focus-within tr.notification,
+#allNotifications.rym-ext-notifications.is-open .rym-ext-notification,
+#allNotifications.rym-ext-notifications.is-open tr.notification {
+    visibility: visible !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+}
+
+@keyframes rym-ext-notif-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #allNotifications.rym-ext-notifications,
+    #allNotifications.rym-ext-notifications .rym-ext-notification,
+    #allNotifications.rym-ext-notifications tr.notification {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+#allNotifications.rym-ext-notifications::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+#allNotifications.rym-ext-notifications::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+#allNotifications.rym-ext-notifications::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-radius: 999px !important;
+}
+
+.rym-ext-notifications-table,
+#allNotifications.rym-ext-notifications .mbgen {
+    width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-collapse: collapse !important;
+    font-size: 12.5px !important;
+}
+
+.rym-ext-notifications-table tbody,
+.rym-ext-notifications-table tr,
+.rym-ext-notifications-table td {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.rym-ext-notifications-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    height: 40px !important;
+    padding: 0 12px !important;
+    text-align: left !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2 !important;
+    background: transparent !important;
+    border-bottom: none !important;
+    box-sizing: border-box !important;
+}
+
+.rym-ext-notifications-host:hover .rym-ext-notifications-header,
+.rym-ext-notifications-host:focus-within .rym-ext-notifications-header,
+.rym-ext-notifications-host.is-open .rym-ext-notifications-header,
+#allNotifications.rym-ext-notifications:hover .rym-ext-notifications-header,
+#allNotifications.rym-ext-notifications:focus-within .rym-ext-notifications-header,
+#allNotifications.rym-ext-notifications.is-open .rym-ext-notifications-header {
+    height: auto !important;
+    min-height: 42px !important;
+    padding: 12px 14px !important;
+    background: color-mix(in srgb, var(--rym-bg-secondary) 92%, #000) !important;
+    border-bottom: 1px solid var(--rym-border-light) !important;
+}
+
+.rym-ext-notifications-title-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+.rym-ext-notifications-title {
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+/* Keep label readable in the collapsed rectangular chip */
+.rym-ext-notifications-host:not(:hover):not(:focus-within):not(.is-open)
+    #allNotifications.rym-ext-notifications:not(:hover):not(:focus-within):not(.is-open)
+    .rym-ext-notifications-title {
+    font-size: 12.5px !important;
+}
+
+.rym-ext-notifications-count {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    padding: 0 6px !important;
+    border-radius: 999px !important;
+    background: rgba(0, 0, 0, 0.35) !important;
+    color: #e28a9d !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+.rym-ext-notifications-clear,
+#allNotifications.rym-ext-notifications .rym-ext-notifications-clear.btn {
+    display: none !important;
+}
+
+.rym-ext-notifications-host:hover .rym-ext-notifications-clear,
+.rym-ext-notifications-host:focus-within .rym-ext-notifications-clear,
+.rym-ext-notifications-host.is-open .rym-ext-notifications-clear,
+#allNotifications.rym-ext-notifications:hover .rym-ext-notifications-clear,
+#allNotifications.rym-ext-notifications:focus-within .rym-ext-notifications-clear,
+#allNotifications.rym-ext-notifications.is-open .rym-ext-notifications-clear {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--rym-text-muted) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    text-transform: none !important;
+    filter: none !important;
+}
+
+.rym-ext-notifications-clear:hover {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open) .rym-ext-notifications-clear {
+    color: rgba(255, 255, 255, 0.45) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+}
+
+.rym-ext-notifications-in-card:is(:hover, :focus-within, .is-open) .rym-ext-notifications-clear:hover {
+    color: var(--rym-primary-light, #ffd27a) !important;
+}
+
+.rym-ext-notification,
+#allNotifications.rym-ext-notifications tr.notification {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.rym-ext-notification > td,
+#allNotifications.rym-ext-notifications tr.notification > td {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 10px !important;
+    row-gap: 5px !important;
+    align-items: start !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px 14px 12px 16px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    transition: background 0.15s ease !important;
+}
+
+.rym-ext-notification > td::before,
+#allNotifications.rym-ext-notifications tr.notification > td::before {
+    content: '' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 10px !important;
+    bottom: 10px !important;
+    width: 2px !important;
+    border-radius: 2px !important;
+    background: transparent !important;
+    transition: background 0.15s ease !important;
+}
+
+.rym-ext-notification:last-child > td,
+#allNotifications.rym-ext-notifications tr.notification:last-child > td {
+    border-bottom: none !important;
+}
+
+.rym-ext-notification:hover > td,
+#allNotifications.rym-ext-notifications tr.notification:hover > td {
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+.rym-ext-notification:hover > td::before,
+#allNotifications.rym-ext-notifications tr.notification:hover > td::before {
+    background: var(--rym-primary, #f9d477) !important;
+}
+
+.rym-ext-notification-body {
+    grid-column: 1 / 2 !important;
+    grid-row: 1 / 2 !important;
+    min-width: 0 !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    word-break: break-word !important;
+}
+
+.rym-ext-notification-action {
+    color: rgba(255, 255, 255, 0.34) !important;
+    font-weight: 400 !important;
+}
+
+.rym-ext-notification-body a {
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+}
+
+.rym-ext-notification-body a:hover {
+    color: var(--rym-primary-light, #ffd27a) !important;
+}
+
+.rym-ext-notification-body a.user {
+    color: #ffffff !important;
+}
+
+.rym-ext-notification-body a.album,
+.rym-ext-notification-body a.film,
+.rym-ext-notification-body a.list,
+.rym-ext-notification-body a.artist {
+    color: var(--rym-primary, #f9d477) !important;
+    font-weight: 500 !important;
+}
+
+.rym-ext-notification-body a.album:hover,
+.rym-ext-notification-body a.film:hover,
+.rym-ext-notification-body a.list:hover,
+.rym-ext-notification-body a.artist:hover {
+    color: var(--rym-primary-light, #ffd27a) !important;
+}
+
+.rym-ext-notification-meta {
+    grid-column: 1 / 2 !important;
+    grid-row: 2 / 3 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+.rym-ext-notification-time {
+    color: rgba(255, 255, 255, 0.28) !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: none !important;
+}
+
+.rym-ext-notification-dismiss,
+#allNotifications.rym-ext-notifications .rym-ext-notification-dismiss.btn {
+    grid-column: 2 / 3 !important;
+    grid-row: 1 / 3 !important;
+    align-self: center !important;
+    justify-self: end !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    color: rgba(255, 255, 255, 0.35) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease !important;
+}
+
+.rym-ext-notification:hover .rym-ext-notification-dismiss,
+#allNotifications.rym-ext-notifications tr.notification:hover .rym-ext-notification-dismiss {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.rym-ext-notification-dismiss:hover {
+    opacity: 1 !important;
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+#allNotifications.rym-ext-notifications #loading {
+    display: none !important;
+}
+
+/* ── Favorite artists → profile-card hover pill ── */
+.rym-ext-fav-artists-src-hidden {
+    display: none !important;
+}
+
+.rym-ext-fav-artists-host {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    z-index: 5 !important;
+}
+
+.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open) {
+    z-index: 90 !important;
+}
+
+.rym-ext-fav-artists-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 34px !important;
+    padding: 0 14px !important;
+    margin: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 9999px !important;
+    background: rgba(0, 0, 0, 0.32) !important;
+    color: var(--rym-text-secondary, rgba(255, 255, 255, 0.78)) !important;
+    font: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.rym-ext-fav-artists-pill:hover,
+.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open) .rym-ext-fav-artists-pill {
+    background: rgba(0, 0, 0, 0.45) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.rym-ext-fav-artists-pill-label {
+    color: inherit !important;
+}
+
+.rym-ext-fav-artists-count {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 22px !important;
+    height: 22px !important;
+    padding: 0 6px !important;
+    border-radius: 999px !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    color: var(--rym-primary, #f9d477) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+.rym-ext-fav-artists-panel {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    width: min(320px, calc(100vw - 32px)) !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    background: color-mix(in srgb, var(--rym-bg-secondary, #1a1b2e) 88%, #000) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+    transform-origin: top right !important;
+    transition: opacity 0.18s ease, max-height 0s linear 0.18s !important;
+    z-index: 95 !important;
+}
+
+.rym-ext-fav-artists-host:is(:hover, :focus-within, .is-open) .rym-ext-fav-artists-panel {
+    max-height: 340px !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 0.18s ease !important;
+}
+
+.rym-ext-fav-artists-panel-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 12px 14px 10px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.rym-ext-fav-artists-panel-title {
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.rym-ext-fav-artists-list {
+    max-height: 280px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 6px 0 8px !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent !important;
+}
+
+.rym-ext-fav-artists-group {
+    padding: 10px 14px 4px !important;
+    color: rgba(255, 255, 255, 0.38) !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+.rym-ext-fav-artists-item {
+    display: block !important;
+    padding: 7px 14px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+    transition: background 0.12s ease, color 0.12s ease !important;
+}
+
+.rym-ext-fav-artists-item:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--rym-primary, #f9d477) !important;
+}
+
+.rym-ext-fav-artists-note {
+    color: rgba(255, 255, 255, 0.38) !important;
+    font-weight: 400 !important;
+    font-size: 12px !important;
+}
+
+html:has(.rym-ext-profile-band) body.rym-ext-album-theme footer {
+    background: var(--rym-bg-primary) !important;
+    background-image: none !important;
+    border-top: 1px solid var(--rym-border-light) !important;
+    color: var(--rym-text-muted) !important;
+}
+
+

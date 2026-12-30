@@ -72,12 +72,11 @@ function detectMusicmapPage() {
                        (pathname.includes('/~') && url.includes('musicmap'));
   
   // Check for actual musicmap container and other indicators
+  // NOTE: Do NOT use generic SVG/circle checks here (rating distributions use circles too).
   const hasMusicmapElements = document.querySelector('#usermap') !== null ||
+                             document.querySelector('#music_map') !== null ||
                              document.querySelector('[id*="musicmap"], [class*="musicmap"]') !== null;
   const hasLeafletMap = document.querySelector('.leaflet-container') !== null;
-  const hasSVGWithCircles = Array.from(document.querySelectorAll('svg')).some(svg => 
-    svg.querySelectorAll('circle').length >= 2
-  );
   const isMusicmapTitle = document.title.toLowerCase().includes('music map');
   
   // Additional checks for common musicmap page elements
@@ -86,7 +85,7 @@ function detectMusicmapPage() {
     script.textContent && (script.textContent.includes('mapLocations') || script.textContent.includes('L.map'))
   );
   
-  const isMusicmapPage = isMusicmapURL || hasMusicmapElements || hasLeafletMap || hasSVGWithCircles || isMusicmapTitle || hasMapRelatedElements || hasMapScript;
+  const isMusicmapPage = isMusicmapURL || hasMusicmapElements || hasLeafletMap || isMusicmapTitle || hasMapRelatedElements || hasMapScript;
   
   // Add unique class to usermap if we detect it's a musicmap page
   if (isMusicmapPage) {
@@ -97,7 +96,6 @@ function detectMusicmapPage() {
     url: isMusicmapURL,
     elements: hasMusicmapElements,
     leaflet: hasLeafletMap,
-    svgCircles: hasSVGWithCircles,
     title: isMusicmapTitle,
     mapElements: hasMapRelatedElements,
     mapScript: hasMapScript,
@@ -180,6 +178,20 @@ function initStandardPageGlobe() {
         console.warn('Globe dependencies not loaded, skipping globe initialization');
         return;
       }
+    }
+
+    // STRICT RULESET:
+    // Only initialize globe when we can see an actual user map container.
+    // This prevents accidental init on rating distributions and other SVG/circle widgets.
+    const hasAllowedTarget =
+      !!document.querySelector('#usermap') ||
+      !!document.querySelector('#music_map') ||
+      !!document.querySelector('.leaflet-container') ||
+      !!document.querySelector('.leaflet-map-pane');
+
+    if (!hasAllowedTarget) {
+      console.log('🚫 No allowed map target found (usermap/music_map/leaflet). Skipping globe init.');
+      return;
     }
     
     try {
@@ -294,8 +306,8 @@ function setupMusicmapObserver() {
         // Check if new map-related elements were added
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === 1) { // Element node
-            const hasMapElements = node.querySelectorAll ? 
-              node.querySelectorAll('.leaflet-container, .leaflet-map-pane, svg, circle, [class*="marker"]').length > 0 : false;
+            const hasMapElements = node.querySelectorAll ?
+              node.querySelectorAll('.leaflet-container, .leaflet-map-pane, #usermap, #music_map, [class*="marker"]').length > 0 : false;
             
             if (hasMapElements) {
               console.log('New map elements detected:', node);

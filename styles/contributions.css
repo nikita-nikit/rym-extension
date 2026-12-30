@@ -1,0 +1,1373 @@
+/* Contribution pages linked from a profile: added entries, submissions, votes, queues. */
+
+html.rym-ext-contrib-page body {
+    --ct-bg: var(--rym-bg-primary, #0a0a0f);
+    --ct-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --ct-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --ct-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --ct-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.55));
+    --ct-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 42%, transparent);
+    --ct-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 8%, transparent);
+    --ct-line: color-mix(in srgb, var(--rym-text-primary, #fff) 16%, transparent);
+    --ct-hover: color-mix(in srgb, var(--rym-text-primary, #fff) 4%, transparent);
+    --ct-accent: var(--rym-primary, rgb(var(--rym-ext-accent-rgb)));
+    --ct-label: color-mix(in srgb, var(--ct-accent) 84%, transparent);
+    --ct-good: color-mix(in srgb, #6fcf8f 78%, var(--ct-strong));
+    --ct-bad: color-mix(in srgb, #ef7a72 82%, var(--ct-strong));
+    --ct-wait: color-mix(in srgb, #e6b85c 80%, var(--ct-strong));
+}
+
+html.rym-ext-contrib-page body.theme_light {
+    --ct-good: #2f7d4a;
+    --ct-bad: #b23b33;
+    --ct-wait: #94650f;
+}
+
+html.rym-ext-contrib-page { background-color: #ffffff !important; }
+html.rym-ext-contrib-page:has(> body.theme_night) { background-color: #0a0a0f !important; }
+html.rym-ext-contrib-page:has(> body.theme_loveless) { background-color: #2e151b !important; }
+
+html.rym-ext-contrib-page body:not(.rym-ext-release-palette),
+html.rym-ext-contrib-page body:not(.rym-ext-release-palette) :is(#content_wrapper, #content_wrapper_outer, #content, #page_header, footer) {
+    background: var(--ct-bg) !important;
+    background-image: none !important;
+}
+
+html.rym-ext-contrib-page body.rym-ext-release-palette #content {
+    background: transparent !important;
+}
+
+html.rym-ext-contrib-page body.rym-ext-release-palette footer {
+    background: var(--ct-bg) !important;
+}
+
+html.rym-ext-contrib-page body footer {
+    border-top: 1px solid var(--ct-hairline) !important;
+    color: var(--ct-muted) !important;
+}
+
+html.rym-ext-contrib-page body #content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1240px !important;
+    min-height: calc(100vh - 120px) !important;
+    margin: 0 auto !important;
+    padding: 32px 24px 48px !important;
+    border-radius: 0 !important;
+    color: var(--ct-text) !important;
+    font-family: var(--ct-font) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+html.rym-ext-contrib-comments body #content,
+html.rym-ext-contrib-details body #content {
+    max-width: 960px !important;
+}
+
+html.rym-ext-contrib-page body #content,
+html.rym-ext-contrib-page body #content * {
+    -webkit-text-fill-color: currentColor !important;
+}
+
+html.rym-ext-contrib-page body #content :is(a, span, div, p, li, b, em, h1, h2, h3, h4, td, th, input, select, textarea, button, label, summary):not(.fa, .fas, .far, .fab, .fal) {
+    font-family: var(--ct-font) !important;
+}
+
+html.rym-ext-contrib-page body #content a {
+    color: var(--ct-text) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-contrib-page body #content a:is(.artist, .album, .label, .genre, .user, .film, .song) {
+    color: var(--ct-strong) !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-contrib-page body #content a.user {
+    color: var(--ct-text) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content a:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ct-accent) !important;
+    outline-offset: 2px !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.subtext, .smallgray, .smallgreen, .userd) {
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-contrib-page body #content a.pending em {
+    color: var(--ct-wait) !important;
+    font-size: 12px !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-gone {
+    display: none !important;
+}
+
+/* Heading */
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 16px 32px !important;
+    margin: 0 0 24px !important;
+    padding: 0 0 18px !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-head h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    color: var(--ct-strong) !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-head p {
+    margin: 6px 0 0 !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-head p a {
+    color: var(--ct-muted) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-crumb {
+    display: inline-block !important;
+    margin: 0 0 8px !important;
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-head :is(p a, .rym-ext-ct-crumb):hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-summary {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px 18px !important;
+    margin: 10px 0 0 !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-stat {
+    color: var(--ct-muted) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-stat b {
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-stat.rym-ext-ct-good b { color: var(--ct-good) !important; }
+html.rym-ext-contrib-page body #content .rym-ext-ct-stat.rym-ext-ct-bad b { color: var(--ct-bad) !important; }
+html.rym-ext-contrib-page body #content .rym-ext-ct-stat.rym-ext-ct-idle b { color: var(--ct-text) !important; }
+
+/* Pagination */
+
+html.rym-ext-contrib-page body #content > :is(div, p):not(.rym-ext-ct-head):has(> .navspan),
+html.rym-ext-contrib-page body #content > div:has(> p > .navspan) {
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+    text-align: right !important;
+}
+
+html.rym-ext-contrib-page body #content > .navspan {
+    display: flex !important;
+    width: 100% !important;
+    margin: 16px 0 0 !important;
+    justify-content: flex-end !important;
+}
+
+html.rym-ext-contrib-page body #content .navspan {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 2px 4px !important;
+}
+
+html.rym-ext-contrib-page body #content .navpage {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.navlinkcurrent, .navlinknum, .navlinknext, .navlinkprev, .navdot) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 26px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-contrib-page body #content .navdot {
+    padding: 0 2px !important;
+    color: var(--ct-faint) !important;
+}
+
+html.rym-ext-contrib-page body #content .navlinkcurrent {
+    color: var(--ct-strong) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 -2px 0 var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.navlinkprev, .navlinknext) {
+    padding: 0 2px !important;
+    color: var(--ct-text) !important;
+}
+
+html.rym-ext-contrib-page body #content .navlinkprev { margin-right: 8px !important; }
+html.rym-ext-contrib-page body #content .navlinknext { margin-left: 8px !important; }
+
+html.rym-ext-contrib-page body #content :is(.navlinknum, .navlinknext, .navlinkprev):hover {
+    color: var(--ct-accent) !important;
+}
+
+/* Tabs and text actions */
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-tabs {
+    display: flex !important;
+    float: none !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 20px !important;
+    margin: 0 0 20px !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-tabs a,
+html.rym-ext-contrib-page body #content a.btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-transform: none !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-tabs a:hover,
+html.rym-ext-contrib-page body #content a.btn:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-tabs a.rym-ext-ct-on {
+    color: var(--ct-strong) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 -2px 0 var(--ct-accent) !important;
+}
+
+/* Added entries */
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)) !important;
+    column-gap: 40px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-row {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    min-width: 0 !important;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+    font-size: 14px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-entry {
+    min-width: 0 !important;
+    color: var(--ct-faint) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-entry:has(a.album) a.artist {
+    color: var(--ct-text) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-entry a:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-ref {
+    flex: none !important;
+    color: var(--ct-faint) !important;
+    font-size: 11px !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+}
+
+/* Tables */
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table :is(tbody, tr) {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table th {
+    padding: 0 12px 10px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-line) !important;
+    border-radius: 0 !important;
+    color: var(--ct-label) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td {
+    padding: 10px 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+    color: var(--ct-text) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    vertical-align: middle !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table tr > :is(td, th):first-child,
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table tr > .rym-ext-ct-lead {
+    padding-left: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table tr > :is(td, th):last-child {
+    padding-right: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table tr:hover > td {
+    background: var(--ct-hover) !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td.rym-ext-ct-id a,
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td.rym-ext-ct-action a {
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td:is(.rym-ext-ct-id, .rym-ext-ct-action) a:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td:is(.rym-ext-ct-date, .rym-ext-ct-quiet, .rym-ext-ct-tally) {
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td.rym-ext-ct-ref {
+    color: var(--ct-faint) !important;
+    font-size: 11px !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td:has(a.album) a.artist {
+    color: var(--ct-text) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-table td:has(a.album) a.artist:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-badge::before {
+    content: "" !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.rym-ext-ct-badge, .rym-ext-ct-mark).rym-ext-ct-good { color: var(--ct-good) !important; }
+html.rym-ext-contrib-page body #content :is(.rym-ext-ct-badge, .rym-ext-ct-mark).rym-ext-ct-bad { color: var(--ct-bad) !important; }
+html.rym-ext-contrib-page body #content :is(.rym-ext-ct-badge, .rym-ext-ct-mark).rym-ext-ct-wait { color: var(--ct-wait) !important; }
+html.rym-ext-contrib-page body #content :is(.rym-ext-ct-badge, .rym-ext-ct-mark).rym-ext-ct-idle { color: var(--ct-faint) !important; }
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-mark {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 3px !important;
+    background: color-mix(in srgb, currentColor 14%, transparent) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-mark.rym-ext-ct-idle {
+    background: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-empty {
+    margin: 20px 0 !important;
+    color: var(--ct-muted) !important;
+}
+
+/* Notes and guidelines */
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-layout,
+html.rym-ext-contrib-page body #content table.rym-ext-ct-layout > tbody,
+html.rym-ext-contrib-page body #content table.rym-ext-ct-layout > tbody > tr,
+html.rym-ext-contrib-page body #content table.rym-ext-ct-layout > tbody > tr > td {
+    display: block !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-layout > tbody > tr > td:empty {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-layout .smallgreen {
+    display: block !important;
+    margin: -8px 0 20px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-notes {
+    margin: 0 0 20px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-notes > summary {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: var(--ct-label) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    list-style: none !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-notes > summary::-webkit-details-marker {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-notes > summary::after {
+    content: "+" !important;
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-notes[open] > summary::after {
+    content: "−" !important;
+}
+
+html.rym-ext-contrib-page body #content .minidoc {
+    max-width: 760px !important;
+    margin: 12px 0 0 !important;
+    padding: 0 0 0 14px !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid color-mix(in srgb, var(--ct-accent) 45%, transparent) !important;
+    color: var(--ct-text) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+html.rym-ext-contrib-page body #content .minidoc ul {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .minidoc b {
+    color: var(--ct-strong) !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-contrib-page body #content .minidoc .note {
+    margin: 10px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rendered_text_color[style*="red"],
+html.rym-ext-contrib-page body #content .rendered_text_color[style*="red"] * {
+    color: var(--ct-bad) !important;
+}
+
+html.rym-ext-contrib-page body #content .rendered_text_color[style*="white"] {
+    color: var(--ct-text) !important;
+}
+
+html.rym-ext-contrib-page body #content .rendered_text a:not(.btn) {
+    color: var(--ct-strong) !important;
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, var(--ct-accent) 55%, transparent) !important;
+    text-underline-offset: 3px !important;
+}
+
+html.rym-ext-contrib-page body #content .rendered_text a:not(.btn):hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.note, .error) {
+    box-sizing: border-box !important;
+    max-width: 760px !important;
+    margin: 0 0 20px !important;
+    padding: 2px 0 2px 14px !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid color-mix(in srgb, var(--ct-accent) 45%, transparent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--ct-text) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+html.rym-ext-contrib-page body #content .minidoc .note {
+    margin: 10px 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+html.rym-ext-contrib-page body #content .error {
+    border-left-color: var(--ct-bad) !important;
+}
+
+html.rym-ext-contrib-page body #content .error .fa {
+    margin-right: 6px !important;
+    color: var(--ct-bad) !important;
+}
+
+/* Form controls */
+
+html.rym-ext-contrib-page body #content :is(input[type="text"], input[type="search"], input[type="number"], select) {
+    box-sizing: border-box !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--ct-strong) !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-contrib-page body #content select option,
+html.rym-ext-contrib-page body #content select optgroup {
+    background: var(--ct-bg) !important;
+    color: var(--ct-strong) !important;
+}
+
+html.rym-ext-contrib-page body #content textarea {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    background: color-mix(in srgb, var(--rym-text-primary, #fff) 3%, transparent) !important;
+    border: 1px solid var(--ct-line) !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    color: var(--ct-strong) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    resize: vertical !important;
+}
+
+html.rym-ext-contrib-page body #content :is(input[type="text"], select, textarea):focus {
+    border-color: var(--ct-accent) !important;
+    outline: none !important;
+}
+
+html.rym-ext-contrib-page body #content :is(input, textarea)::placeholder {
+    color: var(--ct-faint) !important;
+    -webkit-text-fill-color: var(--ct-faint) !important;
+}
+
+html.rym-ext-contrib-page body #content :is(input[type="submit"], input[type="button"], button:not([class*="rym-ext"])) {
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid color-mix(in srgb, var(--ct-accent) 50%, transparent) !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    color: var(--ct-accent) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-contrib-page body #content :is(input[type="submit"], input[type="button"], button:not([class*="rym-ext"])):hover {
+    background: color-mix(in srgb, var(--ct-accent) 12%, transparent) !important;
+}
+
+html.rym-ext-contrib-page body #content :is(input[type="checkbox"], input[type="radio"]) {
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 6px 0 0 !important;
+    vertical-align: -2px !important;
+    accent-color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content label {
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-contrib-page body #content fieldset {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+html.rym-ext-contrib-page body #content #searchsuggestions {
+    background: var(--ct-bg) !important;
+    border: 1px solid var(--ct-line) !important;
+    border-radius: 3px !important;
+    overflow: hidden !important;
+}
+
+html.rym-ext-contrib-page body #content #searchsuggestions :is(.suggestion, .suggestionsel) {
+    padding: 5px 8px !important;
+    background: transparent !important;
+    color: var(--ct-text) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-page body #content #searchsuggestions .suggestionsel {
+    background: color-mix(in srgb, var(--ct-accent) 14%, transparent) !important;
+    color: var(--ct-strong) !important;
+}
+
+/* Queues */
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filterbar {
+    margin: 0 0 28px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filterbar .rym-ext-ct-tabs {
+    margin-bottom: 16px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filters {
+    float: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filters form {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px 12px !important;
+    margin: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filters input[type="text"] {
+    width: 130px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filters select {
+    max-width: 170px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-filters form > div {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region {
+    margin: 0 0 36px !important;
+    padding: 0 0 28px !important;
+    border-bottom: 1px solid var(--ct-line) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="statusText"] {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+    text-transform: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="statusText"]::before {
+    content: "" !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: var(--ct-wait) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-is-good [id^="statusText"]::before { background: var(--ct-good) !important; }
+html.rym-ext-contrib-page body #content .rym-ext-ct-is-bad [id^="statusText"]::before { background: var(--ct-bad) !important; }
+html.rym-ext-contrib-page body #content .rym-ext-ct-is-idle [id^="statusText"]::before { background: var(--ct-faint) !important; }
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="statusText"] a {
+    color: var(--ct-strong) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="statusText"] a:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region .submission_pin,
+html.rym-ext-contrib-page body #content .rym-ext-ct-region .submission_pin i {
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region .submission_pin:is(:hover, .pinned),
+html.rym-ext-contrib-page body #content .rym-ext-ct-region .submission_pin:is(:hover, .pinned) i {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--ct-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > b {
+    color: var(--ct-label) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > :is(a.artist, em > a.album),
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > div[style*="vertical-align"] :is(a.artist, a.album) {
+    font-size: 15px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > div[style*="vertical-align"] > div {
+    float: none !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > br + br {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split {
+    width: 100% !important;
+    margin: 16px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split > tbody > tr,
+html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split > tbody > tr > td {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    vertical-align: top !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side {
+    box-sizing: border-box !important;
+    width: 200px !important;
+    padding: 0 28px 0 0 !important;
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side a.user {
+    color: var(--ct-strong) !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side a.user:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region .rym-ext-ct-side-stats {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    margin: 10px 0 12px !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region .rym-ext-ct-side-stats > div {
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side a:not(.user) {
+    color: var(--ct-muted) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side a:not(.user):hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side b {
+    color: inherit !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-main {
+    padding: 0 !important;
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-main > a > img {
+    display: block !important;
+    width: auto !important;
+    max-width: 220px !important;
+    max-height: 220px !important;
+    margin: 6px 0 0 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 16px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > table.mbgen:not(.rym-ext-ct-split):not(:has(tr)) {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > table.mbgen:not(.rym-ext-ct-split) {
+    width: 100% !important;
+    margin: 16px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region > .bubble_content > table.mbgen:not(.rym-ext-ct-split) :is(tr, td, th) {
+    padding: 6px 8px 6px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+    color: var(--ct-text) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff {
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    table-layout: auto !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr {
+    background: transparent !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff td {
+    padding: 7px 12px 7px 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+    color: var(--ct-text) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    vertical-align: top !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr:not(.rym-ext-ct-diff-head) > td:first-child {
+    width: 180px !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr:not(.rym-ext-ct-diff-head) > td:first-child b {
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr.rym-ext-ct-diff-head > td,
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr.rym-ext-ct-diff-head > td b {
+    padding-top: 0 !important;
+    color: var(--ct-label) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr.rym-ext-ct-diff-head > td {
+    border-bottom: 1px solid var(--ct-line) !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff td.r1 {
+    color: var(--ct-muted) !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr.rym-ext-ct-changed > td:nth-child(2) {
+    color: var(--ct-muted) !important;
+}
+
+html.rym-ext-contrib-page body #content table.rym-ext-ct-diff tr.rym-ext-ct-changed > td:nth-child(3) {
+    padding-left: 10px !important;
+    background: color-mix(in srgb, var(--ct-accent) 10%, transparent) !important;
+    color: var(--ct-strong) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-page body #content ul.credits {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content ul.credits li {
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    background: transparent !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-page body #content ul.credits li.changed {
+    padding-left: 6px !important;
+    border: none !important;
+    border-left: 2px solid var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="buttons"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 16px !important;
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="buttons"]:empty {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="notes"] {
+    margin: 20px 0 0 200px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="notes"]:empty {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.corqcomment, .corqcomment_owner) {
+    margin: 0 0 10px !important;
+    padding: 2px 0 2px 14px !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid var(--ct-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--ct-text) !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere !important;
+}
+
+html.rym-ext-contrib-page body #content .corqcomment_owner {
+    border-left-color: color-mix(in srgb, var(--ct-accent) 45%, transparent) !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.corqcomment, .corqcomment_owner) > div {
+    padding: 2px 0 0 !important;
+}
+
+html.rym-ext-contrib-page body #content :is(.corqcomment, .corqcomment_owner) a.user {
+    color: var(--ct-strong) !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-contrib-page body #content .comment_label {
+    margin-left: 4px !important;
+    padding: 0 !important;
+    background: none !important;
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] {
+    max-width: 720px !important;
+    margin: 16px 0 0 200px !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] fieldset {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px 16px !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] fieldset > br {
+    display: none !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] textarea {
+    flex: 1 1 100% !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] label {
+    margin-right: auto !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] a.btn {
+    color: var(--ct-accent) !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-contrib-page body #content .rym-ext-ct-region [id^="chat"] a.btn i {
+    color: inherit !important;
+}
+
+/* Comment history */
+
+html.rym-ext-contrib-comments body #content ul.comments_list {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+html.rym-ext-contrib-comments body #content ul.comments_list > li.comment {
+    margin: 0 !important;
+    padding: 16px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    list-style: none !important;
+}
+
+html.rym-ext-contrib-comments body #content .comment_description {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 4px 16px !important;
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+    background: none !important;
+    color: var(--ct-muted) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-comments body #content .comment_description a {
+    color: var(--ct-strong) !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-contrib-comments body #content .comment_description a:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-comments body #content .comment_date {
+    float: none !important;
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-contrib-comments body #content .comment_body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    color: var(--ct-text) !important;
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+}
+
+html.rym-ext-contrib-comments body #content li.comment > .comment_body {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+}
+
+html.rym-ext-contrib-comments body #content .comment_mod {
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-contrib-comments body #content .ui_content_delete {
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-contrib-comments body #content .ui_content_delete:hover {
+    color: var(--ct-bad) !important;
+}
+
+/* Submission details */
+
+html.rym-ext-contrib-details body #content .rym-ext-ct-stepper {
+    width: auto !important;
+    margin: 0 0 20px !important;
+    padding: 0 0 12px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+}
+
+html.rym-ext-contrib-details body #content .rym-ext-ct-stepper :is(table, tr, td) {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-contrib-details body #content .rym-ext-ct-stepper a {
+    color: var(--ct-muted) !important;
+}
+
+html.rym-ext-contrib-details body #content .rym-ext-ct-stepper a:hover {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-details body #content .rym-ext-ct-detail-head h4 {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    color: var(--ct-strong) !important;
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+html.rym-ext-contrib-details body #content .rym-ext-ct-detail-head h4 a {
+    color: var(--ct-accent) !important;
+}
+
+html.rym-ext-contrib-details body #content > h3 {
+    margin: 32px 0 12px !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    color: var(--ct-label) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-table td:first-child,
+html.rym-ext-contrib-details body #content table.rym-ext-ct-table td:first-child b {
+    color: var(--ct-muted) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-table {
+    table-layout: fixed !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-table td:first-child {
+    width: 200px !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-table td:not(:first-child) {
+    width: auto !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-table a.btn {
+    margin-left: 12px !important;
+}
+
+html.rym-ext-contrib-details body #content span[style*="color:green"] { color: var(--ct-good) !important; }
+html.rym-ext-contrib-details body #content span[style*="color:red"] { color: var(--ct-bad) !important; }
+
+html.rym-ext-contrib-details body #content > br {
+    display: none !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment {
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ct-hairline) !important;
+    border-collapse: collapse !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment :is(tr, td) {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    color: var(--ct-text) !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment td {
+    padding: 8px 0 !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment tr[class^="commentheader"] > td:last-child {
+    color: var(--ct-faint) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment tr.commentheadery > td:last-child { color: var(--ct-good) !important; }
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment tr.commentheadern > td:last-child { color: var(--ct-bad) !important; }
+
+html.rym-ext-contrib-details body #content table.rym-ext-ct-comment tr:not([class^="commentheader"]) > td {
+    padding-top: 0 !important;
+}
+
+@media (max-width: 48em) {
+    html.rym-ext-contrib-page body #content > table.rym-ext-ct-table {
+        display: block !important;
+        overflow-x: auto !important;
+    }
+
+    html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split,
+    html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split > tbody,
+    html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split > tbody > tr,
+    html.rym-ext-contrib-page body #content .rym-ext-ct-region table.rym-ext-ct-split > tbody > tr > td {
+        display: block !important;
+        width: auto !important;
+    }
+
+    html.rym-ext-contrib-page body #content .rym-ext-ct-region td.rym-ext-ct-side {
+        padding: 0 0 16px !important;
+    }
+
+    html.rym-ext-contrib-page body #content .rym-ext-ct-region :is([id^="notes"], [id^="chat"]) {
+        margin-left: 0 !important;
+    }
+}

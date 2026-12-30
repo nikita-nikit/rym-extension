@@ -205,67 +205,105 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* Dynamic island styles */
+/* Dynamic island — Apple Music / iPhone island chrome */
 .dynamic_island {
   position: relative !important;
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  background: rgba(28, 28, 30, 0.85) !important;
-  border-radius: 9999px !important;
-  box-shadow: 
-    0 4px 20px rgba(0, 0, 0, 0.4),
-    0 1px 4px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(20px) saturate(180%) brightness(1.1) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.1) !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.18) !important;
-  padding: 8px 14px !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  background: #000000 !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  padding: 4px 12px 4px 4px !important;
   margin: 0 18px !important;
-  min-width: 120px !important;
+  min-width: 126px !important;
   max-width: fit-content !important;
-  width: auto !important;
-  height: 44px !important;
-  transition: 
-    width 0.4s cubic-bezier(0.2, 0, 0, 1),
-    height 0.4s cubic-bezier(0.2, 0, 0, 1),
-    padding 0.4s cubic-bezier(0.2, 0, 0, 1),
-    min-width 0.4s cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1),
-    background 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
+  width: max-content !important;
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  transition:
+    width 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    height 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    padding 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    min-width 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+    background 0.45s cubic-bezier(0.32, 0.72, 0, 1) !important;
   z-index: 10 !important;
   overflow: hidden !important;
   cursor: pointer !important;
 }
 
+.dynamic_island.rym-ext-island-idle {
+  justify-content: center !important;
+  padding: 0 12px !important;
+  min-width: 148px !important;
+  gap: 0 !important;
+}
+
+.dynamic_island.rym-ext-island-idle:not(.rym-ext-island-editing) {
+  cursor: default !important;
+}
+
+/* Keep native RYM chrome out of the compact island silhouette.
+   Play history uses our .play_history_btn_container only — never the native wrapper. */
+.dynamic_island > .profile_view_play_history_btn,
+.dynamic_island .profile_view_play_history_btn,
+.dynamic_island:is(:hover, .expanded) > .profile_view_play_history_btn,
+.dynamic_island:is(:hover, .expanded) .profile_view_play_history_btn,
+.dynamic_island.rym-ext-island-other .profile_view_play_history_btn,
+.dynamic_island.rym-ext-island-other:is(:hover, .expanded) .profile_view_play_history_btn,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded) .profile_view_play_history_btn,
+.dynamic_island > .profile_listening_note {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Edit box: hidden until Set opens the island editor */
+.dynamic_island > #play_history_edit_box {
+  display: none !important;
+}
+
+.dynamic_island.rym-ext-island-editing > #play_history_edit_box,
+.dynamic_island.rym-ext-island-editing > #play_history_edit_box.rym-ext-island-editor {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
 .dynamic_island::before {
+  content: '' !important;
   position: absolute !important;
-  top: 0 !important; 
-  left: 0 !important; 
-  right: 0 !important; 
-  bottom: 0 !important;
-  border-radius: 9999px !important;
-  background: linear-gradient(135deg, 
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(255, 255, 255, 0) 100%) !important;
-  opacity: 0.6 !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: radial-gradient(120% 80% at 20% 0%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 55%) !important;
+  opacity: 1 !important;
   pointer-events: none !important;
   z-index: 1 !important;
-  transition: opacity 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
 .dynamic_island::after {
-  position: absolute !important;
-  top: 0 !important; 
-  right: 0 !important; 
-  bottom: 0 !important; 
-  left: 0 !important;
-  border-radius: 9999px !important;
-  border: 0.5px solid rgba(255, 255, 255, 0.18) !important;
-  transition: border-color 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
-  pointer-events: none !important;
-  z-index: 2 !important;
+  content: none !important;
 }
 
 .dynamic_island > * {
@@ -277,27 +315,127 @@
               transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
 }
 
-/* Expanded state styles - horizontal expansion only */
+/* Expanded state — content-sized pill, still pure black */
 .dynamic_island:is(:hover, .expanded) {
-  padding: 10px 24px 10px 20px !important;
-  min-width: 380px !important;
-  max-width: 500px !important;
+  padding: 5px 12px 5px 5px !important;
+  min-width: 0 !important;
+  width: max-content !important;
+  max-width: min(340px, calc(100vw - 48px)) !important;
   position: relative !important;
-  height: 44px !important;
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.5),
-    0 2px 8px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-  background: rgba(28, 28, 30, 0.92) !important;
+  height: 48px !important;
+  border-radius: 24px !important;
+  gap: 8px !important;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset !important;
+  background: #000000 !important;
 }
 
-.dynamic_island:is(:hover, .expanded)::before {
-  opacity: 0.8 !important;
+.dynamic_island.rym-ext-island-playing:is(:hover, .expanded) {
+  height: 52px !important;
+  min-width: 0 !important;
+  width: max-content !important;
+  max-width: min(260px, calc(100vw - 48px)) !important;
+  padding: 6px 12px 6px 6px !important;
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
 }
 
-.dynamic_island:is(:hover, .expanded)::after {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  border-width: 0.5px !important;
+/* Playing + expanded: hide Set CTA — track info owns the pill */
+.dynamic_island.rym-ext-island-playing:is(:hover, .expanded) .profile_set_listening_box {
+  display: none !important;
+}
+
+/* Own profile + playing: history circle yields to the edit chevron */
+.dynamic_island.rym-ext-island-own.rym-ext-island-playing:is(:hover, .expanded) .play_history_btn_container,
+.dynamic_island.rym-ext-island-own.rym-ext-island-playing:is(:hover, .expanded) .profile_view_play_history_btn,
+.dynamic_island.rym-ext-island-own.rym-ext-island-playing:is(:hover, .expanded) .play_history_btn {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  max-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Other profiles: never show Set / edit chrome */
+.dynamic_island.rym-ext-island-other .profile_set_listening_box,
+.dynamic_island.rym-ext-island-other #play_history_edit_box,
+.dynamic_island.rym-ext-island-other .rym-ext-island-editor,
+.dynamic_island.rym-ext-island-other .rym-ext-island-edit-trigger,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded) .rym-ext-island-edit-trigger,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded):not(.rym-ext-island-editing) .rym-ext-island-edit-trigger {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Other profiles: play history is the pill action (beat stale playing-hide rules) */
+.dynamic_island.rym-ext-island-other:is(:hover, .expanded) .play_history_btn_container,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded) .play_history_btn_container,
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .play_history_btn_container,
+.dynamic_island.rym-ext-island-other:is(:hover, .expanded) .play_history_btn,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded) .play_history_btn,
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .play_history_btn {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.dynamic_island.rym-ext-island-other:is(:hover, .expanded) .play_history_btn_container,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded) .play_history_btn_container {
+  margin: 0 0 0 4px !important;
+  align-items: center !important;
+}
+
+.dynamic_island.rym-ext-island-other:is(:hover, .expanded) .play_history_btn,
+.dynamic_island.rym-ext-island-other.rym-ext-island-playing:is(:hover, .expanded) .play_history_btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  border-radius: 50% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .play_history_btn_container {
+  margin: 0 !important;
+  order: 1 !important;
+}
+
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .play_history_btn {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .play_history_btn::after {
+  content: none !important;
+}
+
+.dynamic_island.rym-ext-island-idle:is(:hover, .expanded) {
+  padding: 5px 18px !important;
 }
 
 /* Play history buttons - updated to properly hide in idle state */
@@ -313,7 +451,6 @@
 }
 
 .dynamic_island:is(:hover, .expanded) .play_history_btn_container,
-.dynamic_island:is(:hover, .expanded) .profile_view_play_history_btn,
 .dynamic_island:is(:hover, .expanded) .play_history_btn {
   display: flex !important;
   opacity: 1 !important;
@@ -346,28 +483,29 @@
 
 .dynamic_island:is(:hover, .expanded) #profile_play_history_container {
   justify-content: flex-start !important;
-  margin: 0 0 0 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
-  width: 100% !important;
+  width: max-content !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
   left: auto !important;
   transform: none !important;
-  max-height: 32px !important;
+  max-height: none !important;
+  overflow: hidden !important;
 }
 
 .dynamic_island .play_history_btn_container {
-  min-width: 32px !important;
+  min-width: 28px !important;
   padding: 0 !important;
-  margin: 0 !important;
-  position: absolute !important;
-  right: 16px !important;
-  top: 50% !important;
-  transform: translateY(-50%) translateX(4px) !important;
+  margin: 0 0 0 4px !important;
+  position: static !important;
+  transform: none !important;
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
-  transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), 
-              visibility 0.3s cubic-bezier(0.2, 0, 0, 1), 
-              transform 0.35s cubic-bezier(0.2, 0, 0, 1) !important;
+  flex-shrink: 0 !important;
+  transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
+              visibility 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
   pointer-events: none !important;
 }
 
@@ -376,10 +514,9 @@
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
-  transform: translateY(-50%) translateX(0) !important;
-  transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1) 0.15s, 
-              visibility 0.35s cubic-bezier(0.2, 0, 0, 1) 0.15s, 
-              transform 0.35s cubic-bezier(0.2, 0, 0, 1) 0.15s !important;
+  align-items: center !important;
+  transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1) 0.15s,
+              visibility 0.35s cubic-bezier(0.2, 0, 0, 1) 0.15s !important;
 }
 
 .dynamic_island .profile_view_play_history_btn {
@@ -398,40 +535,121 @@
 }
 
 .dynamic_island:is(:hover, .expanded) .play_history_item {
-  gap: 16px !important;
+  gap: 0 !important;
   padding: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
 }
 
-.dynamic_island .play_history_item a:first-child {
+.dynamic_island .play_history_item a:first-child:not(.rym-ext-island-vinyl) {
   margin: 0 !important;
   flex-shrink: 0 !important;
 }
 
-.dynamic_island:is(:hover, .expanded) .play_history_item a:first-child {
+.dynamic_island:is(:hover, .expanded) .play_history_item a:first-child:not(.rym-ext-island-vinyl) {
   margin-right: 0 !important;
 }
 
-.dynamic_island .play_history_item img {
-  width: 30px !important;
-  height: 30px !important;
-  border-radius: 6px !important;
-  transition: width 0.4s cubic-bezier(0.2, 0, 0, 1),
-              height 0.4s cubic-bezier(0.2, 0, 0, 1),
-              border-radius 0.4s cubic-bezier(0.2, 0, 0, 1),
-              box-shadow 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+/* Spinning vinyl disc — album art sits in the center label */
+.dynamic_island .play_history_item a.rym-ext-island-vinyl,
+.dynamic_island a.rym-ext-island-vinyl {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  text-decoration: none !important;
+  background: #0c0c0c !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.55) !important;
+  animation: vinyl-spin 3.6s linear infinite !important;
+  transition: width 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+              height 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+              box-shadow 0.45s cubic-bezier(0.32, 0.72, 0, 1) !important;
+  flex-shrink: 0 !important;
 }
 
-.dynamic_island:is(:hover, .expanded) .play_history_item img {
-  width: 40px !important;
-  height: 40px !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4),
-              0 2px 4px rgba(0, 0, 0, 0.3) !important;
+.dynamic_island:is(:hover, .expanded) .play_history_item a.rym-ext-island-vinyl,
+.dynamic_island:is(:hover, .expanded) a.rym-ext-island-vinyl {
+  width: 38px !important;
+  height: 38px !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 3px 10px rgba(0, 0, 0, 0.6) !important;
 }
 
-.dynamic_island .play_history_item img:hover {
-  animation: vinyl-spin 1s linear infinite !important;
+/* Subtle groove sheen over the full-bleed cover */
+.dynamic_island .rym-ext-island-vinyl-grooves {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(circle at center,
+      rgba(0, 0, 0, 0.35) 0 8%,
+      transparent 9% 42%,
+      rgba(255, 255, 255, 0.06) 43%,
+      transparent 44%),
+    repeating-radial-gradient(circle at center,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 0.7px,
+      transparent 1.4px,
+      transparent 2.2px) !important;
+  mix-blend-mode: soft-light !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.dynamic_island .rym-ext-island-vinyl::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 12% !important;
+  height: 12% !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 50% !important;
+  background: #050505 !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28) !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+/* Album art fills the entire disc */
+.dynamic_island .play_history_item a.rym-ext-island-vinyl img,
+.dynamic_island a.rym-ext-island-vinyl img,
+.dynamic_island a.rym-ext-island-vinyl .play_history_item_art,
+.dynamic_island a.rym-ext-island-vinyl .rym-ext-island-vinyl-label {
+  position: absolute !important;
+  inset: 0 !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  box-shadow: none !important;
+  z-index: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Fallback if vinyl wrapper hasn't been applied yet */
+.dynamic_island .play_history_item img:not(.rym-ext-island-vinyl-label),
+.dynamic_island img.play_history_item_art:not(.rym-ext-island-vinyl-label) {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
 }
 
 /* Dynamic island text styles */
@@ -517,21 +735,17 @@
   line-height: 1.3 !important;
 }
 
-/* Styling for the release information */
-.dynamic_island .play_history_item_release {
+/* Release / artist / separators — compact defaults inside island */
+.dynamic_island .play_history_item_release,
+.dynamic_island a.album.play_history_item_release {
   font-size: 12px !important;
   line-height: 1.2 !important;
-  display: inline-flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
   max-width: none !important;
   overflow: hidden !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
-  height: auto !important;
-  max-height: 20px !important;
-  color: mintcream !important;
-
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-decoration: none !important;
 }
 
 .dynamic_island .play_history_item_artist {
@@ -540,127 +754,365 @@
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
 }
 
 .dynamic_island .play_history_item_artist a {
-  font-size: 10px !important;
+  font-size: inherit !important;
   font-weight: 500 !important;
-  color: #ffffff !important;
+  color: rgba(255, 255, 255, 0.75) !important;
   text-decoration: none !important;
 }
 
 .dynamic_island .play_history_separator {
-  margin: 0 4px !important;
-  font-size: 9px !important;
-  color: rgba(255, 255, 255, 0.6) !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  color: transparent !important;
   flex-shrink: 0 !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.dynamic_island a.album.play_history_item_release {
-  font-size: 10px !important;
-  max-width: none !important;
+  width: 0 !important;
   overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
-  display: inline-block !important;
-  color: mintcream !important;
-  text-decoration: none !important;
 }
 
-/* Expanded state adjustments */
-.dynamic_island:is(:hover, .expanded) .play_history_item_release {
-  max-width: 300px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.2px !important;
-}
-
-.dynamic_island:is(:hover, .expanded) .play_history_item_artist {
-  max-width: 140px !important;
-  font-size: 12px !important;
-}
-
-.dynamic_island:is(:hover, .expanded) .play_history_item_artist a {
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-}
-
-.dynamic_island:is(:hover, .expanded) .play_history_separator {
-  font-size: 11px !important;
-  margin: 0 7px !important;
-  color: rgba(255, 255, 255, 0.5) !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  position: relative !important;
-  top: 0px !important;
-  left: 0px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-weight: 300 !important;
-}
-
-.dynamic_island:is(:hover, .expanded) a.album.play_history_item_release {
-  max-width: 200px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-}
-
-/* Profile listening box (the "listening to" text) */
+/* Idle island: show Set as the main CTA (hide raw "Listening to" label) */
 .dynamic_island .profile_set_listening_box {
+  display: none !important;
   opacity: 0 !important;
   max-width: 0 !important;
   overflow: hidden !important;
-  margin-right: 0 !important;
-  transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
-              max-width 0.4s cubic-bezier(0.2, 0, 0, 1),
-              margin-right 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  color: transparent !important;
   flex-shrink: 0 !important;
 }
 
-.dynamic_island:is(:hover, .expanded) .profile_set_listening_box {
+/* Own idle: Set is the sole CTA */
+.dynamic_island.rym-ext-island-own.rym-ext-island-idle:not(.rym-ext-island-editing) .profile_set_listening_box {
+  display: flex !important;
+  align-items: center !important;
   opacity: 1 !important;
-  max-width: 100px !important;
-  margin-right: 0px !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.2px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1) 0.2s,
-              max-width 0.4s cubic-bezier(0.2, 0, 0, 1) 0.2s,
-              margin-right 0.4s cubic-bezier(0.2, 0, 0, 1) 0.2s !important;
+  max-width: none !important;
+  overflow: visible !important;
+  order: 1 !important;
 }
 
-/* Compact mode styles - modified to show album art and track info */
-.dynamic_island:not(:is(.expanded, :hover)) .profile_set_listening_box,
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_btn_container,
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_date {
+.dynamic_island.rym-ext-island-own.rym-ext-island-idle:not(.rym-ext-island-editing) .rym-ext-island-glyph,
+.dynamic_island.rym-ext-island-own.rym-ext-island-idle:not(.rym-ext-island-editing) .rym-ext-island-wave,
+.dynamic_island.rym-ext-island-own.rym-ext-island-idle:not(.rym-ext-island-editing) #profile_play_history_container,
+.dynamic_island.rym-ext-island-own.rym-ext-island-idle:not(.rym-ext-island-editing) .play_history_btn_container {
   display: none !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_item {
-  gap: 8px !important;
-  justify-content: center !important;
+/* Other idle: Play history is the sole CTA (no Set control) */
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .rym-ext-island-glyph,
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle .rym-ext-island-wave,
+.dynamic_island.rym-ext-island-other.rym-ext-island-idle #profile_play_history_container {
+  display: none !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_item img {
-  width: 30px !important;
-  height: 30px !important;
-  border-radius: 6px !important;
+.dynamic_island .profile_set_listening_btn {
   margin: 0 !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_content {
-  font-size: 12px !important;
-  max-width: 140px !important;
+.dynamic_island .rym-ext-island-set-btn,
+.dynamic_island .profile_set_listening_btn .blue_btn.rym-ext-island-set-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 28px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_content a {
+.dynamic_island .rym-ext-island-set-btn:hover,
+.dynamic_island .profile_set_listening_btn .blue_btn.rym-ext-island-set-btn:hover {
+  background: transparent !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.dynamic_island .rym-ext-island-set-btn:active {
+  opacity: 0.75 !important;
+}
+
+.dynamic_island .rym-ext-island-set-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: rgba(48, 209, 88, 0.18) !important;
+  color: #30d158 !important;
+  line-height: 0 !important;
+  flex-shrink: 0 !important;
+  box-shadow: none !important;
+  animation: rym-ext-set-fade 2.8s ease-in-out infinite !important;
+}
+
+.dynamic_island .rym-ext-island-set-icon svg {
+  display: block !important;
+}
+
+@keyframes rym-ext-set-fade {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dynamic_island .rym-ext-island-set-icon {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+.dynamic_island .rym-ext-island-set-label {
+  color: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* Editing mode: morph island into an input bar */
+.dynamic_island.rym-ext-island-editing {
+  min-width: 420px !important;
+  max-width: 520px !important;
+  height: 40px !important;
+  padding: 4px 8px 4px 10px !important;
+  gap: 8px !important;
+  justify-content: flex-start !important;
+}
+
+.dynamic_island.rym-ext-island-editing .rym-ext-island-glyph,
+.dynamic_island.rym-ext-island-editing .rym-ext-island-wave,
+.dynamic_island.rym-ext-island-editing .profile_set_listening_box,
+.dynamic_island.rym-ext-island-editing #profile_play_history_container,
+.dynamic_island.rym-ext-island-editing .play_history_btn_container,
+.dynamic_island.rym-ext-island-editing .profile_view_play_history_btn,
+.dynamic_island.rym-ext-island-editing .play_history_btn {
+  display: none !important;
+}
+
+.dynamic_island.rym-ext-island-editing #profile_listening_input_container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.dynamic_island .rym-ext-island-edit-input,
+.dynamic_island #play_history_edit.rym-ext-island-edit-input,
+.dynamic_island #play_history_edit {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.dynamic_island #play_history_edit::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.dynamic_island #play_history_edit:focus {
+  background: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 0 0 1px rgba(48, 209, 88, 0.35) !important;
+}
+
+.dynamic_island .rym-ext-island-edit-save,
+.dynamic_island .rym-ext-island-edit-cancel,
+.dynamic_island.rym-ext-island-editing #profile_listening_input_container a.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 26px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
   font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+
+.dynamic_island .rym-ext-island-edit-save,
+.dynamic_island.rym-ext-island-editing #profile_listening_input_container a.btn.rym-ext-island-edit-save {
+  background: #30d158 !important;
+  color: #041208 !important;
+}
+
+.dynamic_island .rym-ext-island-edit-save:hover {
+  background: #3adf66 !important;
+  color: #041208 !important;
+}
+
+.dynamic_island .rym-ext-island-edit-cancel,
+.dynamic_island.rym-ext-island-editing #profile_listening_input_container a.btn.rym-ext-island-edit-cancel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dynamic_island .rym-ext-island-edit-cancel:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.dynamic_island .rym-ext-island-edit-note,
+.dynamic_island.rym-ext-island-editing .profile_listening_note {
+  display: none !important;
+}
+
+/* Compact mode — hide chrome that doesn't belong in the collapsed pill */
+.dynamic_island:not(.rym-ext-island-idle):not(:is(.expanded, :hover)) .profile_set_listening_box,
+.dynamic_island:not(:is(.expanded, :hover)) .play_history_btn_container,
+.dynamic_island:not(:is(.expanded, :hover)) .play_history_date,
+.dynamic_island:not(:is(.expanded, :hover)) .profile_view_play_history_btn,
+.dynamic_island:not(:is(.expanded, :hover)) .play_history_btn {
+  display: none !important;
+}
+
+/* Collapsed playing — tight Apple Music silhouette: art + waves only */
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) {
+  min-width: 0 !important;
+  width: max-content !important;
+  max-width: none !important;
+  height: 36px !important;
+  padding: 4px 10px 4px 4px !important;
+  gap: 8px !important;
+  justify-content: flex-start !important;
+  border-radius: 20px !important;
+  flex: 0 0 auto !important;
+}
+
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) #profile_play_history_container,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_item,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_artbox {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) a.rym-ext-island-vinyl {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+}
+
+.dynamic_island.rym-ext-island-playing:is(:hover, .expanded) a.rym-ext-island-vinyl {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_item img:not(.rym-ext-island-vinyl-label),
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) img.play_history_item_art:not(.rym-ext-island-vinyl-label) {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .rym-ext-island-now,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_text,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_content,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_infobox,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .play_history_comment,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .profile_set_listening_box,
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) #play_history_edit_box {
+  display: none !important;
+}
+
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .rym-ext-island-wave {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 16px !important;
+  height: 12px !important;
+  gap: 2px !important;
+}
+
+.dynamic_island.rym-ext-island-playing:not(:is(.expanded, :hover)) .rym-ext-island-wave-bar {
+  width: 2.5px !important;
+}
+
+/* Edit trigger — small down-chevron while playing (collapsed + expanded) */
+.dynamic_island .rym-ext-island-edit-trigger {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background: rgba(60, 60, 60, 0.85) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  order: 18 !important;
+  position: relative !important;
+  z-index: 5 !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+.dynamic_island.rym-ext-island-own.rym-ext-island-playing:is(:hover, .expanded):not(.rym-ext-island-editing) .rym-ext-island-edit-trigger {
+  display: inline-flex !important;
+}
+
+.dynamic_island .rym-ext-island-edit-trigger:hover {
+  background: rgba(80, 80, 80, 0.95) !important;
+  color: #ffffff !important;
+}
+
+.dynamic_island .rym-ext-island-edit-trigger:active {
+  transform: scale(0.94) !important;
+}
+
+.dynamic_island .rym-ext-island-edit-trigger svg {
+  display: block !important;
+}
+
+.dynamic_island.rym-ext-island-editing .rym-ext-island-edit-trigger {
+  display: none !important;
 }
 
 /* When expanded/hovered, align to flex-start for better layout */
@@ -676,7 +1128,7 @@
   align-items: center !important;
 }
 
-/* Play history infobox styles - integrated with dynamic island */
+/* Play history infobox — scoped base (non-island contexts keep simple stack) */
 .play_history_infobox {
   display: flex !important;
   flex-direction: column !important;
@@ -684,24 +1136,22 @@
   justify-content: center !important;
   min-width: 0 !important;
   flex-grow: 1 !important;
-  max-height: 41px !important;
   overflow: hidden !important;
-  gap: 0px !important;
+  gap: 2px !important;
   padding: 0 !important;
   margin: 0 !important;
 }
 
 .play_history_item_date {
   font-size: 10px !important;
-  color: rgba(255, 255, 255, 0.6) !important;
-  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-weight: 500 !important;
   margin: 0 !important;
   padding: 0 !important;
   line-height: 1.2 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
-  width: 100% !important;
 }
 
 .play_history_infobox_lower {
@@ -711,7 +1161,7 @@
   width: 100% !important;
   min-width: 0 !important;
   overflow: hidden !important;
-  gap: 1px !important;
+  gap: 0 !important;
 }
 
 .play_history_comment {
@@ -739,71 +1189,63 @@
   max-width: 100% !important;
 }
 
-/* Dynamic island specific styles for infobox */
+/*
+ * Island Now Playing — purpose-built text block (see syncIslandTrackMeta).
+ * Original RYM infobox is visually suppressed.
+ */
+/* Fully remove RYM infobox from layout — .rym-ext-island-now replaces it */
+.dynamic_island .rym-ext-island-infobox-src,
 .dynamic_island .play_history_infobox {
-  flex: 1 !important;
-  max-width: 100% !important;
-  justify-content: center !important;
-  min-width: 0 !important;
-}
-
-.dynamic_island:is(:hover, .expanded) .play_history_infobox {
-  justify-content: flex-start !important;
-}
-
-.dynamic_island .play_history_item_date {
-  font-size: 0 !important;
-  opacity: 0 !important;
-  max-height: 0 !important;
-  overflow: hidden !important;
-  transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
-              font-size 0.4s cubic-bezier(0.2, 0, 0, 1),
-              max-height 0.4s cubic-bezier(0.2, 0, 0, 1),
-              margin 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
-}
-
-.dynamic_island:is(:hover, .expanded) .play_history_item_date {
-  opacity: 1 !important;
-  font-size: 10px !important;
-  max-height: 16px !important;
-  transition: opacity 0.35s cubic-bezier(0.2, 0, 0, 1) 0.2s,
-              font-size 0.4s cubic-bezier(0.2, 0, 0, 1) 0.2s,
-              max-height 0.4s cubic-bezier(0.2, 0, 0, 1) 0.2s,
-              margin 0.4s cubic-bezier(0.2, 0, 0, 1) 0.2s !important;
-}
-
-.dynamic_island .play_history_comment {
-  font-size: 12px !important;
-  max-width: 100% !important;
-  transition: font-size 0.4s cubic-bezier(0.2, 0, 0, 1),
-              max-width 0.4s cubic-bezier(0.2, 0, 0, 1) !important;
-}
-
-.dynamic_island:is(:hover, .expanded) .play_history_comment {
-  font-size: 13px !important;
-  max-width: 280px !important;
-}
-
-.dynamic_island .play_history_comment .rendered_text {
-  font-size: inherit !important;
-  max-width: 100% !important;
-}
-
-/* Compact mode for dynamic island - hide date in collapsed state */
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_item_date {
   display: none !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_infobox {
+.dynamic_island .rym-ext-island-now {
+  display: none !important;
+  flex: 0 1 auto !important;
+  flex-direction: column !important;
   justify-content: center !important;
-  max-height: 32px !important;
-  align-items: center !important;
+  align-items: stretch !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  width: max-content !important;
+  max-width: 168px !important;
+  overflow: hidden !important;
+  padding: 0 2px 0 0 !important;
+  margin: 0 !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_comment {
-  font-size: 12px !important;
-  text-align: center !important;
-  max-width: 140px !important;
+.dynamic_island.rym-ext-island-playing:is(:hover, .expanded):not(.rym-ext-island-editing) .rym-ext-island-now {
+  display: flex !important;
+}
+
+.dynamic_island .rym-ext-island-now-title {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+}
+
+.dynamic_island .rym-ext-island-now-meta {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.15 !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.dynamic_island .rym-ext-island-now-meta[hidden] {
+  display: none !important;
 }
 
 .play_history_artbox {
@@ -811,52 +1253,158 @@
 }
 
 .dynamic_island .play_history_artbox {
-  margin-right: 6px !important;
-  margin-left: -2px !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
 .dynamic_island:is(:hover, .expanded) .play_history_artbox {
-  margin-right: 14px !important;
-  margin-left: 0 !important;
+  margin-right: 12px !important;
 }
 
-.dynamic_island:not(:is(.expanded, :hover)) .play_history_artbox {
-  margin-right: 6px !important;
-  margin-left: 0 !important;
+.dynamic_island:is(:hover, .expanded) .play_history_item img:not(.rym-ext-island-vinyl-label),
+.dynamic_island:is(:hover, .expanded) img.play_history_item_art:not(.rym-ext-island-vinyl-label) {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* Vinyl spinning animation */
+.dynamic_island:is(:hover, .expanded) .play_history_item a.rym-ext-island-vinyl img,
+.dynamic_island:is(:hover, .expanded) a.rym-ext-island-vinyl .rym-ext-island-vinyl-label {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+.dynamic_island:is(:hover, .expanded) .play_history_item {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  gap: 0 !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: max-content !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.dynamic_island:is(:hover, .expanded) #profile_play_history_container {
+  max-height: none !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Vinyl spinning animation — whole disc rotates (label art included) */
 @keyframes vinyl-spin {
-  0% { 
-    transform: rotate(0deg) !important; 
-  }
-  100% { 
-    transform: rotate(360deg) !important; 
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* Accessibility - respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .play_history_item img {
-    animation: none !important;
-  }
-  .dynamic_island .play_history_item img {
+  .play_history_item img,
+  .dynamic_island .play_history_item img,
+  .dynamic_island .rym-ext-island-vinyl {
     animation: none !important;
   }
 }
 
-/* Vinyl spinning animation for album art images - Hover only */
-img.play_history_item_art,
-.dynamic_island img.play_history_item_art {
-  transition: transform 0.3s ease !important;
-}
-
-img.play_history_item_art:hover {
+/* Non-island art can still spin on hover */
+img.play_history_item_art:not(.rym-ext-island-vinyl-label):hover {
   animation: vinyl-spin 1.5s linear infinite !important;
 }
 
+/* —— Apple Music island waveform + idle glyph —— */
+.rym-ext-island-wave {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  gap: 2.5px !important;
+  height: 14px !important;
+  width: 18px !important;
+  margin-left: 6px !important;
+  margin-right: 2px !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 4 !important;
+  order: 20 !important;
+}
 
-.dynamic_island img.play_history_item_art:hover {
-  animation: vinyl-spin 1.5s linear infinite !important;
-  cursor: pointer !important;
+.rym-ext-island-idle .rym-ext-island-wave {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.rym-ext-island-wave-bar {
+  display: block !important;
+  width: 3px !important;
+  min-height: 3px !important;
+  border-radius: 999px !important;
+  background: var(--rym-primary, #66C1EE) !important;
+  transform-origin: bottom center !important;
+  animation: rym-island-wave 0.9s ease-in-out infinite !important;
+}
+
+.rym-ext-island-wave-bar:nth-child(1) {
+  height: 5px !important;
+  animation-delay: 0s !important;
+}
+.rym-ext-island-wave-bar:nth-child(2) {
+  height: 11px !important;
+  animation-delay: 0.12s !important;
+}
+.rym-ext-island-wave-bar:nth-child(3) {
+  height: 7px !important;
+  animation-delay: 0.24s !important;
+}
+.rym-ext-island-wave-bar:nth-child(4) {
+  height: 13px !important;
+  animation-delay: 0.06s !important;
+}
+
+.rym-ext-island-idle .rym-ext-island-wave-bar {
+  background: rgba(255, 255, 255, 0.35) !important;
+  animation: none !important;
+  height: 4px !important;
+}
+
+.rym-ext-island-glyph {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 4 !important;
+  order: 0 !important;
+}
+
+.rym-ext-island-glyph svg {
+  display: block !important;
+  opacity: 0.9 !important;
+}
+
+.dynamic_island.rym-ext-island-playing #profile_play_history_container {
+  justify-content: flex-start !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  width: max-content !important;
+}
+
+
+@keyframes rym-island-wave {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.85; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rym-ext-island-wave-bar {
+    animation: none !important;
+  }
 }

@@ -1,0 +1,707 @@
+/* One published list (rateyourmusic.com/list/<user>/<list>/).
+   Theme variables live on body, so the page tokens do too. */
+
+html.rym-ext-list-page body {
+    --rym-ext-lp-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --rym-ext-lp-text-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --rym-ext-lp-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --rym-ext-lp-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --rym-ext-lp-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 42%, transparent);
+    --rym-ext-lp-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 8%, transparent);
+    --rym-ext-lp-accent: var(--rym-primary, rgb(var(--rym-ext-accent-rgb)));
+    --rym-ext-lp-accent-label: color-mix(in srgb, var(--rym-ext-lp-accent) 84%, transparent);
+    /* Row metrics follow the compact chart view in charts.css. */
+    --rym-ext-lp-cover: 95px;
+    --rym-ext-lp-row-pad: 18px;
+    --rym-ext-lp-gap: 21px;
+    --rym-ext-lp-lift: calc(var(--rym-ext-lp-cover) * 0.15);
+}
+
+html.rym-ext-list-page body #content {
+    box-sizing: border-box !important;
+    max-width: 1120px !important;
+    padding: 24px 24px 48px !important;
+    color: var(--rym-ext-lp-text) !important;
+    font-family: var(--rym-ext-lp-font) !important;
+}
+
+html.rym-ext-list-page body #content,
+html.rym-ext-list-page body #content * {
+    -webkit-text-fill-color: currentColor;
+}
+
+html.rym-ext-list-page body #content .ui_breadcrumb {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 20px !important;
+}
+
+html.rym-ext-list-page body #content :is(.ui_breadcrumb_item, .ui_breadcrumb_link, .ui_breadcrumb_item > span) {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--rym-ext-lp-muted) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content .ui_breadcrumb_item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+html.rym-ext-list-page body #content .ui_breadcrumb_item::before {
+    content: none !important;
+}
+
+html.rym-ext-list-page body #content .ui_breadcrumb_item + .ui_breadcrumb_item::before {
+    content: "/" !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    background: none !important;
+    filter: none !important;
+    color: var(--rym-ext-lp-faint) !important;
+}
+
+html.rym-ext-list-page body #content .ui_breadcrumb_link:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content > .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 28px 40px !important;
+    margin: 0 0 8px !important;
+    padding: 0 0 22px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-lp-hairline) !important;
+}
+
+html.rym-ext-list-page body #content > .row > .columns {
+    float: none !important;
+    width: auto !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-list-page body #content > .row > .large-8 {
+    flex: 1 1 420px !important;
+    min-width: 0 !important;
+}
+
+html.rym-ext-list-page body #content > .row > .large-4 {
+    flex: 0 1 280px !important;
+    min-width: 220px !important;
+}
+
+html.rym-ext-list-page body #content > .row h1 {
+    margin: 0 !important;
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-family: var(--rym-ext-lp-font) !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+
+html.rym-ext-list-page body #content > .row .large-8 > p {
+    margin: 6px 0 0 !important;
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+}
+
+html.rym-ext-list-page body #content > .row a.user {
+    color: var(--rym-ext-lp-text) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content > .row a.user:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content > .row .large-8 > div[style*="float"] {
+    float: none !important;
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-list-page body #content > .row .large-8 > div[style*="float"] img {
+    display: block !important;
+    width: 132px !important;
+    height: auto !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 20px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+}
+
+html.rym-ext-list-page body #content > .row .large-8 > div[style*="float"] br,
+html.rym-ext-list-page body #content > .row .large-8 > div[style*="float"] span {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content > .row .large-8 blockquote,
+html.rym-ext-list-page body #content > .row .large-8 .rendered_text {
+    max-width: 640px !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--rym-ext-lp-text) !important;
+    font-size: 14px !important;
+    font-style: normal !important;
+    line-height: 1.55 !important;
+}
+
+html.rym-ext-list-page body #content h5 {
+    margin: 0 0 12px !important;
+}
+
+html.rym-ext-list-page body #content .smallcomment_area {
+    height: auto !important;
+    max-height: 280px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-list-page body #content .comment {
+    margin: 0 !important;
+    padding: 0 0 10px !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-lp-hairline) !important;
+    color: var(--rym-ext-lp-text) !important;
+}
+
+html.rym-ext-list-page body #content .comment + .comment {
+    padding-top: 10px !important;
+}
+
+html.rym-ext-list-page body #content table.commenttbl td {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    vertical-align: top !important;
+}
+
+html.rym-ext-list-page body #content table.commenttbl td.commenttblpic {
+    width: 32px !important;
+    padding-right: 10px !important;
+}
+
+html.rym-ext-list-page body #content table.commenttbl img.rym-ext-comment-avatar {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+html.rym-ext-list-page body #content .commentheadera {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 2px 8px !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-list-page body #content .comment_name a.user {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content .comment_vote_date {
+    color: var(--rym-ext-lp-faint) !important;
+    font-size: 11px !important;
+    font-style: normal !important;
+}
+
+html.rym-ext-list-page body #content .commentbody {
+    margin-top: 2px !important;
+    color: var(--rym-ext-lp-text) !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+html.rym-ext-list-page body #content .comment a[id^="reportComment"] {
+    color: var(--rym-ext-lp-faint) !important;
+    font-size: 11px !important;
+    font-style: normal !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #list_comments_commentarea > div:has(#list_comments_dummybutton) {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-list-page body #content #list_comments_dummybutton {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #list_comments_dummybutton:hover {
+    color: var(--rym-ext-lp-accent) !important;
+    background: transparent !important;
+}
+
+html.rym-ext-list-page body #content #nav_bottom {
+    margin: 0 !important;
+    padding: 14px 0 !important;
+    background: transparent !important;
+    text-align: right !important;
+}
+
+html.rym-ext-list-page body #content .navspan {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 2px 4px !important;
+}
+
+html.rym-ext-list-page body #content .navpage {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content :is(.navlinkcurrent, .navlinknum, .navlinknext, .navlinkprev) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 26px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content .navlinkcurrent {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 -2px 0 var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content :is(.navlinknum, .navlinknext, .navlinkprev):hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content :is(.navlinkprev, .navlinknext) {
+    padding: 0 2px !important;
+    color: var(--rym-ext-lp-text) !important;
+}
+
+html.rym-ext-list-page body #content .navlinkprev {
+    margin-right: 8px !important;
+}
+
+html.rym-ext-list-page body #content .navlinknext {
+    margin-left: 8px !important;
+}
+
+html.rym-ext-list-page body #content #user_list {
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr.show-for-small-table-row {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr:is(.trodd, .treven) {
+    background: transparent !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr:is(.trodd, .treven) > td {
+    box-sizing: content-box !important;
+    padding: var(--rym-ext-lp-row-pad) 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-lp-hairline) !important;
+    vertical-align: top !important;
+    color: var(--rym-ext-lp-text) !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr:is(.trodd, .treven) > td.number {
+    width: 34px !important;
+    padding-right: 10px !important;
+    color: var(--rym-ext-lp-faint) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    font-variant-numeric: tabular-nums !important;
+    text-align: right !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr:is(.trodd, .treven) > td.list_art {
+    width: var(--rym-ext-lp-cover) !important;
+    min-width: var(--rym-ext-lp-cover) !important;
+    max-width: var(--rym-ext-lp-cover) !important;
+    padding-right: var(--rym-ext-lp-gap) !important;
+    text-align: left !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art a {
+    display: block !important;
+    width: fit-content !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art div:has(img) {
+    position: static !important;
+    width: var(--rym-ext-lp-cover) !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art div img {
+    position: static !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art img {
+    display: block !important;
+    width: var(--rym-ext-lp-cover) !important;
+    height: var(--rym-ext-lp-cover) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    border: none !important;
+    border-radius: 5px !important;
+    box-shadow: 0 6px 16px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+}
+
+html.rym-ext-list-page body #content #user_list:has(td.list_art img) tr.rym-ext-list-brief > td.rym-ext-list-entry {
+    padding-top: calc(var(--rym-ext-lp-row-pad) - var(--rym-ext-lp-lift)) !important;
+    padding-bottom: calc(var(--rym-ext-lp-row-pad) + var(--rym-ext-lp-lift)) !important;
+    vertical-align: middle !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr.rym-ext-list-brief:has(img[id^="img_F_"]) {
+    --rym-ext-lp-lift: 20px;
+}
+
+html.rym-ext-list-page body #content #user_list tr.rym-ext-list-brief:has(img[id^="img_b_"], img[id^="img_k_"]) {
+    --rym-ext-lp-lift: 0px;
+}
+
+html.rym-ext-list-page body #content #user_list td.main_entry {
+    padding-right: 16px !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.main_entry > :is(h2, h3, b) {
+    margin: 0 !important;
+    font-family: var(--rym-ext-lp-font) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.main_entry > h2:has(+ h3):has(a.list_artist) {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-list-page body #content #user_list h2.list_song,
+html.rym-ext-list-page body #content #user_list h2.list_song a.song {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 15px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list h2.list_song a.song:hover,
+html.rym-ext-list-page body #content #user_list h3.list_song_artists a:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content #user_list h3.list_song_artists,
+html.rym-ext-list-page body #content #user_list h3.list_song_artists a {
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list .list_song_title_date {
+    margin-left: 6px !important;
+    color: var(--rym-ext-lp-faint) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-list-page body #content #user_list .credited_name {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-list-page body #content #user_list a.list_artist {
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list h2 a.list_artist,
+html.rym-ext-list-page body #content #user_list td.main_entry > b a.list_artist {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-list-page body #content #user_list a.list_film {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 15px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list a.list_film:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content #user_list a.list_album {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 15px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list h2:has(+ h3) a.list_artist {
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-list-page body #content #user_list :is(a.list_artist, a.list_album):hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content #user_list .rel_date {
+    margin-left: 6px !important;
+    padding: 0 !important;
+    color: var(--rym-ext-lp-faint) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.main_entry .rendered_text {
+    display: block !important;
+    max-width: 640px !important;
+    margin-top: 4px !important;
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.main_entry br {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.main_entry > .hide-for-small-block {
+    display: block !important;
+    margin-top: 4px !important;
+}
+
+html.rym-ext-list-page body #content #user_list td:last-child:empty {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content > .row .large-8 > p:has(a.genre) {
+    margin-top: 8px !important;
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-list-page body #content > .row a.genre {
+    color: var(--rym-ext-lp-muted) !important;
+    font-style: normal !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content > .row a.genre:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr.rym-ext-list-spacer {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr.rym-ext-list-credit > td {
+    padding: 0 0 var(--rym-ext-lp-row-pad) !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-lp-hairline) !important;
+    color: var(--rym-ext-lp-faint) !important;
+    font-size: 12px !important;
+    text-align: left !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art br,
+html.rym-ext-list-page body #content #user_list td.list_art span {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art :is(img, picture, picture img) {
+    display: block !important;
+    width: var(--rym-ext-lp-cover) !important;
+    height: var(--rym-ext-lp-cover) !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    border-radius: 5px !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art img[id^="img_F_"] {
+    width: var(--rym-ext-lp-cover) !important;
+    height: 134px !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art img[id^="img_b_"] {
+    width: var(--rym-ext-lp-cover) !important;
+    height: auto !important;
+    max-height: 64px !important;
+    object-fit: contain !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.list_art img[id^="img_k_"] {
+    height: auto !important;
+    max-height: 126px !important;
+    object-fit: contain !important;
+}
+
+html.rym-ext-list-page body #content #user_list :is(td.generic_item, td.main_entry, td:not(.list_art):not(.number):not(:empty)) {
+    padding-right: 16px !important;
+}
+
+html.rym-ext-list-page body #content #user_list :is(.generic_title, h2.list_label) {
+    display: block !important;
+    margin: 0 !important;
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-family: var(--rym-ext-lp-font) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+}
+
+html.rym-ext-list-page body #content #user_list .generic_title:empty {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list a.list_label {
+    color: var(--rym-ext-lp-text-strong) !important;
+    font-size: 15px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list a.list_label:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content #user_list :is(td.generic_item, td.main_entry) .hide-for-small-block {
+    display: block !important;
+    margin-top: 4px !important;
+}
+
+html.rym-ext-list-page body #content #user_list :is(.generic_desc, td.main_entry) .rendered_text {
+    display: block !important;
+    max-width: 680px !important;
+    color: var(--rym-ext-lp-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+html.rym-ext-list-page body #content #user_list .rendered_text a {
+    color: var(--rym-ext-lp-text) !important;
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, var(--rym-ext-lp-accent) 55%, transparent) !important;
+    text-underline-offset: 3px !important;
+}
+
+html.rym-ext-list-page body #content #user_list .rendered_text a:hover {
+    color: var(--rym-ext-lp-accent) !important;
+}
+
+html.rym-ext-list-page body #content #user_list .rendered_text .quote {
+    display: block !important;
+    margin: 8px 0 0 !important;
+    padding: 0 0 0 12px !important;
+    border-left: 2px solid color-mix(in srgb, var(--rym-ext-lp-accent) 45%, transparent) !important;
+    color: var(--rym-ext-lp-muted) !important;
+}
+
+html.rym-ext-list-page body #content #user_list td.generic_item > .hide-for-small-block > br {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list :is(td.main_entry, td.generic_item) .rendered_text br {
+    display: inline !important;
+}
+
+html.rym-ext-list-page body #content #user_list .rendered_text br + br + br {
+    display: none !important;
+}
+
+html.rym-ext-list-page body #content #user_list tr:has(> td.list_art:empty):has(> td.main_entry) > td.list_art {
+    height: var(--rym-ext-lp-cover) !important;
+}
+
+html.rym-ext-list-page body #content #user_list:not(:has(td.list_art img)) tr:has(> td.list_art:empty) > td.list_art {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 48em) {
+    html.rym-ext-list-page body {
+        --rym-ext-lp-cover: 72px;
+        --rym-ext-lp-row-pad: 14px;
+        --rym-ext-lp-gap: 16px;
+    }
+
+    html.rym-ext-list-page body #content #user_list td.list_art img[id^="img_F_"] {
+        height: 102px !important;
+    }
+
+    html.rym-ext-list-page body #content #user_list tr.rym-ext-list-brief:has(img[id^="img_F_"]) {
+        --rym-ext-lp-lift: 14px;
+    }
+}
+
+html.rym-ext-list-page body footer {
+    border-top: 1px solid var(--rym-ext-lp-hairline) !important;
+    color: var(--rym-ext-lp-muted) !important;
+}

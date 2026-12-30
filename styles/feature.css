@@ -1,0 +1,266 @@
+/* Feature articles (rateyourmusic.com/feature/…): the home page's navy surface, hairlines and gold labels, set as a
+   ranked long read. Tokens, base surface, links and the review sidebar come from styles/home.css.
+   The root font size here is 10px, so sizes are in px. */
+
+html.page_featured_page {
+    --rym-ext-feature-width: 1120px;
+    --rym-ext-feature-art: 360px;
+    --rym-ext-feature-gap: 48px;
+    --rym-ext-feature-measure: 680px;
+}
+
+html.page_featured_page body .page_feature {
+    max-width: var(--rym-ext-feature-width) !important;
+    margin: 0 auto !important;
+    font-size: 15px !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+/* Header */
+
+html.page_featured_page body .page_feature_header {
+    padding: 48px 0 32px !important;
+    text-align: center !important;
+}
+
+html.page_featured_page body .page_feature_header_image {
+    max-width: 280px !important;
+}
+
+html.page_featured_page body .page_feature_header_image_inner {
+    overflow: hidden !important;
+    border-radius: var(--rym-ext-home-cover-radius) !important;
+    box-shadow: var(--rym-ext-home-cover-shadow) !important;
+}
+
+html.page_featured_page body .page_feature_header h1 {
+    margin: 32px 0 0 !important;
+    font-size: 40px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.15 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+/* Introduction */
+
+html.page_featured_page body .page_feature_introduction {
+    padding: 32px 0 48px !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline-strong) !important;
+}
+
+html.page_featured_page body .page_feature_introduction_inner {
+    max-width: 640px !important;
+    width: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_featured_page body .page_feature_introduction_inner .rendered_text {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+html.page_featured_page body #content .page_feature_introduction_inner a:not(.user) {
+    color: var(--rym-ext-home-text-strong) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--rym-ext-home-accent-line) !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px !important;
+}
+
+html.page_featured_page body #content .page_feature_introduction_inner a:not(.user):hover {
+    color: var(--rym-ext-home-accent) !important;
+    text-decoration-color: currentColor !important;
+}
+
+html.page_featured_page body .page_feature_introduction_inner tt {
+    font-family: inherit !important;
+    font-size: 12px !important;
+    letter-spacing: 0.02em !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_featured_page body .page_feature_introduction_inner tt a.user {
+    font-weight: 600 !important;
+}
+
+/* Ranked entries: one hairline-separated row each, cover and sidebar on the left, the write-up on the right */
+
+html.page_featured_page body .page_feature_item {
+    margin: 0 !important;
+    padding: 56px 0 !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_featured_page body .page_feature_main.row {
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+@media (min-width: 48.1em) {
+    html.page_featured_page body .page_feature_main.row {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: var(--rym-ext-feature-gap) !important;
+    }
+
+    html.page_featured_page body .page_feature_main.row::before,
+    html.page_featured_page body .page_feature_main.row::after {
+        display: none !important;
+    }
+
+    html.page_featured_page body .page_feature_art_column {
+        float: none !important;
+        flex: 0 0 var(--rym-ext-feature-art) !important;
+        width: var(--rym-ext-feature-art) !important;
+        max-width: var(--rym-ext-feature-art) !important;
+        padding: 0 !important;
+    }
+}
+
+html.page_featured_page body #content .page_feature_main_inner {
+    float: none !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+/* The frame keeps RYM's inline aspect ratio, so lazy-loaded art holds its space before it arrives. */
+html.page_featured_page body .page_feature_art {
+    overflow: hidden !important;
+    margin: 0 0 24px !important;
+    border-radius: var(--rym-ext-home-cover-radius) !important;
+    box-shadow: var(--rym-ext-home-cover-shadow) !important;
+}
+
+html.page_featured_page body .page_feature_art img {
+    object-fit: cover !important;
+}
+
+/* Rank, title and artist stack as one heading: a small gold "No. 1" label in the section-label style, the title,
+   then the artist. The label's cap height starts level with the cover's top edge. */
+html.page_featured_page body .page_feature_main_info {
+    margin: 0 0 24px !important;
+}
+
+html.page_featured_page body .page_feature_main_info_number {
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    background: none !important;
+    border-radius: 0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    text-align: left !important;
+    text-transform: uppercase !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-accent-label) !important;
+    text-box: trim-both cap alphabetic;
+}
+
+html.page_featured_page body .page_feature_main_info_number::before {
+    content: "No.\00a0";
+}
+
+html.page_featured_page body .page_feature_main_info_rest {
+    min-width: 0 !important;
+}
+
+html.page_featured_page body .page_feature_title {
+    max-width: var(--rym-ext-feature-measure) !important;
+    margin: 0 0 6px !important;
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+    text-wrap: balance;
+}
+
+html.page_featured_page body #content .page_feature_title a.album {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.012em !important;
+    line-height: 1.25 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_featured_page body .page_feature_title_year {
+    margin-left: 2px !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_featured_page body .page_feature_artist {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+html.page_featured_page body #content .page_feature_artist a.artist {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html.page_featured_page body #content :is(.page_feature_title a.album, .page_feature_artist a.artist):hover {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+/* Review */
+
+html.page_featured_page body .page_review_feature_author {
+    margin: 0 0 12px !important;
+    font-size: 13px !important;
+    line-height: 28px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_featured_page body .page_review_feature_author img {
+    width: 28px !important;
+    height: 28px !important;
+    margin: 0 10px 0 0 !important;
+    vertical-align: middle !important;
+    object-fit: cover !important;
+    border-radius: 999px !important;
+}
+
+html.page_featured_page body .page_review_feature_author a.user {
+    font-weight: 600 !important;
+}
+
+html.page_featured_page body .page_review_feature_rating {
+    margin: 0 0 20px !important;
+}
+
+html.page_featured_page body .page_review_feature_body {
+    max-width: var(--rym-ext-feature-measure) !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_featured_page body .page_review_feature_body .rendered_text {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+html.page_featured_page body .page_review_feature_body b {
+    font-weight: 600 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}

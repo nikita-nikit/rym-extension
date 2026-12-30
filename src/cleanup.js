@@ -110,12 +110,13 @@ function removeEmptySpacerRows() {
 // Add unique class to "more..." link cells (td colspan="5" with more link)
 function classifyMoreLinkCells() {
   try {
-    const moreCells = document.querySelectorAll('td[colspan="5"]');
+    const moreCells = document.querySelectorAll('td[colspan]');
     moreCells.forEach(td => {
-      const moreLink = td.querySelector('a[href*="/collection/"][href*="/recent/"]');
-      if (moreLink && moreLink.textContent.trim() === 'more...') {
-        td.classList.add('rym-ext-more-cell');
-      }
+      const moreLink = [...td.querySelectorAll('a')].find((link) => {
+        const href = link.getAttribute('href') || '';
+        return link.textContent.trim() === 'more...' && /\/recent\/?$/.test(href);
+      });
+      if (moreLink) td.classList.add('rym-ext-more-cell');
     });
   } catch (e) {
     console.error('Error classifying more link cells:', e);

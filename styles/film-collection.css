@@ -1,0 +1,120 @@
+/* Film collection (rateyourmusic.com/film_collection/<user>/).
+   Posters stay portrait, and each film reads as a title, director, cast, and genres.
+   Theme variables live on body, so the page tokens do too. */
+
+html.scope_film.rym-ext-catalog-page body {
+    --rym-ext-film-text-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --rym-ext-film-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --rym-ext-film-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --rym-ext-film-accent: var(--rym-primary, rgb(var(--rym-ext-accent-rgb)));
+    --rym-ext-film-poster-w: 64px;
+    --rym-ext-film-poster-h: 92px;
+    --rym-ext-mc-cover: 64px;
+}
+
+html.scope_film.rym-ext-catalog-page.rym-ext-reviews-page body {
+    --rym-ext-film-poster-w: 80px;
+    --rym-ext-film-poster-h: 114px;
+    --rym-ext-mc-cover: 80px;
+}
+
+
+
+
+/* Posters are portrait. The shared catalog rule squares every thumbnail. */
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-catalog-table td.or_q_thumb_album a {
+    display: block !important;
+    width: var(--rym-ext-film-poster-w) !important;
+    height: var(--rym-ext-film-poster-h) !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-catalog-table .or_q_thumb_album img {
+    display: block !important;
+    width: var(--rym-ext-film-poster-w) !important;
+    height: var(--rym-ext-film-poster-h) !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    border-radius: 6px !important;
+    box-shadow: 0 8px 20px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content td.or_q_thumb_album br,
+html.scope_film.rym-ext-catalog-page body #content td.or_q_thumb_album span {
+    display: none !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-heading {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 2px 8px !important;
+    min-width: 0 !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .or_q_albumartist a.film {
+    display: inline !important;
+    color: var(--rym-ext-film-text-strong) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    text-decoration: none !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .or_q_albumartist a.film:hover {
+    color: var(--rym-ext-film-accent) !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-heading .smallgray {
+    margin: 0 !important;
+    color: var(--rym-ext-film-muted) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-director,
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-cast,
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-genres {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-director {
+    color: var(--rym-ext-film-text) !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-cast,
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-genres,
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-genres a.film_genre {
+    color: var(--rym-ext-film-muted) !important;
+    font-style: normal !important;
+    text-decoration: none !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-genres a.film_genre:hover {
+    color: var(--rym-ext-film-accent) !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-director b {
+    font-weight: 500 !important;
+    color: inherit !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .rym-ext-film-cast b {
+    font-weight: 400 !important;
+    color: inherit !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .or_q_albumartist a.film > span {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: var(--rym-ext-film-muted) !important;
+}
+
+html.scope_film.rym-ext-catalog-page body #content .or_q_albumartist a.film:hover > span {
+    color: inherit !important;
+}

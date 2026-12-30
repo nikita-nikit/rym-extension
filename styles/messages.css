@@ -1,0 +1,565 @@
+/* Messages inbox and a single message (rateyourmusic.com/messages/).
+   Theme variables live on body, so the page tokens do too. */
+
+html.rym-ext-messages-page body {
+    --rym-ext-msg-bg: var(--rym-bg-primary, #0a0a0f);
+    --rym-ext-msg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --rym-ext-msg-text-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --rym-ext-msg-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --rym-ext-msg-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --rym-ext-msg-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 8%, transparent);
+    --rym-ext-msg-accent: var(--rym-primary, #f9d477);
+    --rym-ext-msg-accent-label: color-mix(in srgb, var(--rym-primary, #f9d477) 84%, transparent);
+    --rym-ext-msg-hover: color-mix(in srgb, var(--rym-text-primary, #fff) 4%, transparent);
+}
+
+html.rym-ext-messages-page { background-color: #ffffff !important; }
+html.rym-ext-messages-page:has(> body.theme_night) { background-color: #0a0a0f !important; }
+html.rym-ext-messages-page:has(> body.theme_loveless) { background-color: #2e151b !important; }
+
+html.rym-ext-messages-page body,
+html.rym-ext-messages-page body #content_wrapper,
+html.rym-ext-messages-page body #content_wrapper_outer,
+html.rym-ext-messages-page body #content,
+html.rym-ext-messages-page body #page_header,
+html.rym-ext-messages-page body footer {
+    background: var(--rym-ext-msg-bg) !important;
+    background-image: none !important;
+}
+
+html.rym-ext-messages-page body #content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 28px 16px 48px !important;
+    color: var(--rym-ext-msg-text) !important;
+    font-family: var(--rym-ext-msg-font) !important;
+}
+
+html.rym-ext-messages-page body #content,
+html.rym-ext-messages-page body #content * {
+    -webkit-text-fill-color: currentColor;
+}
+
+html.rym-ext-messages-page body #content .ui_breadcrumb,
+html.rym-ext-messages-page body #content .ui_breadcrumb a,
+html.rym-ext-messages-page body #content .ui_breadcrumb span {
+    font-size: 12px !important;
+    color: var(--rym-ext-msg-muted) !important;
+}
+
+html.rym-ext-messages-page body #content .ui_breadcrumb a:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-messages-page .rym-ext-msg-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    margin: 28px 0 8px !important;
+    padding: 0 0 10px !important;
+    border-bottom: 1px solid var(--rym-ext-msg-hairline) !important;
+}
+
+html.rym-ext-messages-page .rym-ext-msg-head h4 {
+    margin: 0 !important;
+    color: var(--rym-ext-msg-accent-label) !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-messages-page .rym-ext-msg-head form,
+html.rym-ext-messages-page .rym-ext-msg-head fieldset {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-messages-page body #content input[type="text"] {
+    width: 180px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--rym-text-primary, #fff) 22%, transparent) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--rym-ext-msg-text-strong) !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-messages-page body #content input[type="text"]:focus {
+    outline: none !important;
+    border-bottom-color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-messages-page body #content input[type="submit"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 32px !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-messages-page body #content input[type="submit"]:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-messages-page body #content .gotopage {
+    margin: 0 !important;
+    padding: 4px 0 8px !important;
+    text-align: center !important;
+}
+
+html.rym-ext-messages-page body #content .gotopage br {
+    display: none !important;
+}
+
+html.rym-ext-messages-page body #content .gotopage a {
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-messages-page body #content .gotopage a:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen {
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    border-collapse: collapse !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th,
+html.rym-ext-messages-page body #content table.mbgen td {
+    padding: 10px 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-msg-hairline) !important;
+    color: var(--rym-ext-msg-text) !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th {
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen td {
+    font-size: 13px !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen tr,
+html.rym-ext-messages-page body #content table.mbgen tr.shaded {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen tr:hover td {
+    background: var(--rym-ext-msg-hover) !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen tr:hover td {
+    background: var(--rym-ext-msg-hover) !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th:nth-child(3),
+html.rym-ext-messages-page body #content table.mbgen td:nth-child(3) {
+    display: none !important;
+}
+
+html.rym-ext-messages-page body #content table.rym-ext-msg-no-replies th:nth-child(2),
+html.rym-ext-messages-page body #content table.rym-ext-msg-no-replies td:nth-child(2) {
+    display: none !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th:nth-child(1),
+html.rym-ext-messages-page body #content table.mbgen td:nth-child(1) {
+    width: 28px !important;
+    padding-left: 0 !important;
+    padding-right: 8px !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th:nth-child(2),
+html.rym-ext-messages-page body #content table.mbgen td:nth-child(2) {
+    width: 72px !important;
+    color: var(--rym-ext-msg-muted) !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th:nth-child(4),
+html.rym-ext-messages-page body #content table.mbgen td:nth-child(4) {
+    width: 168px !important;
+    white-space: nowrap !important;
+    color: var(--rym-ext-msg-muted) !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen th:nth-child(5),
+html.rym-ext-messages-page body #content table.mbgen td:nth-child(5) {
+    width: 160px !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+    accent-color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-messages-page body #content .rym-ext-msg-replied {
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen a.user {
+    color: var(--rym-ext-msg-text) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen td:nth-child(6) a {
+    color: var(--rym-ext-msg-text-strong) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen a:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen a.rym-ext-msg-empty {
+    color: var(--rym-ext-msg-muted) !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen td.cellheader {
+    padding: 12px 0 0 !important;
+    border-bottom: none !important;
+    text-align: right !important;
+}
+
+html.rym-ext-messages-page body #content table.mbgen td.cellheader input[type="submit"] {
+    line-height: 1.2 !important;
+}
+
+html.rym-ext-messages-page body #content .rym-ext-msg-legend {
+    margin: 20px 0 0 !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-messages-page body footer {
+    border-top: 1px solid var(--rym-ext-msg-hairline) !important;
+    color: var(--rym-ext-msg-muted) !important;
+}
+
+/* Single message */
+
+html.rym-ext-message-view body #content > table {
+    width: 100% !important;
+    margin: 18px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-message-view body #content > table > tbody > tr > td {
+    vertical-align: top !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-message-view body #content > table > tbody > tr > td:first-child {
+    width: auto !important;
+    padding: 0 36px 0 0 !important;
+}
+
+html.rym-ext-message-view body #content > table > tbody > tr > td:last-child {
+    width: 340px !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-message-view #pmcontainer,
+html.rym-ext-message-view #pminfo,
+html.rym-ext-message-view #pmbody,
+html.rym-ext-message-view #pmsubject {
+    width: auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-message-view #pminfo .rtop,
+html.rym-ext-message-view #pminfo .rbottom,
+html.rym-ext-message-view #pmbody .rtop,
+html.rym-ext-message-view #pmbody .rbottom,
+html.rym-ext-message-view #pmsubject .rtop1,
+html.rym-ext-message-view #pmsubject .rbottom1 {
+    display: none !important;
+}
+
+html.rym-ext-message-view #pminfo {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+    column-gap: 16px !important;
+    align-items: start !important;
+    align-content: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 0 16px !important;
+    border-bottom: 1px solid var(--rym-ext-msg-hairline) !important;
+}
+
+html.rym-ext-message-view #pminfo > div {
+    display: none !important;
+}
+
+html.rym-ext-message-view #pminfo > a {
+    grid-row: 1 / span 3 !important;
+}
+
+html.rym-ext-message-view #pminfo img {
+    display: block !important;
+    float: none !important;
+    width: 72px !important;
+    height: 72px !important;
+    max-height: none !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+}
+
+html.rym-ext-message-view #pminfo p {
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+}
+
+html.rym-ext-message-view #pminfo p:first-of-type {
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+}
+
+html.rym-ext-message-view #pminfo a.user {
+    color: var(--rym-ext-msg-text-strong) !important;
+    font-size: 18px !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-message-view #pminfo em {
+    font-style: normal !important;
+}
+
+html.rym-ext-message-view #pminfo p:nth-of-type(2) {
+    margin-top: 4px !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-message-view #pminfo p:nth-of-type(3) {
+    display: flex !important;
+    gap: 14px !important;
+    margin-top: 10px !important;
+}
+
+html.rym-ext-message-view #pminfo a.btn {
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-message-view #pminfo a.btn:hover,
+html.rym-ext-message-view #pminfo a.user:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-view #pmbody {
+    padding: 16px 0 0 88px !important;
+}
+
+html.rym-ext-message-view #pmsubject {
+    margin: 0 !important;
+}
+
+html.rym-ext-message-view #pmsubject .subject {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    color: var(--rym-ext-msg-text-strong) !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+html.rym-ext-message-view #pmsubject .subject.rym-ext-msg-empty {
+    color: var(--rym-ext-msg-muted) !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-message-view #pmbody .rendered_text {
+    color: var(--rym-ext-msg-text) !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+}
+
+html.rym-ext-message-view #pmbody p {
+    margin: 0 !important;
+}
+
+html.rym-ext-message-view #pmbody p:has(> br:only-child) {
+    display: none !important;
+}
+
+html.rym-ext-message-view .pmwarning {
+    margin-top: 20px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-message-view .pmwarning a {
+    color: var(--rym-ext-msg-muted) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-message-view .pmwarning a:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-view #conversation_history {
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+}
+
+html.rym-ext-message-view #conversation_history tr,
+html.rym-ext-message-view #conversation_history td {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-message-view #conversation_history td {
+    padding: 10px 0 !important;
+    border-bottom: 1px solid var(--rym-ext-msg-hairline) !important;
+    color: var(--rym-ext-msg-text) !important;
+    text-align: left !important;
+}
+
+html.rym-ext-message-view #conversation_history td.medium {
+    padding: 0 0 10px !important;
+    color: var(--rym-ext-msg-accent-label) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-align: left !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-message-view #conversation_history tr:nth-child(2) td {
+    padding-top: 8px !important;
+}
+
+html.rym-ext-message-view #conversation_history a {
+    color: var(--rym-ext-msg-text-strong) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-message-view #conversation_history a:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-view #conversation_history .ch_subject_i::before,
+html.rym-ext-message-view #conversation_history .ch_subject_o::before {
+    display: block !important;
+    margin-bottom: 2px !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+}
+
+html.rym-ext-message-view #conversation_history .ch_subject_i::before {
+    content: "Received" !important;
+}
+
+html.rym-ext-message-view #conversation_history .ch_subject_o::before {
+    content: "Sent" !important;
+}
+
+html.rym-ext-message-view #conversation_history .ch_subject_i span,
+html.rym-ext-message-view #conversation_history .ch_subject_o span,
+html.rym-ext-message-view #conversation_history .ch_date,
+html.rym-ext-message-view #conversation_history .ch_body {
+    margin-left: 0 !important;
+    text-align: left !important;
+}
+
+html.rym-ext-message-view #conversation_history .ch_date {
+    margin-top: 2px !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-message-view #conversation_history .ch_body {
+    margin-top: 6px !important;
+    color: var(--rym-ext-msg-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+html.rym-ext-message-view #conversation_history td.ch_selected {
+    background: color-mix(in srgb, var(--rym-text-primary, #fff) 6%, transparent) !important;
+}
+
+html.rym-ext-message-view #conversation_history a.rym-ext-msg-empty {
+    color: var(--rym-ext-msg-muted) !important;
+    font-weight: 400 !important;
+}

@@ -1,4 +1,4 @@
-/* ========================================
+﻿/* ========================================
    RYM Extension - Release Page Styling
    Color changes only - preserving original layout
    
@@ -7,57 +7,60 @@
    - release-navigation.css - Navigation between releases
    - release-tracklist.css - Track listing styles
    - release-comments.css - Comments section
+   - release-catalog.css - Catalog rows, ratings block
    ======================================== */
+
+@import url("./release-catalog.css");
 
 /* ========================================
    LEFT COLUMN - Album Artwork & Info
    ======================================== */
 
 /* Main left column container */
-#column_container_left.release_left_column {
+:is(#column_container_left, .film_left_column).release_left_column {
   background: var(--rym-bg-primary) !important;
   border-color: var(--rym-border) !important;
 }
 
 /* Album artwork frame */
-#column_container_left .page_release_art_frame {
+:is(#column_container_left, .film_left_column) .page_release_art_frame {
   background: var(--rym-bg-secondary) !important;
   border-color: var(--rym-border) !important;
   box-shadow: 0 4px 12px var(--rym-shadow) !important;
 }
 
 /* Album cover image */
-#column_container_left .page_release_art_frame img {
+:is(#column_container_left, .film_left_column) .page_release_art_frame img {
   border-color: var(--rym-border) !important;
   box-shadow: 0 2px 8px var(--rym-shadow-strong) !important;
 }
 
 /* Buy/purchase links in left column */
-#column_container_left a {
+:is(#column_container_left, .film_left_column) a {
   color: var(--rym-primary) !important;
   transition: all 0.3s ease !important;
 }
 
-#column_container_left a:hover {
+:is(#column_container_left, .film_left_column) a:hover {
   color: var(--rym-primary-light) !important;
 }
 
 /* Text elements in left column */
-#column_container_left,
-#column_container_left .page_section {
+:is(#column_container_left, .film_left_column),
+:is(#column_container_left, .film_left_column) .page_section {
   color: var(--rym-text-primary) !important;
 }
 
 /* Any buttons or interactive elements */
-#column_container_left button,
-#column_container_left .btn {
+:is(#column_container_left, .film_left_column) button,
+:is(#column_container_left, .film_left_column) .btn {
   background: var(--rym-primary) !important;
   color: var(--rym-text-inverse) !important;
   border-color: var(--rym-primary) !important;
 }
 
-#column_container_left button:hover,
-#column_container_left .btn:hover {
+:is(#column_container_left, .film_left_column) button:hover,
+:is(#column_container_left, .film_left_column) .btn:hover {
   background: var(--rym-primary-dark) !important;
 }
 
@@ -66,13 +69,13 @@
    ======================================== */
 
 /* Main release right column container */
-#column_container_right.release_right_column {
+:is(#column_container_right, .release_right_column).release_right_column {
   background: var(--rym-bg-secondary) !important;
 }
 
 /* Section containers */
-#column_container_right .section_main_info,
-#column_container_right .section_outer {
+:is(#column_container_right, .release_right_column) .section_main_info,
+:is(#column_container_right, .release_right_column) .section_outer {
   background: var(--rym-bg-primary) !important;
   border-color: var(--rym-border) !important;
   box-shadow: 0 4px 12px var(--rym-shadow) !important;
@@ -80,14 +83,17 @@
 }
 
 /* General page section container (album header) */
-#column_container_right .page_section {
+:is(#column_container_right, .release_right_column) .page_section {
   background: var(--rym-bg-primary) !important;
   border-color: var(--rym-border) !important;
   box-shadow: 0 4px 12px var(--rym-shadow) !important;
+  border-radius: 12px !important;
+  /* Allow popovers (e.g. catalog dropdown) to escape the header card */
+  overflow: visible !important;
 }
 
 /* Album title */
-#column_container_right .album_title {
+:is(#column_container_right, .release_right_column) .album_title {
   color: var(--rym-text-primary) !important;
   display: flex;
   flex-wrap: wrap;
@@ -100,46 +106,46 @@
 }
 
 /* Album shortcut input */
-#column_container_right .album_shortcut {
+:is(#column_container_right, .release_right_column) .album_shortcut {
   background: var(--rym-bg-primary) !important;
   border-color: var(--rym-border) !important;
   color: var(--rym-text-primary) !important;
 }
 
 /* Artist links */
-#column_container_right a.artist,
-#column_container_right .album_artist_small a {
+:is(#column_container_right, .release_right_column) a.artist,
+:is(#column_container_right, .release_right_column) .album_artist_small a {
   color: var(--rym-primary) !important;
 }
 
-#column_container_right a.artist:hover,
-#column_container_right .album_artist_small a:hover {
+:is(#column_container_right, .release_right_column) a.artist:hover,
+:is(#column_container_right, .release_right_column) .album_artist_small a:hover {
   color: var(--rym-primary-light) !important;
 }
 
 /* All text elements */
-#column_container_right,
-#column_container_right .page_section,
-#column_container_right .album_artist_small,
-#column_container_right .show-for-small {
+:is(#column_container_right, .release_right_column),
+:is(#column_container_right, .release_right_column) .page_section,
+:is(#column_container_right, .release_right_column) .album_artist_small,
+:is(#column_container_right, .release_right_column) .show-for-small {
   color: var(--rym-text-primary) !important;
 }
 
 /* Color bar table */
-#column_container_right table.color_bar {
+:is(#column_container_right, .release_right_column) table.color_bar {
   background: var(--rym-bg-tertiary) !important;
   border-color: var(--rym-border) !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
 }
 
-#column_container_right table.color_bar tr,
-#column_container_right table.color_bar td {
+:is(#column_container_right, .release_right_column) table.color_bar tr,
+:is(#column_container_right, .release_right_column) table.color_bar td {
   height: 8px !important;
   padding: 0 !important;
 }
 
-#column_container_right table.color_bar td {
+:is(#column_container_right, .release_right_column) table.color_bar td {
   color: inherit !important; /* let currentColor mirror the swatch bg */
   border-color: var(--rym-border) !important;
   position: relative;
@@ -147,7 +153,7 @@
   transition: box-shadow 260ms ease, filter 260ms ease;
 }
 
-#column_container_right table.color_bar td:hover {
+:is(#column_container_right, .release_right_column) table.color_bar td:hover {
   box-shadow:
     0 0 10px 4px currentColor,
     0 0 14px 8px currentColor;
@@ -155,52 +161,52 @@
 }
 
 /* Info labels */
-#column_container_right .release_pri_genres,
-#column_container_right .release_sec_genres,
-#column_container_right .release_descriptors,
-#column_container_right .info_hdr {
+:is(#column_container_right, .release_right_column) .release_pri_genres,
+:is(#column_container_right, .release_right_column) .release_sec_genres,
+:is(#column_container_right, .release_right_column) .release_descriptors,
+:is(#column_container_right, .release_right_column) .info_hdr {
   color: var(--rym-text-primary) !important;
 }
 
-#column_container_right .info_content {
+:is(#column_container_right, .release_right_column) .info_content {
   color: var(--rym-text-secondary) !important;
 }
 
 /* Genre and descriptor tags */
-#column_container_right .genre {
+:is(#column_container_right, .release_right_column) .genre {
   background: transparent !important;
   border-color: transparent !important;
   color: var(--rym-text-primary) !important;
 }
 
-#column_container_right .genre a {
+:is(#column_container_right, .release_right_column) .genre a {
   color: var(--rym-text-primary) !important;
 }
 
-#column_container_right .descriptor {
+:is(#column_container_right, .release_right_column) .descriptor {
   background: var(--rym-bg-tertiary) !important;
   border-color: var(--rym-border) !important;
   color: var(--rym-text-primary) !important;
 }
 
-#column_container_right .descriptor a {
+:is(#column_container_right, .release_right_column) .descriptor a {
   color: var(--rym-text-primary) !important;
 }
 
 /* Track listings */
-#column_container_right .tracklist,
-#column_container_right .tracks {
+:is(#column_container_right, .release_right_column) .tracklist,
+:is(#column_container_right, .release_right_column) .tracks {
   background: var(--rym-bg-secondary) !important;
 }
 
-#column_container_right .track {
+:is(#column_container_right, .release_right_column) .track {
   color: var(--rym-text-primary) !important;
   border-color: var(--rym-border-light) !important;
 }
 
 /* Credits and info sections */
-#column_container_right .album_info,
-#column_container_right .credits_section {
+:is(#column_container_right, .release_right_column) .album_info,
+:is(#column_container_right, .release_right_column) .credits_section {
   background: var(--rym-bg-tertiary) !important;
   border-color: var(--rym-border) !important;
   color: var(--rym-text-primary) !important;
@@ -209,21 +215,21 @@
   margin: 0 !important;
 }
 
-#column_container_right td:has(> table.album_info) {
+:is(#column_container_right, .release_right_column) td:has(> table.album_info) {
   padding: 0 !important;
 }
 
-#column_container_right .album_info tr {
+:is(#column_container_right, .release_right_column) .album_info tr {
   border-bottom: 1px solid var(--rym-border-light) !important;
   background: linear-gradient(to right, var(--rym-bg-secondary) 0%, var(--rym-bg-primary) 100%) !important;
   color: var(--rym-primary-dark) !important;
 }
 
-#column_container_right .album_info tr:last-child {
+:is(#column_container_right, .release_right_column) .album_info tr:last-child {
   border-bottom: none !important;
 }
 
-#column_container_right .album_info th.info_hdr {
+:is(#column_container_right, .release_right_column) .album_info th.info_hdr {
   width: 140px !important;
   font-weight: 700 !important;
   color: var(--rym-primary-dark) !important;
@@ -232,100 +238,918 @@
   font-size: 16px !important;
 }
 
-#column_container_right .album_info td {
+:is(#column_container_right, .release_right_column) .album_info td {
   padding: 0 !important;
   color: var(--rym-primary-dark) !important;
 }
 
-#column_container_right .album_info a {
+:is(#column_container_right, .release_right_column) .album_info a {
   color: var(--rym-primary) !important;
 }
 
-#column_container_right .album_info a:hover {
+:is(#column_container_right, .release_right_column) .album_info a:hover {
   color: var(--rym-primary-light) !important;
 }
 
 /* General links */
-#column_container_right a {
+:is(#column_container_right, .release_right_column) a {
   color: var(--rym-primary) !important;
 }
 
-#column_container_right a:hover {
+:is(#column_container_right, .release_right_column) a:hover {
   color: var(--rym-primary-light) !important;
 }
 
 /* Buttons */
-#column_container_right button,
-#column_container_right .btn,
-#column_container_right input[type="button"],
-#column_container_right input[type="submit"] {
+:is(#column_container_right, .release_right_column) button,
+:is(#column_container_right, .release_right_column) .btn,
+:is(#column_container_right, .release_right_column) input[type="button"],
+:is(#column_container_right, .release_right_column) input[type="submit"] {
   background: var(--rym-primary) !important;
   color: var(--rym-text-inverse) !important;
   border-color: var(--rym-primary) !important;
 }
 
-#column_container_right button:hover,
-#column_container_right .btn:hover,
-#column_container_right input[type="button"]:hover,
-#column_container_right input[type="submit"]:hover {
+:is(#column_container_right, .release_right_column) button:hover,
+:is(#column_container_right, .release_right_column) .btn:hover,
+:is(#column_container_right, .release_right_column) input[type="button"]:hover,
+:is(#column_container_right, .release_right_column) input[type="submit"]:hover {
   background: var(--rym-primary-dark) !important;
 }
 
 /* Rating section */
-#column_container_right .rating_container {
+:is(#column_container_right, .release_right_column) .rating_container {
   background: var(--rym-bg-tertiary) !important;
   border-color: var(--rym-primary) !important;
 }
 
-#column_container_right .avg_rating {
+/* Rating info tabs (Ratings / Cataloged) */
+:is(#column_container_right, .release_right_column) .rating_info_table {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-top: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  color: var(--rym-text-primary) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+:is(#column_container_right, .release_right_column) .rating_info_tab {
+  background: transparent !important;
+  color: var(--rym-text-primary) !important;
+  border-right: 1px solid var(--rym-border-light) !important;
+  padding: 8px 12px !important;
+  cursor: pointer !important;
+  flex: 1 1 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 32px !important;
+  line-height: 1.2 !important;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+:is(#column_container_right, .release_right_column) .rating_info_tab:last-child {
+  border-right: none !important;
+}
+
+:is(#column_container_right, .release_right_column) .rating_info_tab:hover {
+  background: var(--rym-bg-tertiary) !important;
+  color: var(--rym-primary) !important;
+  border-color: var(--rym-primary-alpha) !important;
+}
+
+:is(#column_container_right, .release_right_column) .rating_info_tab.active {
+  background: var(--rym-primary) !important;
+  color: var(--rym-text-inverse) !important;
+  border-color: var(--rym-primary) !important;
+  box-shadow: 0 2px 10px var(--rym-shadow-strong) !important;
+}
+
+:is(#column_container_right, .release_right_column) .rating_info_tab b {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+
+/* Rating/Catalog pagination (navspan) */
+:is(#column_container_right, .release_right_column) .navspan {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 10px !important;
+  background: var(--rym-bg-secondary) !important;
+  color: var(--rym-text-primary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 1px 4px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .navspan .navpage {
+  color: var(--rym-text-secondary) !important;
+  font-weight: 600 !important;
+}
+
+:is(#column_container_right, .release_right_column) .navspan .navlinkcurrent {
+  background: var(--rym-primary) !important;
+  color: var(--rym-text-inverse) !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 4px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .navspan .navlinknum {
+  color: var(--rym-primary) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  transition: background 150ms ease, color 150ms ease !important;
+}
+
+:is(#column_container_right, .release_right_column) .navspan .navlinknum:hover {
+  background: var(--rym-bg-tertiary) !important;
+  color: var(--rym-primary-dark) !important;
+}
+
+:is(#column_container_right, .release_right_column) .navspan .navdot {
+  color: var(--rym-text-muted) !important;
+}
+
+
+/* My Catalog (user rating widget) */
+:is(#column_container_right, .release_right_column) .release_my_catalog {
+  background: var(--rym-bg-primary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 4px 12px var(--rym-shadow) !important;
+  padding: 8px 10px !important;
+  color: var(--rym-text-primary) !important;
+  /* Align all catalog controls on one baseline */
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+}
+
+:is(#column_container_right, .release_right_column) .release_my_catalog:focus-within {
+  border-color: var(--rym-primary) !important;
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .release_my_catalog .my_catalog_rating,
+:is(#column_container_right, .release_right_column) .release_my_catalog [id^="my_catalog_rating_"] {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+  color: inherit !important;
+  box-sizing: border-box;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1 !important;
+}
+
+:is(#column_container_right, .release_right_column) .release_my_catalog .my_catalog_rating:hover,
+:is(#column_container_right, .release_right_column) .release_my_catalog [id^="my_catalog_rating_"]:hover {
+  border-color: var(--rym-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .release_my_catalog .my_catalog_rating:focus,
+:is(#column_container_right, .release_right_column) .release_my_catalog [id^="my_catalog_rating_"]:focus {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .release_my_catalog [id^="rating_stars_"],
+:is(#column_container_right, .release_right_column) .release_my_catalog .rating_stars {
+  filter: drop-shadow(0 1px 2px var(--rym-shadow)) !important;
+}
+
+/* My Catalog (listening button) */
+:is(#column_container_right, .release_right_column) .my_catalog_listening .listening_btn,
+:is(#column_container_right, .release_right_column) .my_catalog_listening #listening_btn {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  color: var(--rym-text-primary) !important;
+  padding: 4px 9px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+  box-sizing: border-box;
+  min-height: 28px;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_listening .listening_btn:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_listening #listening_btn:hover {
+  border-color: var(--rym-primary) !important;
+  background: var(--rym-bg-tertiary) !important;
+  box-shadow: 0 4px 12px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_listening .listening_btn:active,
+:is(#column_container_right, .release_right_column) .my_catalog_listening #listening_btn:active {
+  transform: translateY(1px);
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_listening .listening_btn:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_listening .listening_btn:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_listening #listening_btn:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_listening #listening_btn:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .tag_btn,
+:is(#column_container_right, .release_right_column) .review_btn,
+:is(#column_container_right, .release_right_column) .track_rating_btn,
+:is(#column_container_right, .release_right_column) .bump_btn,
+:is(#column_container_right, .release_right_column) #tag_btn,
+:is(#column_container_right, .release_right_column) #review_btn,
+:is(#column_container_right, .release_right_column) #track_rating_btn,
+:is(#column_container_right, .release_right_column) [id^="bump_btn_"] {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  color: var(--rym-text-primary) !important;
+  padding: 4px 9px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+  box-sizing: border-box;
+  min-height: 28px;
+}
+
+/* Bump should only appear when the release is actually catalogued.
+   RYM's markup doesn't reliably reflect this via .bumpable, so gate off the
+   ownership state on the catalog button. */
+:is(#column_container_right, .release_right_column) .release_my_catalog .bump_btn,
+:is(#column_container_right, .release_right_column) .release_my_catalog [id^="bump_btn_"] {
+  display: none !important;
+}
+
+:is(#column_container_right, .release_right_column) .release_my_catalog:has(.my_catalog_catalog .catalog_btn.catalog_o) .bump_btn,
+:is(#column_container_right, .release_right_column) .release_my_catalog:has(.my_catalog_catalog .catalog_btn.catalog_w) .bump_btn,
+:is(#column_container_right, .release_right_column) .release_my_catalog:has(.my_catalog_catalog .catalog_btn.catalog_u) .bump_btn,
+:is(#column_container_right, .release_right_column) .release_my_catalog:has(.my_catalog_catalog .catalog_btn.catalog_o) [id^="bump_btn_"],
+:is(#column_container_right, .release_right_column) .release_my_catalog:has(.my_catalog_catalog .catalog_btn.catalog_w) [id^="bump_btn_"],
+:is(#column_container_right, .release_right_column) .release_my_catalog:has(.my_catalog_catalog .catalog_btn.catalog_u) [id^="bump_btn_"] {
+  display: inline-flex !important;
+}
+
+:is(#column_container_right, .release_right_column) .tag_btn:hover,
+:is(#column_container_right, .release_right_column) .review_btn:hover,
+:is(#column_container_right, .release_right_column) .track_rating_btn:hover,
+:is(#column_container_right, .release_right_column) .bump_btn:hover,
+:is(#column_container_right, .release_right_column) #tag_btn:hover,
+:is(#column_container_right, .release_right_column) #review_btn:hover,
+:is(#column_container_right, .release_right_column) #track_rating_btn:hover,
+:is(#column_container_right, .release_right_column) [id^="bump_btn_"]:hover {
+  border-color: var(--rym-primary) !important;
+  background: var(--rym-bg-tertiary) !important;
+  box-shadow: 0 4px 12px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .tag_btn:active,
+:is(#column_container_right, .release_right_column) .review_btn:active,
+:is(#column_container_right, .release_right_column) .track_rating_btn:active,
+:is(#column_container_right, .release_right_column) .bump_btn:active,
+:is(#column_container_right, .release_right_column) #tag_btn:active,
+:is(#column_container_right, .release_right_column) #review_btn:active,
+:is(#column_container_right, .release_right_column) #track_rating_btn:active,
+:is(#column_container_right, .release_right_column) [id^="bump_btn_"]:active {
+  transform: translateY(1px);
+}
+
+:is(#column_container_right, .release_right_column) .tag_btn:focus,
+:is(#column_container_right, .release_right_column) .tag_btn:focus-visible,
+:is(#column_container_right, .release_right_column) .review_btn:focus,
+:is(#column_container_right, .release_right_column) .review_btn:focus-visible,
+:is(#column_container_right, .release_right_column) .track_rating_btn:focus,
+:is(#column_container_right, .release_right_column) .track_rating_btn:focus-visible,
+:is(#column_container_right, .release_right_column) .bump_btn:focus,
+:is(#column_container_right, .release_right_column) .bump_btn:focus-visible,
+:is(#column_container_right, .release_right_column) #tag_btn:focus,
+:is(#column_container_right, .release_right_column) #tag_btn:focus-visible,
+:is(#column_container_right, .release_right_column) #review_btn:focus,
+:is(#column_container_right, .release_right_column) #review_btn:focus-visible,
+:is(#column_container_right, .release_right_column) #track_rating_btn:focus,
+:is(#column_container_right, .release_right_column) #track_rating_btn:focus-visible,
+:is(#column_container_right, .release_right_column) [id^="bump_btn_"]:focus,
+:is(#column_container_right, .release_right_column) [id^="bump_btn_"]:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags:active,
+:is(#column_container_right, .release_right_column) .my_catalog_review:active,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks:active {
+  transform: translateY(1px);
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_tags:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_review:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_review:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags input,
+:is(#column_container_right, .release_right_column) .my_catalog_tags textarea,
+:is(#column_container_right, .release_right_column) .my_catalog_review input,
+:is(#column_container_right, .release_right_column) .my_catalog_review textarea,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks textarea,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks select {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 10px !important;
+  color: var(--rym-text-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags input:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_tags textarea:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_review input:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_review textarea:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks textarea:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks select:focus {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+  border-color: var(--rym-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags button,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="button"],
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="submit"],
+:is(#column_container_right, .release_right_column) .my_catalog_review button,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="button"],
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="submit"],
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks button,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="button"],
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="submit"] {
+  /* If these sections contain real form buttons, keep them consistent too */
+  background: var(--rym-bg-secondary) !important;
+  color: var(--rym-text-primary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  padding: 6px 10px !important;
+  line-height: 1.2 !important;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags button:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="button"]:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="submit"]:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_review button:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="button"]:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="submit"]:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks button:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="button"]:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="submit"]:hover {
+  border-color: var(--rym-primary) !important;
+  background: var(--rym-bg-tertiary) !important;
+  box-shadow: 0 4px 12px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags button:active,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="button"]:active,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="submit"]:active,
+:is(#column_container_right, .release_right_column) .my_catalog_review button:active,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="button"]:active,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="submit"]:active,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks button:active,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="button"]:active,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_tags button:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_tags button:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="button"]:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="button"]:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="submit"]:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_tags input[type="submit"]:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_review button:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_review button:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="button"]:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="button"]:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="submit"]:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_review input[type="submit"]:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks button:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks button:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="button"]:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="button"]:focus-visible,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="submit"]:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_rate_tracks input[type="submit"]:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* My Catalog (wishlist/collection button) */
+:is(#column_container_right, .release_right_column) .my_catalog_catalog {
+  color: var(--rym-text-primary) !important;
+  position: relative;
+  overflow: visible !important;
+  z-index: 2000;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  color: var(--rym-text-primary) !important;
+  padding: 4px 9px !important;
+  line-height: 1 !important;
+  position: relative;
+  overflow: visible !important;
+  box-sizing: border-box;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn > span,
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn span[id^="catalog_text_"] {
+  display: inline-flex;
+  align-items: center;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn:hover {
+  border-color: var(--rym-primary) !important;
+  background: var(--rym-bg-tertiary) !important;
+  box-shadow: 0 4px 12px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn:active {
+  transform: translateY(1px);
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn span,
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn span[id^="catalog_text_"] {
+  color: inherit !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn_options {
+  /* RYM controls visibility via inline JS; we just theme it */
+  background: var(--rym-bg-primary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px var(--rym-shadow-strong) !important;
+  padding: 6px !important;
+  /* Ensure dropdown overlays surrounding header elements */
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  left: 0 !important;
+  z-index: 9999 !important;
+  overflow: visible !important;
+}
+
+/* Hover "bridge" so menu doesn't vanish moving to options */
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn_options::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+  background: transparent;
+}
+
+/* Keep the menu open when moving from button into the options */
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn:hover .catalog_btn_options,
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn .catalog_btn_options:hover {
+  display: block !important;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn_option {
+  background: transparent !important;
+  border-radius: 10px !important;
+  color: var(--rym-text-primary) !important;
+  padding: 8px 10px !important;
+  transition: background 160ms ease, color 160ms ease;
+  cursor: pointer;
+}
+
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn_option:hover,
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn_option:focus,
+:is(#column_container_right, .release_right_column) .my_catalog_catalog .catalog_btn_option:focus-visible {
+  background: var(--rym-bg-secondary) !important;
+  color: var(--rym-primary) !important;
+}
+
+/* My Catalog (format selector) */
+:is(#column_container_right, .release_right_column) .format_btn {
+  position: relative;
+  overflow: visible !important;
+  color: var(--rym-text-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .format_btn > span,
+:is(#column_container_right, .release_right_column) .format_btn span[id^="format_text_"] {
+  display: inline-block;
+  background: var(--rym-bg-tertiary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  padding: 6px 10px !important;
+  line-height: 1.2 !important;
+  color: inherit !important;
+}
+
+:is(#column_container_right, .release_right_column) .format_btn:hover > span,
+:is(#column_container_right, .release_right_column) .format_btn:hover span[id^="format_text_"] {
+  border-color: var(--rym-primary) !important;
+  background: var(--rym-bg-tertiary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .format_btn_options {
+  background: var(--rym-bg-primary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px var(--rym-shadow-strong) !important;
+  padding: 6px !important;
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  left: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* Hover "bridge" so menu doesn't vanish moving to options */
+:is(#column_container_right, .release_right_column) .format_btn_options::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+  background: transparent;
+}
+.format_btn {
+  background: transparent !important;
+}
+
+/* Keep format menu open when hovering options */
+:is(#column_container_right, .release_right_column) .format_btn:hover .format_btn_options,
+:is(#column_container_right, .release_right_column) .format_btn .format_btn_options:hover {
+  display: block !important;
+}
+
+:is(#column_container_right, .release_right_column) .format_btn_option {
+  background: transparent !important;
+  border-radius: 10px !important;
+  color: var(--rym-text-primary) !important;
+  padding: 8px 10px !important;
+  transition: background 160ms ease, color 160ms ease;
+  cursor: pointer;
+}
+
+:is(#column_container_right, .release_right_column) .format_btn_option:hover,
+:is(#column_container_right, .release_right_column) .format_btn_option:focus,
+:is(#column_container_right, .release_right_column) .format_btn_option:focus-visible {
+  background: var(--rym-bg-secondary) !important;
+  color: var(--rym-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .format_btn_option.default_format {
+  font-weight: 600;
+}
+
+/* ========================================
+   ISSUES LIST (color-only theming)
+   ======================================== */
+:is(#column_container_right, .release_right_column) ul.issues,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info,
+:is(#column_container_right, .release_right_column) ul.issues.expanded li.issue_info {
+  color: var(--rym-text-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues {
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+}
+
+/* Use separators between items (no spacing changes) */
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info + li.issue_info {
+  border-top: 1px solid var(--rym-border-light) !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info.release_view,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info.release_view > a {
+  line-height: 1.05 !important;
+}
+
+/* Make the "Release view" row less tall */
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info.release_view > a {
+  padding: 4px 10px !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_info_top,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_info_bottom,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .main_issue_info,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_title {
+  line-height: 1.1 !important;
+}
+
+:is(#column_container_right, .release_right_column) #expand_button.expand_button,
+:is(#column_container_right, .release_right_column) .expand_button#expand_button,
+:is(#column_container_right, .release_right_column) .expand_button {
+  margin: 0 !important;
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border-light) !important;
+  color: var(--rym-text-primary) !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+  border-radius: 0 0 12px 12px !important;
+  cursor: pointer;
+}
+
+:is(#column_container_right, .release_right_column) #expand_button.expand_button:hover,
+:is(#column_container_right, .release_right_column) .expand_button#expand_button:hover,
+:is(#column_container_right, .release_right_column) .expand_button:hover {
+  border-color: var(--rym-primary) !important;
+  background: var(--rym-bg-tertiary) !important;
+  box-shadow: 0 4px 12px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_info_top,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_info_bottom,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .main_issue_info {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info a {
+  color: var(--rym-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info a:hover {
+  color: var(--rym-primary-light) !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_title,
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_title a {
+  color: var(--rym-text-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) ul.issues li.issue_info .issue_img {
+  border-color: var(--rym-border) !important;
+  box-shadow: 0 2px 8px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .avg_rating {
   background: transparent !important;
   border-color: transparent !important;
 }
 
-#column_container_right .avg_rating .avg_rating_num {
+:is(#column_container_right, .release_right_column) .avg_rating .avg_rating_num {
   color: var(--rym-primary) !important;
 }
 
 /* Statistics */
-#column_container_right .num_ratings,
-#column_container_right .num_reviews {
+:is(#column_container_right, .release_right_column) .num_ratings,
+:is(#column_container_right, .release_right_column) .num_reviews {
   color: var(--rym-text-secondary) !important;
 }
 
 /* Tables */
-#column_container_right table {
+:is(#column_container_right, .release_right_column) table {
   background: var(--rym-bg-secondary) !important;
 }
 
-#column_container_right table th {
+:is(#column_container_right, .release_right_column) table th {
   background: var(--rym-bg-tertiary) !important;
   color: var(--rym-text-primary) !important;
   border-color: var(--rym-border) !important;
 }
 
-#column_container_right table td {
+:is(#column_container_right, .release_right_column) table td {
   color: var(--rym-text-primary) !important;
   border-color: var(--rym-border-light) !important;
 }
 
 /* Reviews */
-#column_container_right .review,
-#column_container_right .comment {
+:is(#column_container_right, .release_right_column) .review,
+:is(#column_container_right, .release_right_column) .comment {
   background: var(--rym-bg-secondary) !important;
   border-color: var(--rym-primary) !important;
   color: var(--rym-text-primary) !important;
 }
 
+/* Reviews toolbar (sorting + pagination) */
+:is(#column_container_right, .release_right_column) .review_list {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  padding: 7px 14px !important;
+  min-height: 34px !important;
+  margin: 0 0 12px !important;
+  background: var(--rym-bg-gradient-subtle) !important;
+  border: none !important;
+  border-radius: 0 0 10px 10px !important;
+  box-shadow: 0 2px 6px var(--rym-shadow) !important;
+  color: var(--rym-text-primary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .review_sort {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  flex: 1 1 auto !important;
+  align-self: center !important;
+  min-height: 26px !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choices {
+  align-items: center !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .review_sort b {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1.1 !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .review_sort b {
+  color: var(--rym-text-secondary) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choices {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choice {
+  background: var(--rym-bg-secondary) !important;
+  color: var(--rym-text-primary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 3px var(--rym-shadow) !important;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choice:hover {
+  background: var(--rym-bg-tertiary) !important;
+  border-color: var(--rym-primary) !important;
+  color: var(--rym-primary) !important;
+  box-shadow: 0 3px 8px var(--rym-shadow) !important;
+  transform: translateY(-1px);
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choice.selected {
+  background: linear-gradient(
+      to right,
+      var(--rym-primary) 0%,
+      var(--rym-primary-dark) 100%
+    ) !important;
+  color: var(--rym-text-inverse) !important;
+  border-color: var(--rym-primary-dark) !important;
+  box-shadow: 0 4px 12px var(--rym-shadow-strong) !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choice:focus,
+:is(#column_container_right, .release_right_column) .review_list .sort_choice:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .sort_choice:active {
+  transform: translateY(0);
+}
+
+:is(#column_container_right, .release_right_column) .review_list .page_list {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  min-height: 26px !important;
+  margin-left: auto !important;
+  font-size: 13px !important;
+  color: var(--rym-text-secondary) !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .navspan,
+:is(#column_container_right, .release_right_column) .review_list div.navspan {
+  margin-bottom: 0 !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .page_list b,
+:is(#column_container_right, .release_right_column) .review_list .page_list .selected,
+:is(#column_container_right, .release_right_column) .review_list .page_list span.current {
+  color: var(--rym-text-primary) !important;
+  font-weight: 700 !important;
+  padding: 5px 10px !important;
+  background: var(--rym-bg-secondary) !important;
+  border: 1px solid var(--rym-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .page_list a {
+  color: var(--rym-primary) !important;
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  border: 1px solid transparent !important;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .page_list a:hover {
+  color: var(--rym-primary-light) !important;
+  background: var(--rym-bg-tertiary) !important;
+  border-color: var(--rym-primary) !important;
+  box-shadow: 0 3px 8px var(--rym-shadow) !important;
+}
+
+:is(#column_container_right, .release_right_column) .review_list .page_list a:focus,
+:is(#column_container_right, .release_right_column) .review_list .page_list a:focus-visible {
+  outline: 2px solid var(--rym-primary) !important;
+  outline-offset: 2px !important;
+}
+
 /* Dividers */
-#column_container_right hr {
+:is(#column_container_right, .release_right_column) hr {
   background: var(--rym-border) !important;
   border-color: var(--rym-border) !important;
 }
 
 /* Metadata and small text */
-#column_container_right .metadata,
-#column_container_right .smallfont,
-#column_container_right small {
+:is(#column_container_right, .release_right_column) .metadata,
+:is(#column_container_right, .release_right_column) .smallfont,
+:is(#column_container_right, .release_right_column) small {
   color: var(--rym-text-muted) !important;
 }
 
@@ -334,7 +1158,7 @@
    ======================================== */
 
 /* Release page headers - used across multiple sections */
-#column_container_right .release_page_header,
+:is(#column_container_right, .release_right_column) .release_page_header,
 .credits_section .release_page_header,
 .release_page_header.hide-for-small {
   background: linear-gradient(to right, var(--rym-bg-secondary) 0%, var(--rym-bg-primary) 100%) !important;
@@ -371,8 +1195,8 @@
 }
 
 /* Credits list container */
-#column_container_right ul.credits,
-#column_container_right #credits_,
+:is(#column_container_right, .release_right_column) ul.credits,
+:is(#column_container_right, .release_right_column) #credits_,
 ul.credits,
 #credits_ {
   list-style: none !important;
@@ -385,8 +1209,8 @@ ul.credits,
 }
 
 /* Individual credit list item */
-#column_container_right ul.credits li,
-#column_container_right #credits_ li,
+:is(#column_container_right, .release_right_column) ul.credits li,
+:is(#column_container_right, .release_right_column) #credits_ li,
 ul.credits li,
 #credits_ li {
   padding: 8px 10px !important;
@@ -396,16 +1220,16 @@ ul.credits li,
   border-radius: 4px !important;
 }
 
-#column_container_right ul.credits li:last-child,
-#column_container_right #credits_ li:last-child,
+:is(#column_container_right, .release_right_column) ul.credits li:last-child,
+:is(#column_container_right, .release_right_column) #credits_ li:last-child,
 ul.credits li:last-child,
 #credits_ li:last-child {
   margin-bottom: 0 !important;
 }
 
 /* Artist link styling */
-#column_container_right ul.credits li a.artist,
-#column_container_right #credits_ li a.artist,
+:is(#column_container_right, .release_right_column) ul.credits li a.artist,
+:is(#column_container_right, .release_right_column) #credits_ li a.artist,
 ul.credits li a.artist,
 #credits_ li a.artist {
   color: var(--rym-text-primary) !important;
@@ -413,16 +1237,16 @@ ul.credits li a.artist,
   text-decoration: none !important;
 }
 
-#column_container_right ul.credits li a.artist:hover,
-#column_container_right #credits_ li a.artist:hover,
+:is(#column_container_right, .release_right_column) ul.credits li a.artist:hover,
+:is(#column_container_right, .release_right_column) #credits_ li a.artist:hover,
 ul.credits li a.artist:hover,
 #credits_ li a.artist:hover {
   color: var(--rym-primary) !important;
 }
 
 /* Role names */
-#column_container_right ul.credits li .role_name,
-#column_container_right #credits_ li .role_name,
+:is(#column_container_right, .release_right_column) ul.credits li .role_name,
+:is(#column_container_right, .release_right_column) #credits_ li .role_name,
 ul.credits li .role_name,
 #credits_ li .role_name {
   color: var(--rym-text-secondary) !important;

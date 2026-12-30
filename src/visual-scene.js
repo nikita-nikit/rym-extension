@@ -19,6 +19,8 @@ uniform float uPointerAmt;
 uniform float uLensRadius;
 uniform float uBillboard;
 uniform float uArc;
+uniform float uTime;
+uniform float uIdle;
 
 varying vec2 vUv;
 
@@ -34,6 +36,8 @@ void main() {
   float eased = easeInOutCubic(t);
   vec3 center = mix(aFrom, aTo, eased);
   center.z += sin(3.14159265 * eased) * (0.35 + aSeed) * uArc;
+  float breathe = sin(uTime * 0.7 + aSeed * 6.2831853);
+  center.y += breathe * uIdle;
 
   vec3 toCenter = center - uRayOrigin;
   float along = dot(toCenter, uRayDir);
@@ -139,7 +143,9 @@ function createCoverMaterial(texture, span, shared) {
       uPointerAmt: shared.pointerAmt,
       uLensRadius: shared.lensRadius,
       uBillboard: shared.billboard,
-      uArc: shared.arc
+      uArc: shared.arc,
+      uTime: shared.time,
+      uIdle: shared.idle
     },
     vertexShader: VISUAL_COVER_VERTEX,
     fragmentShader: VISUAL_COVER_FRAGMENT,
@@ -194,8 +200,50 @@ function mountVisualCoverView(host, packed) {
     throw new Error('WebGL is not available');
   }
 
-  renderer.setClearColor(0x12161c, 1);
+  renderer.setClearColor(0x10141a, 1);
   const scene = new THREE.Scene();
+  const backdropMaterial = new THREE.ShaderMaterial({
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uAspect: { value: 1 }
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = position.xy * 0.5 + 0.5;
+        gl_Position = vec4(position.xy, 1.0, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform float uAspect;
+      varying vec2 vUv;
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+      }
+      void main() {
+        vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+        float drift = uTime * 0.05;
+        vec2 glowA = p - vec2(-0.18 + sin(drift) * 0.08, 0.22 + cos(drift * 0.8) * 0.05);
+        vec2 glowB = p - vec2(0.42, -0.35 + sin(drift * 0.6) * 0.06);
+        float wash = exp(-dot(glowA, glowA) * 2.4) * 0.22 + exp(-dot(glowB, glowB) * 3.1) * 0.08;
+        float vignette = smoothstep(1.15, 0.25, length(p));
+        vec3 base = vec3(0.055, 0.067, 0.082);
+        vec3 ice = vec3(0.25, 0.55, 0.72);
+        vec3 color = mix(base * 0.72, base + ice * wash, vignette);
+        float grain = hash(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 13.0) - 0.5;
+        color += grain * 0.018;
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `
+  });
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), backdropMaterial);
+  backdrop.frustumCulled = false;
+  backdrop.renderOrder = -1;
+  scene.add(backdrop);
   const assembly = new THREE.Group();
   scene.add(assembly);
   const camera = new THREE.PerspectiveCamera(18, 1, 0.05, 800);
@@ -207,7 +255,9 @@ function mountVisualCoverView(host, packed) {
     pointerAmt: { value: 0 },
     lensRadius: { value: 3.4 },
     billboard: { value: 0 },
-    arc: { value: reduced ? 0 : 0.9 }
+    arc: { value: reduced ? 0 : 0.9 },
+    time: { value: 0 },
+    idle: { value: reduced ? 0 : 0.045 }
   };
   const meshes = [];
   const disposables = [];
@@ -260,7 +310,10 @@ function mountVisualCoverView(host, packed) {
     fragmentShader: 'uniform sampler2D uMap; varying vec2 vUv; void main() { gl_FragColor = vec4(texture2D(uMap, vUv).rgb, 1.0); }',
     toneMapped: false,
     depthTest: true,
-    depthWrite: true
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2
   });
   const focusCard = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), focusMaterial);
   focusCard.visible = false;
@@ -296,6 +349,8 @@ function mountVisualCoverView(host, packed) {
   let pointerInside = false;
   let currentLayout = null;
   let currentId = '';
+  let home = null;
+  let lastTapAt = 0;
   let morph = null;
   let dive = null;
 
@@ -367,6 +422,7 @@ function mountVisualCoverView(host, packed) {
     view.phi = fit.phi;
     camera.fov = fit.fov;
     camera.aspect = (host.clientWidth || 1) / Math.max(host.clientHeight || 1, 1);
+    backdropMaterial.uniforms.uAspect.value = camera.aspect;
     updateCamera();
   }
 
@@ -406,7 +462,7 @@ function mountVisualCoverView(host, packed) {
 
   function showCaption(item, arrived) {
     const name = visualCoverCaption(item);
-    caption.textContent = arrived && item.href ? `${name} · click again to open` : name;
+    caption.textContent = name;
     caption.hidden = false;
   }
 
@@ -433,21 +489,28 @@ function mountVisualCoverView(host, packed) {
     sharpToken += 1;
   }
 
+  function coverPoint(from, to, delay, seedAttr, local) {
+    livePosition(from, to, delay, seedAttr, local);
+    const seedValue = seedAttr ? seedAttr.getX(local) : 0;
+    live.y += Math.sin(shared.time.value * 0.7 + seedValue * Math.PI * 2) * shared.idle.value;
+    return live;
+  }
+
   function placeFocusCard() {
     if (!dive) return;
     const from = entryForItem(dive.item);
     if (!from) return;
-    livePosition(from.from, from.to, from.delay, from.seed, from.local);
+    coverPoint(from.from, from.to, from.delay, from.seed, from.local);
     const scale = from.scale ? from.scale.getX(from.local) : 1;
     focusCard.position.copy(live);
     focusCard.scale.set(scale, scale, 1);
-    if (currentLayout && currentLayout.spin) {
-      const outward = live.clone().normalize();
-      focusCard.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), outward);
-      focusCard.position.addScaledVector(outward, 0.05);
+    const cameraLocal = camera.position.clone();
+    assembly.worldToLocal(cameraLocal);
+    const toward = cameraLocal.sub(focusCard.position);
+    if (toward.lengthSq() > 1e-6) {
+      focusCard.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), toward.normalize());
     } else {
       focusCard.quaternion.identity();
-      focusCard.position.z += 0.05;
     }
     focusCard.visible = true;
   }
@@ -503,38 +566,42 @@ function mountVisualCoverView(host, packed) {
   }
 
   function pickCover() {
-    const origin = shared.rayOrigin.value;
-    const dir = shared.rayDir.value;
-    const lens = shared.lensRadius.value;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    assembly.updateMatrixWorld(true);
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const center = new THREE.Vector3();
+    const edge = new THREE.Vector3();
     let best = null;
-    let bestAlong = Infinity;
+    let bestDepth = Infinity;
+    let bestScreen = Infinity;
     meshes.forEach((entry) => {
       const from = entry.mesh.geometry.getAttribute('aFrom');
       const to = entry.mesh.geometry.getAttribute('aTo');
       const delay = entry.mesh.geometry.getAttribute('aDelay');
-      const scale = entry.mesh.geometry.getAttribute('aScale');
+      const scaleAttr = entry.mesh.geometry.getAttribute('aScale');
       const seed = entry.mesh.geometry.getAttribute('aSeed');
       entry.items.forEach((item, local) => {
-        livePosition(from, to, delay, seed, local);
-        const ox = live.x - origin.x;
-        const oy = live.y - origin.y;
-        const oz = live.z - origin.z;
-        const along = ox * dir.x + oy * dir.y + oz * dir.z;
-        if (along < 0.15) return;
-        const cx = origin.x + dir.x * along;
-        const cy = origin.y + dir.y * along;
-        const cz = origin.z + dir.z * along;
-        const dist = Math.hypot(live.x - cx, live.y - cy, live.z - cz);
-        const t = Math.min(1, Math.max(0, (dist - lens * 0.22) / (lens - lens * 0.22)));
-        const influence = (1 - t * t * (3 - 2 * t)) * shared.pointerAmt.value;
-        const liftedZ = live.z + influence * 1.25;
-        const dx = live.x - cx;
-        const dy = live.y - cy;
-        const dz = liftedZ - cz;
-        const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        const limit = (scale ? scale.getX(local) : 1) * (1 + influence * 0.46) * 0.52;
-        if (distance <= limit && along < bestAlong) {
-          bestAlong = along;
+        coverPoint(from, to, delay, seed, local);
+        const scale = scaleAttr ? scaleAttr.getX(local) : 1;
+        center.copy(live);
+        assembly.localToWorld(center);
+        edge.copy(center).addScaledVector(right, scale * 0.5);
+        const projected = center.clone().project(camera);
+        const projectedEdge = edge.project(camera);
+        if (projected.z < -1 || projected.z > 1) return;
+        const sx = (projected.x * 0.5 + 0.5) * rect.width + rect.left;
+        const sy = (-projected.y * 0.5 + 0.5) * rect.height + rect.top;
+        const half = Math.hypot(
+          (projectedEdge.x - projected.x) * rect.width * 0.5,
+          (projectedEdge.y - projected.y) * rect.height * 0.5
+        ) * (1 + shared.pointerAmt.value * 0.46);
+        const dx = pointerX - sx;
+        const dy = pointerY - sy;
+        const screenDist = dx * dx + dy * dy;
+        if (screenDist <= half * half && (projected.z < bestDepth - 0.0005 || (Math.abs(projected.z - bestDepth) < 0.0005 && screenDist < bestScreen))) {
+          bestDepth = projected.z;
+          bestScreen = screenDist;
           best = item;
         }
       });
@@ -543,29 +610,19 @@ function mountVisualCoverView(host, packed) {
   }
 
   function startDive(item) {
-    if (dive && dive.item === item && dive.arrived) {
-      openCover(item);
-      return;
-    }
     const from = entryForItem(item);
     if (!from) return;
     hideFocus();
     shared.pointerAmt.value = 0;
     pointerTarget = 0;
-    livePosition(from.from, from.to, from.delay, from.seed, from.local);
+    assembly.updateMatrixWorld(true);
+    coverPoint(from.from, from.to, from.delay, from.seed, from.local);
     worldPoint.copy(live);
     assembly.localToWorld(worldPoint);
-    const facing = new THREE.Vector3(0, 0, 1);
-    if (currentLayout && currentLayout.spin) facing.copy(live).normalize();
-    facing.transformDirection(assembly.matrixWorld);
-    if (facing.lengthSq() < 1e-6) facing.set(0, 0, 1);
-    facing.normalize();
-    const phi = Math.asin(Math.max(-1, Math.min(1, facing.y)));
-    const theta = Math.atan2(facing.x, facing.z);
     const half = (from.scale ? from.scale.getX(from.local) : 1) * 0.5;
     const vHalf = (camera.fov * Math.PI / 180) / 2;
     const hHalf = Math.atan(Math.tan(vHalf) * (camera.aspect || 1));
-    const dist = Math.max(half / Math.tan(vHalf), half / Math.tan(hHalf)) * 1.35;
+    const dist = Math.max(half / Math.tan(vHalf), half / Math.tan(hHalf)) * 1.2;
     dive = {
       item,
       arrived: false,
@@ -574,9 +631,9 @@ function mountVisualCoverView(host, packed) {
       from: snapshotCamera(),
       to: {
         target: worldPoint.clone(),
-        radius: Math.max(1.35, dist),
-        theta,
-        phi
+        radius: Math.max(1.2, dist),
+        theta: view.theta,
+        phi: view.phi
       }
     };
     morph = morph ? Object.assign(morph, { camera: false }) : morph;
@@ -660,6 +717,17 @@ function mountVisualCoverView(host, packed) {
       billboard: fit.billboard
     };
     currentId = layout.id;
+    home = {
+      target: fit.target.clone(),
+      radius: fit.radius,
+      theta: fit.theta,
+      phi: fit.phi,
+      fov: fit.fov,
+      fit: fit.fit,
+      extent: fit.extent,
+      spinX: 0,
+      spinY: 0
+    };
     shared.maxDelay.value = maxDelay;
     cancelDive();
     coast.panX = coast.panY = coast.orbitX = coast.orbitY = coast.spinX = coast.spinY = coast.zoom = 0;
@@ -668,6 +736,7 @@ function mountVisualCoverView(host, packed) {
         started: performance.now(),
         duration: VISUAL_MORPH_MS,
         camera: true,
+        layout: true,
         from: snapshotCamera(),
         to: fit
       };
@@ -693,9 +762,54 @@ function mountVisualCoverView(host, packed) {
     view.target.addScaledVector(up, dy * worldPerPixel);
   }
 
-  function orbit(dx, dy) {
-    view.theta -= dx * 0.005;
-    view.phi = Math.max(-1.05, Math.min(1.05, view.phi + dy * 0.005));
+  function returnHome() {
+    if (!home) return;
+    cancelDive();
+    coast.panX = coast.panY = coast.spinX = coast.spinY = coast.zoom = 0;
+    morph = {
+      started: performance.now(),
+      duration: reduced ? 0 : 560,
+      camera: true,
+      layout: false,
+      from: snapshotCamera(),
+      to: home
+    };
+    kick();
+  }
+
+  function exportImage() {
+    const saved = snapshotCamera();
+    const savedPointer = shared.pointerAmt.value;
+    const savedTarget = pointerTarget;
+    const focusWasVisible = focusCard.visible;
+    shared.pointerAmt.value = 0;
+    pointerTarget = 0;
+    focusCard.visible = false;
+    if (home) {
+      view.target.copy(home.target);
+      view.radius = (home.fit || home.radius) * 1.14;
+      view.theta = home.theta;
+      view.phi = home.phi;
+      camera.fov = home.fov;
+    }
+    updateCamera();
+    renderer.render(scene, camera);
+    const name = (currentLayout && currentLayout.id) || 'collection';
+    const picture = renderer.domElement.toDataURL('image/png');
+    view.target.copy(saved.target);
+    view.radius = saved.radius;
+    view.theta = saved.theta;
+    view.phi = saved.phi;
+    camera.fov = saved.fov;
+    shared.pointerAmt.value = savedPointer;
+    pointerTarget = savedTarget;
+    focusCard.visible = focusWasVisible;
+    updateCamera();
+    renderer.render(scene, camera);
+    const link = document.createElement('a');
+    link.href = picture;
+    link.download = `rym-${name}.png`;
+    link.click();
   }
 
   function clampRadius() {
@@ -713,13 +827,17 @@ function mountVisualCoverView(host, packed) {
   function step(now) {
     let alive = false;
     if (dive) pointerTarget = 0;
+    if (!dive) shared.time.value = now * 0.001;
+    backdropMaterial.uniforms.uTime.value = now * 0.001;
+    shared.idle.value = reduced ? 0 : 0.045;
+    if (!reduced) alive = true;
     shared.pointerAmt.value += (pointerTarget - shared.pointerAmt.value) * (reduced ? 1 : 0.22);
     if (Math.abs(pointerTarget - shared.pointerAmt.value) < 0.012) shared.pointerAmt.value = pointerTarget;
     else alive = true;
 
     if (morph) {
       const t = morph.duration <= 0 ? 1 : Math.min(1, (now - morph.started) / morph.duration);
-      shared.progress.value = t;
+      if (morph.layout) shared.progress.value = t;
       if (morph.camera) {
         const eased = visualEaseInOutCubic(t);
         view.target.lerpVectors(morph.from.target, morph.to.target, eased);
@@ -756,6 +874,10 @@ function mountVisualCoverView(host, packed) {
 
     if (!drag) {
       const spinning = currentLayout && currentLayout.spin;
+      if (spinning && !dive && Math.abs(coast.spinX) < 0.00005 && Math.abs(coast.spinY) < 0.00005) {
+        assembly.rotation.y += 0.000735;
+        alive = true;
+      }
       if (spinning && (Math.abs(coast.spinX) > 0.00005 || Math.abs(coast.spinY) > 0.00005)) {
         assembly.rotation.y += coast.spinY;
         assembly.rotation.x = Math.max(-1.1, Math.min(1.1, assembly.rotation.x + coast.spinX));
@@ -767,12 +889,6 @@ function mountVisualCoverView(host, packed) {
         pan(coast.panX, coast.panY);
         coast.panX *= 0.9;
         coast.panY *= 0.9;
-        alive = true;
-      }
-      if (Math.abs(coast.orbitX) > 0.04 || Math.abs(coast.orbitY) > 0.04) {
-        orbit(coast.orbitX, coast.orbitY);
-        coast.orbitX *= 0.9;
-        coast.orbitY *= 0.9;
         alive = true;
       }
       if (Math.abs(coast.zoom) > 0.0006) {
@@ -807,6 +923,7 @@ function mountVisualCoverView(host, packed) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    backdropMaterial.uniforms.uAspect.value = camera.aspect;
     if (!interacted && !morph && !dive && currentLayout) {
       applyFit(fitFor(currentLayout));
     } else updateCamera();
@@ -814,9 +931,9 @@ function mountVisualCoverView(host, packed) {
   }
 
   listen(canvas, 'pointerdown', (event) => {
-    if (event.button !== 0 && event.button !== 1 && event.button !== 2) return;
+    if (event.button !== 0) return;
     drag = {
-      mode: event.button === 0 ? 'pan' : 'orbit',
+      mode: 'pan',
       x: event.clientX,
       y: event.clientY,
       moved: 0,
@@ -840,19 +957,15 @@ function mountVisualCoverView(host, packed) {
       drag.y = event.clientY;
       drag.moved += Math.abs(dx) + Math.abs(dy);
       if (drag.moved > 4) userTookCamera();
-      if (drag.mode === 'pan' && currentLayout && currentLayout.spin) {
-        assembly.rotation.y += dx * 0.005;
-        assembly.rotation.x = Math.max(-1.1, Math.min(1.1, assembly.rotation.x + dy * 0.005));
-        coast.spinY = dx * 0.005;
-        coast.spinX = dy * 0.005;
-      } else if (drag.mode === 'pan') {
+      if (currentLayout && currentLayout.spin) {
+        assembly.rotation.y += dx * 0.00245;
+        assembly.rotation.x = Math.max(-1.1, Math.min(1.1, assembly.rotation.x + dy * 0.00245));
+        coast.spinY = dx * 0.00245;
+        coast.spinX = dy * 0.00245;
+      } else {
         pan(dx, dy);
         coast.panX = dx;
         coast.panY = dy;
-      } else {
-        orbit(dx, dy);
-        coast.orbitX = dx;
-        coast.orbitY = dy;
       }
     }
     kick();
@@ -865,14 +978,21 @@ function mountVisualCoverView(host, packed) {
     drag = null;
     canvas.classList.remove('is-dragging');
     if (click && event) {
+      const now = performance.now();
+      const double = now - lastTapAt < 340;
+      lastTapAt = double ? 0 : now;
       pointerX = event.clientX;
       pointerY = event.clientY;
-      updateCamera();
-      updateRay(pointerX, pointerY);
-      const hit = pickCover();
-      if (hit) startDive(hit);
-      else cancelDive();
-      coast.panX = coast.panY = coast.orbitX = coast.orbitY = coast.spinX = coast.spinY = 0;
+      coast.panX = coast.panY = coast.spinX = coast.spinY = coast.zoom = 0;
+      if (double) {
+        returnHome();
+      } else {
+        updateCamera();
+        updateRay(pointerX, pointerY);
+        const hit = pickCover();
+        if (hit) startDive(hit);
+        else cancelDive();
+      }
     }
     kick();
   };
@@ -912,6 +1032,8 @@ function mountVisualCoverView(host, packed) {
         if (resource && typeof resource.dispose === 'function') resource.dispose();
       });
       clearMeshes();
+      backdrop.geometry.dispose();
+      backdropMaterial.dispose();
       focusCard.geometry.dispose();
       focusMaterial.dispose();
       try {
@@ -942,6 +1064,7 @@ function mountVisualCoverView(host, packed) {
     getLayoutId() {
       return currentId;
     },
+    exportImage,
     present(next) {
       if (disposed || !next || !next.items || !next.items.length) return;
       library = next;

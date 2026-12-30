@@ -150,12 +150,15 @@ function rearrangeHeader() {
 
   // --- DYNAMIC ISLAND INSERTION ---
   if (listeningContainer) {
-    listeningContainer.classList.add('dynamic_island');
+    listeningContainer.classList.add('dynamic_island', 'rym-ext-island');
     headerContainer.appendChild(listeningContainer);
-    
+    if (typeof enhanceDynamicIslandChrome === 'function') {
+      enhanceDynamicIslandChrome(listeningContainer);
+    }
+
     // Variable to store the timeout
     let collapseTimeout;
-    
+
     // Ensure the listening container behaves like a dynamic island
     listeningContainer.addEventListener('mouseenter', function() {
       // Clear any existing timeout when mouse enters
@@ -164,7 +167,7 @@ function rearrangeHeader() {
       }
       this.classList.add('expanded');
     });
-    
+
     listeningContainer.addEventListener('mouseleave', function() {
       // Set a timeout to remove the expanded class after 2.5 seconds
       collapseTimeout = setTimeout(() => {

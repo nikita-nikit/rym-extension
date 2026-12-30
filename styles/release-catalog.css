@@ -1,0 +1,199 @@
+/* ========================================
+   RYM Extension - Release Catalog Styling
+   Mostly color changes; keep layout changes subtle and scoped
+   ======================================== */
+
+/* Selected element from browser-tools:
+   <div class="catalog_line my_rating"> ... */
+.catalog_line {
+  /* Prefer subtle dividers over boxed cells */
+  border-bottom: 1px solid var(--rym-border-light) !important;
+}
+
+.catalog_line:last-child {
+  border-bottom: none !important;
+}
+
+.catalog_line.my_rating {
+  background: var(--rym-active-bg) !important;
+  color: var(--rym-text-primary) !important;
+  /* Only affect color; do not add borders (layout). */
+  border-color: var(--rym-border) !important;
+}
+
+/* Theme the selected div's descendants (color only; don't touch spacing/background-images) */
+.catalog_line.my_rating * {
+  color: inherit !important;
+  border-color: var(--rym-border-light) !important;
+  outline-color: var(--rym-primary) !important;
+}
+
+/* Links inside the selected row should follow theme link colors */
+.catalog_line.my_rating a {
+  color: var(--rym-primary) !important;
+}
+
+.catalog_line.my_rating a:hover {
+  color: var(--rym-primary-light) !important;
+}
+
+/* SVG/icon coloring if present */
+.catalog_line.my_rating svg {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* Catalog header (selected div can be this node): theme it + ALL children.
+   Keep cover thumbnails untouched (they use background-image/background-color inline). */
+.catalog_line .catalog_header {
+  color: var(--rym-text-primary) !important;
+  background: var(--rym-bg-secondary) !important;
+  /* Remove any external spacing so dividers define structure */
+  margin: 0 !important;
+  /* Subtle vertical rhythm (keep it conservative to avoid layout shifts) */
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  /* Match the 25px avatar height so inline text/icons center perfectly */
+  line-height: 25px !important;
+  /* 25px thumb + (6px top + 6px bottom) = 37px for true vertical centering */
+  min-height: 37px !important;
+  /* Keep original float-based layout intact (do NOT use flex/grid here) */
+}
+
+.catalog_line:hover .catalog_header {
+  background: var(--rym-hover-bg) !important;
+}
+
+.catalog_line.my_rating .catalog_header {
+  background: var(--rym-active-bg) !important;
+}
+
+.catalog_line .catalog_header *:not(.lazyload-complete) {
+  color: inherit !important;
+  border-color: var(--rym-border-light) !important;
+  outline-color: var(--rym-primary) !important;
+}
+
+.catalog_line .catalog_header a {
+  color: var(--rym-primary) !important;
+}
+
+.catalog_line .catalog_header a:hover {
+  color: var(--rym-primary-light) !important;
+}
+
+.catalog_line .catalog_header svg {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* Slightly tighten internal header gaps (horizontal), while keeping readability */
+.catalog_line .catalog_header > .lazyload-initialized {
+  /* RYM sets margin-right inline; override with !important (author > inline without !important) */
+  margin-right: 5px !important;
+}
+
+.catalog_line .catalog_header > .lazyload-complete {
+  /* RYM uses an inline float avatar; keep float */
+  margin-top: 0 !important;
+}
+
+.catalog_line .catalog_header > .lazyload-initialized,
+.catalog_line .catalog_header > .lazyload-complete {
+  float: left !important;
+}
+
+.catalog_line .catalog_header > .lazyload-initialized,
+.catalog_line .catalog_header > .lazyload-complete,
+.catalog_line .catalog_header span,
+.catalog_line .catalog_header a,
+.catalog_line .catalog_header img {
+  /* Improve perceived vertical centering without changing layout model */
+  vertical-align: middle !important;
+}
+
+.catalog_line .catalog_header .catalog_user {
+  margin-right: 6px !important;
+}
+
+.catalog_line .catalog_header .catalog_ownership {
+  margin-left: 4px !important;
+  margin-right: 6px !important;
+}
+
+/* Fix vertical centering for star rating image (16px tall) inside the 25px line box */
+.catalog_line .catalog_header .catalog_rating {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 25px !important;
+  line-height: 25px !important;
+  vertical-align: middle !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.catalog_line .catalog_header .catalog_rating img {
+  display: block !important;
+}
+
+/* Catalog date block + children (user requested: catalog_date + catalog_date_inner) */
+.catalog_line .catalog_date {
+  background: var(--rym-bg-secondary) !important;
+  color: var(--rym-text-secondary) !important;
+  border-color: var(--rym-border-light) !important;
+  margin: 0 !important;
+  /* Match header rhythm so the row height feels consistent */
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  line-height: 25px !important;
+  min-height: 37px !important;
+  /* Keep original layout intact (do NOT use flex/grid here) */
+}
+
+.catalog_line:hover .catalog_date {
+  background: var(--rym-hover-bg) !important;
+  color: var(--rym-text-primary) !important;
+}
+
+.catalog_line.my_rating .catalog_date {
+  background: var(--rym-active-bg) !important;
+  color: var(--rym-text-primary) !important;
+  vertical-align: middle !important;
+}
+
+.catalog_line .catalog_date * {
+  color: inherit !important;
+  border-color: var(--rym-border-light) !important;
+  outline-color: var(--rym-primary) !important;
+}
+
+.catalog_line .catalog_date a {
+  color: var(--rym-primary) !important;
+}
+
+.catalog_line .catalog_date a:hover {
+  color: var(--rym-primary-light) !important;
+}
+
+.catalog_line .catalog_date_inner {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+.catalog_line .catalog_date_inner * {
+  color: inherit !important;
+}
+
+/* "bump" control: keep it readable and on-brand without changing size/position */
+.catalog_line.my_rating .catalog_bump {
+  background: var(--rym-hover-bg) !important;
+  color: var(--rym-text-primary) !important;
+  border-color: var(--rym-border-light) !important;
+}
+
+.catalog_line.my_rating .catalog_bump:hover {
+  background: var(--rym-active-bg) !important;
+  color: var(--rym-text-primary) !important;
+}
+

@@ -3,7 +3,7 @@
     "name": "RYM Redesign",
     "version": "1.0",
     "description": "A modern redesign of RateYourMusic's UI.",
-    "permissions": ["activeTab", "scripting"],
+    "permissions": ["activeTab", "scripting", "storage"],
     "host_permissions": [
       "*://rateyourmusic.com/*",
       "*://*.rateyourmusic.com/*",
@@ -15,17 +15,26 @@
       "content_scripts": [
     {
       "matches": ["*://*.rateyourmusic.com/*"],
+      "js": ["src/release-palette.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.rateyourmusic.com/*"],
       "js": [
         "three.min.js", 
         "enhanced-globe.js", 
+        "vendor/echarts.min.js",
         "src/utils.js",
         "src/header.js",
         "src/listening.js",
         "src/profile.js",
+        "src/contributions.js",
         "src/bubble-content.js",
         "src/cleanup.js",
+        "src/rating-charts.js",
         "src/release.js",
         "src/globe.js",
+        "src/musicmap-page.js",
         "src/visual-collection.js",
         "src/visual-layouts.js",
         "src/visual-atlases.js",
@@ -34,12 +43,19 @@
         "src/theme-controller.js",
         "src/main.js"
       ],
-      "css": ["styles/themes.css", "styles/rym-elements.css", "styles/header.css", "styles/search.css", "styles/listening.css", "styles/profile.css", "styles/body.css", "styles/musicmap.css", "styles/ratings-polish.css", "styles/release.css", "styles/release-navigation.css", "styles/release-tracklist.css", "styles/release-comments.css", "styles/visual-collection.css"]
+      "css": ["styles/themes.css", "styles/rym-elements.css", "styles/header.css", "styles/search.css", "styles/listening.css", "styles/profile.css", "styles/body.css", "styles/musicmap.css", "styles/ratings-polish.css", "styles/release.css", "styles/release-navigation.css", "styles/release-tracklist.css", "styles/release-comments.css", "styles/review.css", "styles/release-catalog.css", "styles/release-polish.css", "styles/visual-collection.css", "styles/charts.css", "styles/home.css", "styles/feature.css", "styles/new-music.css", "styles/film-collection.css", "styles/music-collection.css", "styles/user-lists.css", "styles/list-page.css", "styles/messages.css", "styles/play-history.css", "styles/contributions.css"]
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["styles/*.css", "three.min.js", "enhanced-globe.js", "src/*.js"],
+      "resources": [
+        "styles/*.css",
+        "three.min.js",
+        "enhanced-globe.js",
+        "vendor/echarts.min.js",
+        "src/*.js",
+        "assets/earth/*"
+      ],
       "matches": ["*://*.rateyourmusic.com/*"]
     }
   ]

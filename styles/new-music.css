@@ -1,0 +1,548 @@
+/* New music (rateyourmusic.com/new-music/): the New releases list and Top listening chart on one flat theme surface.
+   Tokens, base surface and links come from styles/home.css. The root font size here is 15px, so sizes are in px. */
+
+html.page_default:has(.newmusic_main_container) {
+    --rym-ext-nm-cover: 102px;
+    --rym-ext-nm-gap: 16px;
+    --rym-ext-nm-score: 48px;
+    --rym-ext-nm-count: 52px;
+    --rym-ext-nm-options: 24px;
+}
+
+/* Night theme paints headings and ratings with a transparent text fill over a gradient; on a flat surface that hides them. */
+html.page_default body .newmusic_main_container,
+html.page_default body .newmusic_main_container * {
+    -webkit-text-fill-color: currentColor !important;
+}
+
+html.page_default body .newmusic_main_container {
+    padding-top: 8px !important;
+}
+
+@media (min-width: 48.1em) {
+    html.page_default body .newmusic_sections_container {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 48px !important;
+    }
+
+    html.page_default body .newmusic_sections_left {
+        float: none !important;
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+    }
+
+    html.page_default body .newmusic_sections_right {
+        float: none !important;
+        flex: 0 0 380px !important;
+        width: 380px !important;
+        margin-left: 8px !important;
+        padding-left: 32px !important;
+        border-left: 1px solid var(--rym-ext-home-hairline-strong) !important;
+    }
+}
+
+/* Section headers: the small letterspaced label, with the tabs on the same line */
+
+html.page_default body .newmusic_main_container .section_header {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 36px !important;
+    margin: 0 0 8px !important;
+    padding: 0 0 8px !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_default body .newmusic_main_container .section_heading_primary {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    color: var(--rym-ext-home-accent-label) !important;
+}
+
+html.page_default body #newreleases_container .section_header_selectorline {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin-left: auto !important;
+}
+
+html.page_default body .newmusic_main_container .subsection_selector {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+html.page_default body .newmusic_main_container .subsection_selector_btn {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    cursor: pointer;
+}
+
+html.page_default body .newmusic_main_container .subsection_selector_btn:hover {
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_default body .newmusic_main_container .subsection_selector_btn.subsection_selector_btn_active {
+    color: var(--rym-ext-home-accent-label) !important;
+}
+
+html.page_default body #content .newreleases_settings_btn {
+    display: inline-flex !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    font-size: 13px !important;
+}
+
+/* Sort row and column labels */
+
+html.page_default body .newreleases_content,
+html.page_default body .mostlistened_content {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+html.page_default body .newreleases_info_headers {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin: 0 !important;
+    padding: 8px calc(var(--rym-ext-nm-options) + var(--rym-ext-nm-gap)) 8px calc(var(--rym-ext-nm-cover) + var(--rym-ext-nm-gap)) !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_default body .newreleases_info_header_items_left {
+    float: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    font-size: 12px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_default body .newreleases_sort_btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 12px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    cursor: pointer;
+}
+
+html.page_default body .newreleases_sort_btn:hover {
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_default body .newreleases_sort_btn_active {
+    color: var(--rym-ext-home-accent-label) !important;
+}
+
+html.page_default body .newreleases_info_header_items_right {
+    float: none !important;
+    display: grid !important;
+    grid-template-columns: var(--rym-ext-nm-score) repeat(2, var(--rym-ext-nm-count)) !important;
+    justify-content: end !important;
+    column-gap: 8px !important;
+    width: auto !important;
+}
+
+html.page_default body .newreleases_info_header_item {
+    float: none !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1 !important;
+    text-align: right !important;
+    text-transform: uppercase !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+/* Release rows */
+
+html.page_default body .newreleases_itembox {
+    display: grid !important;
+    grid-template-columns: var(--rym-ext-nm-cover) minmax(0, 1fr) var(--rym-ext-nm-options) !important;
+    column-gap: var(--rym-ext-nm-gap) !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+/* Stats occupy the third track; the text column leaves room for them. */
+html.page_default body .newreleases_item_artbox {
+    float: none !important;
+    width: var(--rym-ext-nm-cover) !important;
+    height: var(--rym-ext-nm-cover) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.page_default body .newreleases_item_artbox a {
+    display: block !important;
+    width: var(--rym-ext-nm-cover) !important;
+    height: var(--rym-ext-nm-cover) !important;
+}
+
+/* RYM sets a min-height on these images, which kept the old 102px height after the width shrank to 64px. */
+html.page_default body .newreleases_item_art {
+    display: block !important;
+    width: var(--rym-ext-nm-cover) !important;
+    height: var(--rym-ext-nm-cover) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    border-radius: var(--rym-ext-home-cover-radius) !important;
+    box-shadow: var(--rym-ext-home-cover-shadow) !important;
+}
+
+html.page_default body .newreleases_text_stats_container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    float: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Title, artist, date and genres become siblings so the date and genres can share one line. */
+html.page_default body .newreleases_item_textbox_artistalbum,
+html.page_default body .newreleases_itembox_genres_stats {
+    display: contents !important;
+}
+
+html.page_default body .newreleases_text_stats_container {
+    display: block !important;
+}
+
+html.page_default body #content .newreleases_item_title {
+    display: block !important;
+    margin-bottom: 2px !important;
+    overflow: hidden !important;
+    width: auto !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_default body .newreleases_item_artist {
+    display: block !important;
+    overflow: hidden !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_default body #content .newreleases_item_artist a {
+    font-size: 13px !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+/* A collaboration's credit name repeats the release title, so the line lists the credited artists instead. */
+html.page_default body .newreleases_item_artist .credited_name {
+    font-size: 0 !important;
+}
+
+html.page_default body .newreleases_item_artist .credited_list,
+html.page_default body .newreleases_item_artist .credited_name:hover .credited_list,
+html.page_default body .newreleases_item_artist .credited_list_inner {
+    position: static !important;
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html.page_default body .newreleases_item_artist .credited_list br {
+    display: none !important;
+}
+
+html.page_default body .newreleases_item_artist .credited_list a:not(:last-child)::after {
+    content: ",\00a0";
+}
+
+/* The date lives in the title block and the genres in the block below it; both become inline so they share one line. */
+html.page_default body .newreleases_item_releasedate,
+html.page_default body .newreleases_item_textbox_genre {
+    display: inline !important;
+    float: none !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 2px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.page_default body .newreleases_item_textbox_genre:has(.newreleases_item_genres)::before {
+    content: "\00b7";
+    margin: 0 6px;
+}
+
+html.page_default body .newreleases_item_genres {
+    font-size: 12px !important;
+    color: inherit !important;
+}
+
+/* The stat box sits inside the text container in the markup; absolute placement lifts it into the row's stat column. */
+html.page_default body .newreleases_itembox {
+    position: relative !important;
+}
+
+html.page_default body .newreleases_item_statbox {
+    position: absolute !important;
+    top: 50% !important;
+    right: calc(var(--rym-ext-nm-options) + var(--rym-ext-nm-gap)) !important;
+    transform: translateY(-50%) !important;
+    float: none !important;
+    display: grid !important;
+    grid-template-columns: var(--rym-ext-nm-score) repeat(2, var(--rym-ext-nm-count)) !important;
+    column-gap: 8px !important;
+    align-items: baseline !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+html.page_default body .newreleases_text_stats_container {
+    padding-right: calc(var(--rym-ext-nm-score) + 2 * var(--rym-ext-nm-count) + 16px + var(--rym-ext-nm-gap)) !important;
+}
+
+html.page_default body .newreleases_stat {
+    float: none !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html.page_default body .newreleases_stat.newreleases_avg_rating_stat {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--rym-ext-home-accent) !important;
+}
+
+html.page_default body .newreleases_item_filterbtn {
+    float: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: var(--rym-ext-nm-options) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+html.page_default body #content .newreleases_item_filterbtn > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: var(--rym-ext-nm-options) !important;
+    height: 24px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    cursor: pointer;
+}
+
+html.page_default body #content .newreleases_item_filterbtn > a:hover {
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_default body .newreleases_item_filterbtn > a i {
+    padding: 0 !important;
+    font-size: 14px !important;
+}
+
+/* Exclusion menu */
+
+html.page_default body .page_new_releases_list_item_info_options_menu {
+    min-width: 200px !important;
+    padding: 4px !important;
+    background: var(--rym-ext-home-bg) !important;
+    border: 1px solid var(--rym-ext-home-hairline-strong) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 12px 32px var(--rym-shadow-strong, rgb(0 0 0 / 0.5)) !important;
+}
+
+html.page_default body .page_new_releases_list_item_info_options_menu_item {
+    padding: 7px 10px !important;
+    border: none !important;
+    border-radius: 5px !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_default body .page_new_releases_list_item_info_options_menu_item:hover {
+    background: var(--rym-ext-home-hover) !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+/* View more */
+
+html.page_default body .newmusic_main_container .view_more {
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 28px !important;
+    text-align: left !important;
+    color: var(--rym-ext-home-text-soft) !important;
+    cursor: pointer;
+}
+
+html.page_default body .newmusic_main_container .view_more:hover {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+/* Top listening */
+
+html.page_default body #mostlistened_container > .section_header + .section_header {
+    justify-content: flex-end !important;
+    border-bottom: none !important;
+    margin-top: -4px !important;
+}
+
+html.page_default body .mostlistened_itembox {
+    display: grid !important;
+    grid-template-columns: 24px 48px minmax(0, 1fr) !important;
+    column-gap: 12px !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_default body .mostlistened_position {
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_default body .mostlistened_item_artbox {
+    float: none !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+}
+
+html.page_default body .mostlistened_item_art {
+    display: block !important;
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: cover !important;
+    border-radius: 6px !important;
+}
+
+html.page_default body .mostlistened_item_textbox {
+    float: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.page_default body #content .mostlistened_item_title {
+    display: block !important;
+    overflow: hidden !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_default body .mostlistened_item_artist,
+html.page_default body .mostlistened_item_numplays {
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_default body #content .mostlistened_item_artist a {
+    font-size: 12px !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_default body .mostlistened_item_numplays {
+    color: var(--rym-ext-home-text-muted) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+@media (max-width: 48em) {
+    html.page_default body .newreleases_info_headers,
+    html.page_default body .newreleases_item_statbox {
+        padding-right: 0 !important;
+    }
+
+    html.page_default body .newreleases_itembox {
+        grid-template-columns: var(--rym-ext-nm-cover) minmax(0, 1fr) var(--rym-ext-nm-options) !important;
+    }
+
+    html.page_default body .newreleases_item_statbox {
+        position: static !important;
+        transform: none !important;
+        grid-column: 2 !important;
+        justify-content: start !important;
+        margin-top: 4px !important;
+    }
+
+    html.page_default body .newreleases_text_stats_container {
+        padding-right: 0 !important;
+    }
+}

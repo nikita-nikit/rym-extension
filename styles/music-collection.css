@@ -1,0 +1,1131 @@
+/* Music collection, wishlist and reviews tables (rateyourmusic.com/collection/<user>/).
+   Theme variables live on body, so the page tokens do too. */
+
+html.rym-ext-music-collection body {
+    --rym-ext-mc-bg: var(--rym-bg-primary, #0a0a0f);
+    --rym-ext-mc-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --rym-ext-mc-text-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --rym-ext-mc-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --rym-ext-mc-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --rym-ext-mc-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 42%, transparent);
+    --rym-ext-mc-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 8%, transparent);
+    --rym-ext-mc-hover: color-mix(in srgb, var(--rym-text-primary, #fff) 4%, transparent);
+    --rym-ext-mc-accent: var(--rym-primary, rgb(var(--rym-ext-accent-rgb)));
+    --rym-ext-mc-accent-label: color-mix(in srgb, var(--rym-ext-mc-accent) 84%, transparent);
+    --rym-ext-mc-cover: 60px;
+}
+
+html.rym-ext-music-collection { background-color: #ffffff !important; }
+html.rym-ext-music-collection:has(> body.theme_night) { background-color: #0a0a0f !important; }
+html.rym-ext-music-collection:has(> body.theme_loveless) { background-color: #2e151b !important; }
+
+html.rym-ext-music-collection body:not(.rym-ext-release-palette),
+html.rym-ext-music-collection body:not(.rym-ext-release-palette) :is(#content_wrapper, #content_wrapper_outer, #content, #page_header, footer) {
+    background: var(--rym-ext-mc-bg) !important;
+    background-image: none !important;
+}
+
+html.rym-ext-music-collection body.rym-ext-release-palette #content {
+    background: color-mix(in srgb, var(--rym-ext-mc-bg) 35%, rgba(8, 8, 12, 0.72)) !important;
+}
+
+html.rym-ext-music-collection body #content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 24px 24px 48px !important;
+    color: var(--rym-ext-mc-text) !important;
+    font-family: var(--rym-ext-mc-font) !important;
+}
+
+html.rym-ext-music-collection body #content,
+html.rym-ext-music-collection body #content * {
+    -webkit-text-fill-color: currentColor;
+}
+
+html.rym-ext-music-collection body #content :is(a, span, div, td, th, i, b, p, li, ol):not(.fa, .fas, .far, .fab) {
+    font-family: var(--rym-ext-mc-font) !important;
+}
+
+/* Breadcrumb */
+
+html.rym-ext-music-collection body #content > table:has(.ui_breadcrumb),
+html.rym-ext-music-collection body #content > table:has(.ui_breadcrumb) :is(tbody, tr, td) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-spacing: 0 !important;
+}
+
+html.rym-ext-music-collection body #content td > div:has(> .ui_breadcrumb_frame),
+html.rym-ext-music-collection body #content .ui_breadcrumb_frame {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .ui_breadcrumb {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    margin: 0 0 20px !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-music-collection body #content :is(.ui_breadcrumb_item, .ui_breadcrumb_link, .ui_breadcrumb_item > span) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-mc-muted) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-music-collection body #content .ui_breadcrumb_item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+html.rym-ext-music-collection body #content .ui_breadcrumb_item::before {
+    content: none !important;
+}
+
+html.rym-ext-music-collection body #content .ui_breadcrumb_item + .ui_breadcrumb_item::before {
+    content: "/" !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    background: none !important;
+    filter: none !important;
+    color: var(--rym-ext-mc-faint) !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+html.rym-ext-music-collection body #content .ui_breadcrumb_item > span {
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .ui_breadcrumb_link:hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+/* Section bar */
+
+html.rym-ext-music-collection.rym-ext-catalog-page body #content .rym-ext-catalog-bar {
+    flex-wrap: wrap !important;
+    gap: 8px 20px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-music-collection.rym-ext-catalog-page body #content .rym-ext-catalog-bar .rym-ext-music-title-label {
+    color: var(--rym-ext-mc-accent-label) !important;
+}
+
+html.rym-ext-music-collection.rym-ext-catalog-page body #content .rym-ext-catalog-actions {
+    gap: 16px !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-actions a.btn {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: var(--rym-ext-mc-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-actions a.btn:hover {
+    background: transparent !important;
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+/* Pagination */
+
+html.rym-ext-music-collection.rym-ext-catalog-page body #content .rym-ext-catalog-bar > .medium,
+html.rym-ext-music-collection body #content > .medium {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--rym-ext-mc-muted) !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+}
+
+html.rym-ext-music-collection.rym-ext-catalog-page body #content .rym-ext-catalog-bar > .medium {
+    margin-left: auto !important;
+    text-align: right !important;
+}
+
+html.rym-ext-music-collection.rym-ext-catalog-page body #content .rym-ext-catalog-bar > .medium + .rym-ext-catalog-actions {
+    margin-left: 0 !important;
+}
+
+html.rym-ext-music-collection body #content > .medium {
+    padding: 16px 0 0 !important;
+    text-align: right !important;
+}
+
+html.rym-ext-music-collection body #content > .medium:empty {
+    display: none !important;
+}
+
+/* Host page links are fixed 36px boxes with the number left-aligned. */
+html.rym-ext-music-collection body #content .navspan {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 2px 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .navpage {
+    display: none !important;
+}
+
+html.rym-ext-music-collection body #content :is(.navlinkcurrent, .navlinknum, .navlinknext, .navlinkprev, .navdot) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 26px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .navdot {
+    padding: 0 2px !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .navlinkcurrent {
+    color: var(--rym-ext-mc-text-strong) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 -2px 0 var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content :is(.navlinknum, .navlinknext, .navlinkprev):hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content :is(.navlinkprev, .navlinknext) {
+    padding: 0 2px !important;
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .navlinkprev {
+    margin-right: 8px !important;
+}
+
+html.rym-ext-music-collection body #content .navlinknext {
+    margin-left: 8px !important;
+}
+
+/* Table */
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table,
+html.rym-ext-music-collection body #content .rym-ext-catalog-table > tbody {
+    padding: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th {
+    padding: 14px 12px 10px !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline) !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    white-space: nowrap !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th:first-child {
+    width: 1% !important;
+    padding-left: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th:nth-child(2),
+html.rym-ext-music-collection body #content .rym-ext-catalog-table:has(td.or_q_album) th:nth-child(3) {
+    width: 1% !important;
+    padding-left: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td.or_q_album {
+    padding-left: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th :is(a, .small, .smallgray),
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th .small a {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    color: inherit !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th .small {
+    margin-left: 6px !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th a:hover,
+html.rym-ext-music-collection body #content .rym-ext-catalog-table th .small a:hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td {
+    padding: 12px !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline) !important;
+    color: var(--rym-ext-mc-text) !important;
+    vertical-align: middle !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table tr:hover td {
+    background: var(--rym-ext-mc-hover) !important;
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-film-col-empty {
+    display: none !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table :is(td.or_q_thumb_album, td.or_q_small_album) {
+    box-sizing: content-box !important;
+    width: var(--rym-ext-mc-cover) !important;
+    min-width: var(--rym-ext-mc-cover) !important;
+    max-width: var(--rym-ext-mc-cover) !important;
+    max-height: none !important;
+    padding: 12px 16px 12px 0 !important;
+    overflow: visible !important;
+}
+
+html.rym-ext-music-collection body #content :is(td.or_q_thumb_album, td.or_q_small_album) a {
+    display: block !important;
+    width: var(--rym-ext-mc-cover) !important;
+    height: var(--rym-ext-mc-cover) !important;
+}
+
+html.rym-ext-music-collection body #content :is(.or_q_thumb_album, .or_q_small_album) img {
+    display: block !important;
+    width: var(--rym-ext-mc-cover) !important;
+    height: var(--rym-ext-mc-cover) !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 16px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+    image-rendering: auto !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td.or_q_rating_date_d {
+    width: 1% !important;
+    min-width: 36px !important;
+    padding: 12px 14px 12px 0 !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td.or_q_rating_date_s {
+    width: 1% !important;
+    min-width: 72px !important;
+    padding: 12px 16px 12px 0 !important;
+}
+
+html.rym-ext-music-collection body #content .date_element {
+    text-align: left !important;
+}
+
+html.rym-ext-music-collection body #content :is(.date_element_month, .date_element_year) {
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .date_element_day {
+    color: var(--rym-ext-mc-text-strong) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-stars {
+    color: color-mix(in srgb, var(--rym-text-primary, #fff) 18%, transparent) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-stars::after {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+/* Release */
+
+html.rym-ext-music-collection body #content .or_q_albumartist {
+    gap: 3px !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-artists {
+    max-width: 100% !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-artists .credited_name {
+    color: var(--rym-ext-mc-text) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_albumartist a.artist {
+    color: var(--rym-ext-mc-text) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_albumartist .subtext {
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_albumartist > i {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 2px 8px !important;
+    font-style: normal !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_albumartist a.album {
+    color: var(--rym-ext-mc-text-strong) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    line-height: 1.3 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_albumartist > i .smallgray {
+    margin: 0 !important;
+    color: var(--rym-ext-mc-faint) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 2px 0 !important;
+    max-width: 100% !important;
+    margin: 1px 0 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content :is(.rym-ext-catalog-label, .rym-ext-catalog-genres) {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-label + .rym-ext-catalog-genres::before {
+    content: "·";
+    margin: 0 8px;
+    color: var(--rym-ext-mc-faint);
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-meta a {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    color: var(--rym-ext-mc-muted) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_albumartist a:is(.artist, .album):hover,
+html.rym-ext-music-collection body #content .rym-ext-catalog-meta a:hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+/* Tags, ownership and reviews */
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td.or_q_tags_td {
+    width: 220px !important;
+    min-width: 160px !important;
+    padding-right: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_tagcloud {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    font-size: 0 !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_tagcloud a {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 2px 8px !important;
+    background: var(--rym-ext-mc-hover) !important;
+    border: 1px solid var(--rym-ext-mc-hairline) !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    color: var(--rym-ext-mc-muted) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_tagcloud a:hover {
+    border-color: color-mix(in srgb, var(--rym-ext-mc-accent) 40%, transparent) !important;
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table tr.rym-ext-catalog-has-review > td {
+    border-bottom: none !important;
+    padding-bottom: 4px !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td.rym-ext-catalog-review-gutter {
+    padding: 0 !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table td.or_q_review_td {
+    padding: 0 12px 14px !important;
+    color: var(--rym-ext-mc-text) !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review {
+    max-width: 680px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--rym-ext-mc-text) !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review > .rendered_text {
+    display: block !important;
+    overflow-wrap: anywhere !important;
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text *:not(.fa, .fas, .far, .fab) {
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text :is(b, strong) {
+    font-weight: 600 !important;
+    color: var(--rym-ext-mc-text-strong) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text a {
+    color: var(--rym-ext-mc-text-strong) !important;
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, var(--rym-ext-mc-accent) 55%, transparent) !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 3px !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text a:hover {
+    color: var(--rym-ext-mc-accent) !important;
+    text-decoration-color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 6px !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text :is(.quote, blockquote) {
+    display: block !important;
+    margin: 8px 0 !important;
+    padding: 2px 0 2px 14px !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid color-mix(in srgb, var(--rym-ext-mc-accent) 45%, transparent) !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text .spoiler {
+    display: inline-block !important;
+    margin: 2px 0 !important;
+    padding: 3px 10px !important;
+    background: var(--rym-ext-mc-hover) !important;
+    border: 1px solid color-mix(in srgb, var(--rym-text-primary, #fff) 14%, transparent) !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text .spoiler:hover {
+    border-color: color-mix(in srgb, var(--rym-ext-mc-accent) 45%, transparent) !important;
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rendered_text .spoiler_inner {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review > small {
+    display: block !important;
+    margin: 10px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review > small a,
+html.rym-ext-music-collection body #content .or_q_review > small .rendered_text a {
+    color: var(--rym-ext-mc-muted) !important;
+    text-decoration-color: color-mix(in srgb, var(--rym-text-primary, #fff) 20%, transparent) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review > small a:hover,
+html.rym-ext-music-collection body #content .or_q_review > small .rendered_text a:hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review > b {
+    display: block !important;
+    margin: 0 0 4px !important;
+    font-weight: 600 !important;
+    color: var(--rym-ext-mc-text-strong) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review > b + br,
+html.rym-ext-music-collection body #content .or_q_review > b + br + br {
+    display: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: fit-content !important;
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header > div {
+    float: none !important;
+    font-size: 12px !important;
+    color: inherit !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header > div[style*="clear"] {
+    display: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header > [id^="track_ratings_btn"] {
+    color: var(--rym-ext-mc-accent-label) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header:hover {
+    color: var(--rym-ext-mc-text-strong) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review table.trackratings {
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-collapse: collapse !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table .or_q_review table.trackratings tr:hover td {
+    background: transparent !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table .or_q_review table.trackratings tr:has(> td:hover) > td {
+    background: var(--rym-ext-mc-hover) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review table.trackratings td {
+    padding: 4px 12px 4px 0 !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline) !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review table.trackratings td:first-child {
+    width: 1% !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review table.trackratings td:last-child {
+    width: 1% !important;
+    padding-right: 0 !important;
+    white-space: nowrap !important;
+    text-align: right !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header.rym-ext-tracks-toggle {
+    gap: 6px !important;
+    margin-top: 12px !important;
+    padding: 2px 0 !important;
+    user-select: none !important;
+    outline: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header.rym-ext-tracks-toggle:is(:hover, :focus-visible) {
+    color: var(--rym-ext-mc-text-strong) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .track_rating_header.rym-ext-tracks-toggle:focus-visible {
+    outline: 1px solid color-mix(in srgb, var(--rym-ext-mc-accent) 70%, transparent) !important;
+    outline-offset: 2px !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-toggle > [id^="track_ratings_btn"] {
+    display: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-count {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-mc-accent-label) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-toggle::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin: -3px 2px 0 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-toggle:has(+ .rym-ext-tracks:not([style*="none"]))::after {
+    margin-top: 3px;
+    transform: rotate(-135deg);
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks {
+    container: rym-ext-tracks / inline-size;
+    margin: 10px 0 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 420px !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-grid.is-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(var(--rym-ext-track-rows), auto) !important;
+    grid-auto-flow: column !important;
+    column-gap: 28px !important;
+    max-width: none !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track {
+    display: grid !important;
+    grid-template-columns: var(--rym-ext-track-num, 2ch) minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 26px !important;
+    padding: 3px 0 !important;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track-num {
+    font-size: 11px !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    text-align: right !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track-title {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    font-size: 12px !important;
+    color: var(--rym-ext-mc-text) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track-score {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    min-width: 64px !important;
+    white-space: nowrap !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track-title .rendered_text {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track.is-unrated .rym-ext-track-title {
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-track.is-unrated .rym-ext-track-score {
+    opacity: 0.6 !important;
+}
+
+@container rym-ext-tracks (max-width: 480px) {
+    html.rym-ext-music-collection body #content .or_q_review .rym-ext-tracks-grid.is-split {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: none !important;
+        grid-auto-flow: row !important;
+    }
+}
+
+html.rym-ext-music-collection body #content .or_q_review .rym-ext-catalog-stars {
+    font-size: 11px !important;
+    color: color-mix(in srgb, var(--rym-text-primary, #fff) 18%, transparent) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table :is(.darkred_btn, a.btn.btn_small) {
+    border-color: var(--rym-ext-mc-hairline) !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table :is(.darkred_btn, a.btn.btn_small):hover {
+    border-color: var(--rym-ext-mc-muted) !important;
+    color: var(--rym-ext-mc-text-strong) !important;
+}
+
+html.rym-ext-music-collection body #content > a[href="/subscribe/"] {
+    margin: 20px 0 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: left !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html.rym-ext-music-collection body #content > a[href="/subscribe/"]:hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-music-collection body #content > a[href="/subscribe/"] .fa {
+    margin-right: 4px !important;
+    font-size: 10px !important;
+    color: inherit !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-table[hidden] {
+    display: none !important;
+}
+
+html.rym-ext-music-collection body #content .rym-ext-catalog-empty {
+    padding: 28px 0 !important;
+    font-size: 13px !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+html.rym-ext-music-collection body.rym-ext-release-palette footer {
+    background: color-mix(in srgb, var(--rym-ext-mc-bg) 35%, rgba(8, 8, 12, 0.72)) !important;
+}
+
+html.rym-ext-music-collection body footer {
+    border-top: 1px solid var(--rym-ext-mc-hairline) !important;
+    color: var(--rym-ext-mc-muted) !important;
+}
+
+/* Reviews page: each review reads as one entry beside its cover. */
+
+html.rym-ext-reviews-page body {
+    --rym-ext-mc-cover: 88px;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-sort {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 16px !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline) !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-sort-label {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-sort a {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--rym-ext-mc-muted) !important;
+    text-decoration: none !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-sort a.is-active,
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-sort a:hover {
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-catalog-table tr.rym-ext-review-head {
+    display: none !important;
+}
+
+html.rym-ext-reviews-page body #content .rym-ext-catalog-table tr.rym-ext-review-item > td {
+    padding-top: 20px !important;
+    padding-bottom: 22px !important;
+    vertical-align: top !important;
+}
+
+html.rym-ext-reviews-page body #content .rym-ext-catalog-table tr.rym-ext-review-item > :is(td.or_q_thumb_album, td.or_q_small_album) {
+    padding-right: 20px !important;
+}
+
+html.rym-ext-reviews-page body #content .rym-ext-catalog-table tr.rym-ext-review-item > td.or_q_albumartist_td {
+    padding-left: 0 !important;
+    padding-right: 24px !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 10px !important;
+    margin: 3px 0 0 !important;
+    line-height: 1 !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-meta .rym-ext-catalog-stars {
+    font-size: 12px !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-date {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1.3 !important;
+    color: var(--rym-ext-mc-faint) !important;
+}
+
+html:is(.rym-ext-reviews-page, .rym-ext-wishlist-page) body #content .rym-ext-review-meta + .rym-ext-catalog-meta {
+    margin-top: 2px !important;
+}
+
+html.rym-ext-reviews-page body #content .rym-ext-catalog-table tr.rym-ext-review-item:hover > td {
+    background: transparent !important;
+}
+
+html.rym-ext-reviews-page body #content tr.rym-ext-review-item :is(.or_q_thumb_album, .or_q_small_album) img {
+    border-radius: 8px !important;
+}
+
+html.rym-ext-reviews-page body #content tr.rym-ext-review-item .or_q_review {
+    max-width: 680px !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+}
+
+html.rym-ext-reviews-page body #content tr.rym-ext-review-item .or_q_review > b {
+    margin: 0 0 6px !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+html.rym-ext-reviews-page body #content tr.rym-ext-review-item .or_q_review .rendered_text .spoiler_inner {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+}
+
+html.rym-ext-reviews-page body #content tr.rym-ext-review-item .or_q_review .track_rating_header {
+    margin-top: 12px !important;
+}
+
+/* Wishlist: two columns of entries. The rows stay in place so RYM can still remove them. */
+
+html.rym-ext-wishlist-page body {
+    --rym-ext-mc-cover: 72px;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table {
+    display: block !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table > tbody {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)) !important;
+    column-gap: 40px !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item {
+    display: grid;
+    grid-template-columns: var(--rym-ext-mc-cover) minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-content: center;
+    column-gap: 16px;
+    min-width: 0;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rym-ext-mc-hairline);
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item:not(:has(> td.or_q_tags_td:not(.rym-ext-film-col-empty))) {
+    grid-template-rows: auto;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item > td {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item > td.rym-ext-film-col-empty {
+    display: none !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item > :is(td.or_q_thumb_album, td.or_q_small_album) {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item > td.or_q_albumartist_td {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    overflow-wrap: anywhere !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item:not(:has(> td.or_q_album:not(.rym-ext-film-col-empty))) {
+    grid-template-columns: var(--rym-ext-mc-cover) minmax(0, 1fr);
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item:has(> td.or_q_tags_td:not(.rym-ext-film-col-empty)) > td.or_q_albumartist_td {
+    align-self: end;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item > td.or_q_tags_td {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding-top: 6px !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item > td.or_q_album {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    align-self: center;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item a.rym-ext-wish-remove {
+    width: 26px !important;
+    height: 26px !important;
+    border-color: transparent !important;
+    border-radius: 3px !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    color: var(--rym-ext-mc-faint) !important;
+    cursor: pointer !important;
+    opacity: 0.75 !important;
+    transition: opacity 0.15s ease-out !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item:is(:hover, :focus-within) a.rym-ext-wish-remove {
+    opacity: 1 !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item a.rym-ext-wish-remove:is(:hover, :focus-visible) {
+    border-color: color-mix(in srgb, var(--rym-ext-mc-accent) 45%, transparent) !important;
+    color: var(--rym-ext-mc-accent) !important;
+}
+
+html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item a.rym-ext-wish-remove:focus-visible {
+    outline: 1px solid color-mix(in srgb, var(--rym-ext-mc-accent) 70%, transparent) !important;
+    outline-offset: 2px !important;
+}
+
+html.rym-ext-wishlist-page body #content tr.rym-ext-wish-item .or_q_review {
+    margin-top: 10px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.rym-ext-wishlist-page body #content .rym-ext-catalog-table tr.rym-ext-wish-item a.rym-ext-wish-remove {
+        transition: none !important;
+    }
+}

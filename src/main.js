@@ -35,13 +35,48 @@ function initializeRYMExtension() {
     
     console.log('Redesigning components...');
     redesignListeningComponent();
+    // Observe only after the first pass so we don't race our own DOM writes
     setupListeningObserver();
     repositionPlatformLogos();
+    ensureProfileIdentityLeft();
     addUniqueProfileIdentifiers();
+    enhancePremiumProfileCard();
+    enhancePremiumProfileBand();
+    hoistFavoriteArtistsIntoProfileCard();
+    enhanceNotificationsPanel(); // also hoists notifications into the profile card
+    enhanceMusicControlsShell();
+    enhanceTasteSnapshot();
+    polishRecentRatings();
+    polishRatingDistribution();
+    polishTrackRatings();
+    polishReviews();
+    polishOwnership();
+    polishWishlist();
+    polishTags();
+    polishGenreCloud();
+    hoistOtherCommentsIntoProfileCard();
     restyleProfilePicture();
     injectMusicTitleClass();
     addCustomBubbleHeaderClass();
+    hoistMusicControlsIntoTitle();
     addCustomFilmBubbleHeaderClass();
+    polishListsHeader();
+    polishFriendsHeader();
+    polishFriendsDirectory();
+    polishContributionsHeader();
+    polishShowsHeader();
+    polishVenuePage();
+    polishLocationPage();
+    polishCatalogPage();
+    polishMessagesPage();
+    polishGenresIndex();
+    polishListsIndex();
+    polishUserListsPage();
+    polishSingleListPage();
+    polishPagination();
+    polishChartsPage();
+    polishPlayHistoryPage();
+    polishContributionsPage();
     addBubbleContentCompactClass();
     addActionButtonsBubbleContentClass();
     addRecommendationsSectionClass();
@@ -50,6 +85,10 @@ function initializeRYMExtension() {
     // Release page improvements
     moveTracklistTotalToHeader();
     setupReleasePageObserver();
+    // Chart enhancements (rating distribution / trends) — safe no-op on pages without charts
+    if (typeof window.enhanceRatingCharts === 'function') {
+      window.enhanceRatingCharts();
+    }
     if (typeof mountVisualCollectionOverlay === 'function') {
       mountVisualCollectionOverlay();
     }
@@ -89,7 +128,9 @@ function initializeRYMExtension() {
       window.RYM_GLOBE_INIT_STARTED = true;
       
       // Use the smart initialization for musicmap pages
-      if (window.location.pathname.includes('/musicmap/')) {
+      if (window.location.pathname.includes('/musicmap/') && document.getElementById('page_musicmap_container')) {
+        polishMusicmapPage();
+      } else if (window.location.pathname.includes('/musicmap/')) {
         console.log('🎯 Detected musicmap page, using smart initialization');
         setTimeout(() => {
           if (typeof window.initMusicmapGlobeWithData === 'function') {
@@ -107,6 +148,9 @@ function initializeRYMExtension() {
     }
     
     console.log('Globe initialization sequence started');
+    if (typeof watchGlobeUpcomingSwap === 'function') {
+      watchGlobeUpcomingSwap();
+    }
   } catch (error) {
     console.error('Error during globe initialization:', error);
   }

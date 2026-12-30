@@ -1,0 +1,242 @@
+/* A member's list directory (rateyourmusic.com/list/<user>/).
+   Theme variables live on body, so the page tokens do too. */
+
+html.rym-ext-user-lists-page body {
+    --rym-ext-ul-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --rym-ext-ul-text-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --rym-ext-ul-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --rym-ext-ul-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --rym-ext-ul-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 42%, transparent);
+    --rym-ext-ul-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 8%, transparent);
+    --rym-ext-ul-accent: var(--rym-primary, rgb(var(--rym-ext-accent-rgb)));
+    --rym-ext-ul-accent-label: color-mix(in srgb, var(--rym-ext-ul-accent) 84%, transparent);
+}
+
+html.rym-ext-user-lists-page body #content {
+    box-sizing: border-box !important;
+    max-width: 1120px !important;
+    padding: 24px 24px 48px !important;
+    color: var(--rym-ext-ul-text) !important;
+    font-family: var(--rym-ext-ul-font) !important;
+}
+
+html.rym-ext-user-lists-page body #content,
+html.rym-ext-user-lists-page body #content * {
+    -webkit-text-fill-color: currentColor;
+}
+
+html.rym-ext-user-lists-page body #content .ui_breadcrumb {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 20px !important;
+}
+
+html.rym-ext-user-lists-page body #content :is(.ui_breadcrumb_item, .ui_breadcrumb_link, .ui_breadcrumb_item > span) {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--rym-ext-ul-muted) !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-user-lists-page body #content .ui_breadcrumb_item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+html.rym-ext-user-lists-page body #content .ui_breadcrumb_item::before {
+    content: none !important;
+}
+
+html.rym-ext-user-lists-page body #content .ui_breadcrumb_item + .ui_breadcrumb_item::before {
+    content: "/" !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    background: none !important;
+    filter: none !important;
+    color: var(--rym-ext-ul-faint) !important;
+}
+
+html.rym-ext-user-lists-page body #content .ui_breadcrumb_item > span {
+    color: var(--rym-ext-ul-text) !important;
+}
+
+html.rym-ext-user-lists-page body #content .ui_breadcrumb_link:hover {
+    color: var(--rym-ext-ul-accent) !important;
+}
+
+html.rym-ext-user-lists-page .rym-ext-catalog-bar {
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-ul-hairline) !important;
+    border-radius: 0 !important;
+}
+
+html.rym-ext-user-lists-page .rym-ext-catalog-bar .rym-ext-music-title-label {
+    letter-spacing: 0.14em !important;
+    color: var(--rym-ext-ul-accent-label) !important;
+}
+
+html.rym-ext-user-lists-page body #content .rym-ext-catalog-actions {
+    gap: 16px !important;
+}
+
+html.rym-ext-user-lists-page body #content .rym-ext-catalog-actions a.btn {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: var(--rym-ext-ul-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+html.rym-ext-user-lists-page body #content .rym-ext-catalog-actions a.btn:hover {
+    background: transparent !important;
+    color: var(--rym-ext-ul-accent) !important;
+}
+
+html.rym-ext-user-lists-page body #content .rym-ext-catalog-bar + table.mbgen {
+    width: 100% !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen tr:has(> th) {
+    display: none !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen tr.rym-ext-list-row {
+    background: transparent !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen td:not(.list_art):first-child {
+    width: 1% !important;
+    padding-right: 14px !important;
+    white-space: nowrap !important;
+    color: var(--rym-ext-ul-faint) !important;
+    font-size: 12px !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen tr.rym-ext-list-row > td {
+    padding: 14px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--rym-ext-ul-hairline) !important;
+    vertical-align: middle !important;
+    color: var(--rym-ext-ul-text) !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen tr.rym-ext-list-row:has(blockquote) > td {
+    vertical-align: top !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen tr.rym-ext-list-row:hover > td {
+    background: transparent !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen tr.rym-ext-list-row > td.list_art {
+    width: 56px !important;
+    padding: 14px 16px 14px 0 !important;
+}
+
+html.rym-ext-user-lists-page body #content td.list_art a {
+    display: block !important;
+    width: 56px !important;
+}
+
+html.rym-ext-user-lists-page body #content td.list_art img {
+    display: block !important;
+    width: 56px !important;
+    height: 84px !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 16px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+}
+
+html.rym-ext-user-lists-page body #content .rym-ext-list-art-empty {
+    display: block !important;
+    width: 56px !important;
+    height: 84px !important;
+    border-radius: 6px !important;
+    background: color-mix(in srgb, var(--rym-text-primary, #fff) 10%, transparent) !important;
+    box-shadow: inset 0 0 0 1px var(--rym-ext-ul-hairline) !important;
+}
+
+html.rym-ext-user-lists-page body #content a.listpage_list {
+    display: inline !important;
+    color: var(--rym-ext-ul-text-strong) !important;
+    font-family: var(--rym-ext-ul-font) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    text-decoration: none !important;
+}
+
+html.rym-ext-user-lists-page body #content a.listpage_list:hover {
+    color: var(--rym-ext-ul-accent) !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen blockquote {
+    margin: 4px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--rym-ext-ul-muted) !important;
+    font-family: var(--rym-ext-ul-font) !important;
+    font-size: 13px !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen blockquote .rendered_text {
+    color: inherit !important;
+    font-style: normal !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen .smallgray {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 2px 0 !important;
+    margin: 6px 0 0 !important;
+    color: var(--rym-ext-ul-faint) !important;
+    font-family: var(--rym-ext-ul-font) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen .smallgray span + span::before {
+    content: "·";
+    margin: 0 8px;
+    color: var(--rym-ext-ul-faint);
+}
+
+html.rym-ext-user-lists-page body #content table.mbgen[hidden] {
+    display: none !important;
+}
+
+html.rym-ext-user-lists-page body #content .rym-ext-lists-empty {
+    padding: 28px 0 !important;
+    color: var(--rym-ext-ul-muted) !important;
+    font-size: 13px !important;
+}
+
+html.rym-ext-user-lists-page body footer {
+    border-top: 1px solid var(--rym-ext-ul-hairline) !important;
+    color: var(--rym-ext-ul-muted) !important;
+}

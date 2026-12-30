@@ -20,28 +20,36 @@ html.rym-vc-open body {
   overflow: hidden !important;
 }
 
+html body .rym-vc-launch-row {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0 0 12px !important;
+  box-sizing: border-box !important;
+}
+
 html body .rym-vc-launch {
-  position: fixed !important;
-  z-index: 2147483000 !important;
-  right: max(16px, env(safe-area-inset-right)) !important;
-  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  position: relative !important;
+  z-index: 2 !important;
   margin: 0 !important;
-  padding: 10px 16px !important;
+  padding: 8px 16px !important;
   border: 1px solid var(--rym-vc-line) !important;
-  border-radius: 999px !important;
+  border-radius: 3px !important;
   background: var(--rym-vc-bg) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: none !important;
   color: var(--rym-vc-ink) !important;
   font-family: var(--rym-vc-font) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: 0.02em !important;
   line-height: 1.2 !important;
+  text-transform: none !important;
   cursor: pointer !important;
 }
 
 html body .rym-vc-launch:hover {
   border-color: var(--rym-vc-accent) !important;
+  background: var(--rym-vc-bg) !important;
   color: var(--rym-vc-accent) !important;
 }
 
@@ -55,8 +63,8 @@ html body .rym-vc-launch:active {
   transform: translateY(1px) !important;
 }
 
-html.rym-vc-open .rym-vc-launch {
-  visibility: hidden !important;
+html.rym-vc-open .rym-vc-launch-row {
+  display: none !important;
 }
 
 html body .rym-vc-overlay {
@@ -65,9 +73,9 @@ html body .rym-vc-overlay {
   inset: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 8px !important;
+  gap: 4px !important;
   box-sizing: border-box !important;
-  padding: 10px 16px 12px !important;
+  padding: 6px 10px 8px !important;
   background:
     radial-gradient(circle at 18% 0%, rgba(102, 193, 238, 0.14), transparent 32%),
     var(--rym-vc-bg) !important;
@@ -79,7 +87,17 @@ html body .rym-vc-bar {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: 0 !important;
+}
+
+html body .rym-vc-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex: 1 1 auto !important;
   gap: 12px !important;
+  min-width: 0 !important;
 }
 
 html body .rym-vc-heading {
@@ -123,7 +141,7 @@ html body .rym-vc-actions {
 
 html body .rym-vc-overlay button {
   margin: 0 !important;
-  padding: 5px 10px !important;
+  padding: 3px 8px !important;
   border: 1px solid var(--rym-vc-line) !important;
   border-radius: 3px !important;
   background: transparent !important;
@@ -150,10 +168,24 @@ html body .rym-vc-close {
 }
 
 html body .rym-vc-status {
+  min-width: 0 !important;
   min-height: 0 !important;
+  overflow: hidden !important;
   color: var(--rym-vc-muted) !important;
   font-size: 12px !important;
-  line-height: 1.3 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+html body .rym-vc-count {
+  flex: 0 0 auto !important;
+  color: var(--rym-vc-muted) !important;
+  font-size: 12px !important;
+  font-weight: 560 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
 }
 
 html body .rym-vc-status.is-error {
@@ -202,16 +234,8 @@ html body .rym-vc-stage {
   overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 6px !important;
-  padding-top: 4px !important;
-}
-
-html body .rym-vc-count {
-  color: var(--rym-vc-muted) !important;
-  font-size: 12px !important;
-  font-weight: 560 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.3 !important;
+  gap: 0 !important;
+  padding-top: 0 !important;
 }
 
 html body .rym-vc-note {
@@ -320,10 +344,6 @@ html body .rym-vc-challenge-fallback p {
 
 @media (max-width: 640px) {
   html body .rym-vc-overlay {
-    padding: 16px !important;
-  }
-
-  html body .rym-vc-bar {
-    flex-direction: column !important;
+    padding: 6px 8px 8px !important;
   }
 }

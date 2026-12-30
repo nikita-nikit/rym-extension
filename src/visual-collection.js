@@ -20,9 +20,9 @@ const VISUAL_COLLECTION = {
   imageHost: 'cdn.sonemic.net',
   selectors: {
     grid: 'table.viz',
-    // Each cell is a release link wrapping the cover. Alt/title is the album
-    // name only — the artist is not in the grid text.
-    coverLink: 'table.viz a[href*="/release/"]',
+    // Each cell is a release or film link wrapping the cover. Alt/title is the
+    // name only — the artist or director is not in the grid text.
+    coverLink: 'table.viz a[href*="/release/"], table.viz a[href*="/film/"]',
     coverImage: 'img',
     // The pager repeats at the top and bottom (span.navspan). Numbered links
     // skip ahead (1 2 3 .. 37); the highest number is the last page.
@@ -105,6 +105,7 @@ function releasePath(href) {
 }
 
 // /release/{kind}/{artist}/{album}/ — artist is a slug, hyphens become spaces.
+// Film posters are /film/{title}/ and the director is not in that path.
 function artistFromPath(path) {
   const parts = String(path || '').split('/').filter(Boolean);
   if (parts[0] !== 'release' || parts.length < 3) return '';
@@ -151,14 +152,16 @@ function discoverPageCount(root, fallbackPage) {
 // Pathname shapes:
 //   /collection/<user>/visual/
 //   /collection/<user>/visual/2
-//   /collection/<user>/visual,n100/4
+//   /film_collection/<user>/visual/
+//   /film_collection/<user>/visual,n100/4
 function readVisualContext(pageUrl) {
   const parsed = new URL(pageUrl || location.href, location.origin);
-  const match = parsed.pathname.match(/^\/collection\/([^/]+)\/(.+)$/);
+  const match = parsed.pathname.match(/^\/(film_collection|collection)\/([^/]+)\/(.+)$/);
   if (!match) return null;
 
-  const rawUser = match[1];
-  let rest = match[2].replace(/\/+$/, '');
+  const root = match[1];
+  const rawUser = match[2];
+  let rest = match[3].replace(/\/+$/, '');
   const bits = rest.split('/');
   let pageNumber = 1;
   if (bits.length > 1 && /^\d+$/.test(bits[bits.length - 1])) {
@@ -167,7 +170,7 @@ function readVisualContext(pageUrl) {
   }
   if (!rest.split(',').includes('visual')) return null;
 
-  const viewPath = `/collection/${rawUser}/${rest}`;
+  const viewPath = `/${root}/${rawUser}/${rest}`;
   const username = safeDecode(rawUser);
   return {
     username,

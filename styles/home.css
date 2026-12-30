@@ -1,0 +1,1033 @@
+/* Home page (rateyourmusic.com/) and feature articles (styles/feature.css): quiet type and hairlines, painted in the
+   active extension theme's colors. The theme class and its --rym-* variables live on body, so the tokens do too.
+   The root font size here is 10px, so sizes are in px. */
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body {
+    --rym-ext-home-bg: var(--rym-bg-primary, #10182c);
+    --rym-ext-home-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --rym-ext-home-text-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --rym-ext-home-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --rym-ext-home-link: color-mix(in srgb, var(--rym-text-primary, #fff) 86%, transparent);
+    --rym-ext-home-text-soft: color-mix(in srgb, var(--rym-text-secondary, #fff) 82%, transparent);
+    --rym-ext-home-text-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.6));
+    --rym-ext-home-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 8%, transparent);
+    --rym-ext-home-hairline-strong: var(--rym-border, rgba(255, 255, 255, 0.12));
+    --rym-ext-home-accent: var(--rym-primary, #f9d477);
+    --rym-ext-home-accent-label: color-mix(in srgb, var(--rym-primary, #f9d477) 84%, transparent);
+    --rym-ext-home-accent-line: color-mix(in srgb, var(--rym-primary, #f9d477) 42%, transparent);
+    --rym-ext-home-hover: color-mix(in srgb, var(--rym-text-primary, #fff) 6%, transparent);
+    --rym-ext-home-cover-radius: 8px;
+    --rym-ext-home-cover-shadow: 0 12px 32px var(--rym-shadow-strong, rgba(0, 0, 0, 0.35));
+}
+
+/* <html> cannot read variables declared on <body>, so its overscroll surface repeats each theme's background. */
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) { background-color: #ffffff !important; }
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)):has(> body.theme_night) { background-color: #0a0a0f !important; }
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)):has(> body.theme_loveless) { background-color: #2e151b !important; }
+
+/* Base: one flat theme surface for the whole page, so the theme gradient never shows beside #content */
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body,
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content_wrapper,
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content_wrapper_outer,
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content,
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body footer {
+    background: var(--rym-ext-home-bg) !important;
+    background-image: none !important;
+}
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+    border-radius: 0 !important;
+    font-family: var(--rym-ext-home-font) !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body footer {
+    border-top: 1px solid var(--rym-ext-home-hairline) !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #page_header {
+    background: var(--rym-ext-home-bg) !important;
+    background-image: none !important;
+}
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content a {
+    color: var(--rym-ext-home-link) !important;
+    text-decoration: none !important;
+}
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content a:hover {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+html:is(.page_home, .page_featured_page, .page_default:has(.newmusic_main_container)) body #content :is(a, .subsection_selector_btn, .newreleases_sort_btn, .view_more, .page_section_dynamic_fade_expand_button):focus-visible {
+    outline: 2px solid var(--rym-ext-home-accent) !important;
+    outline-offset: 2px !important;
+    border-radius: 4px;
+}
+
+/* Year-end banner */
+
+html.page_home body #end_of_year_banner {
+    background: transparent !important;
+    border: 1px solid var(--rym-ext-home-hairline-strong) !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_home body #end_of_year_banner a {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+/* Intro: one row, aligned with the columns below */
+
+html.page_home body .page_home_intro {
+    align-items: center !important;
+    gap: 24px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+html.page_home body .page_home_intro_content {
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+html.page_home body .page_home_intro_content_logo {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 14px 0 0 !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+html.page_home body .page_home_intro_content_text {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+html.page_home body .page_home_intro_content_text_header {
+    margin: 0 0 2px !important;
+    font-family: Constantia, "Sitka Heading", Cambria, Georgia, serif !important;
+    font-size: 26px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.15 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .page_home_intro_content_text_sitename {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    color: var(--rym-ext-home-accent) !important;
+}
+
+html.page_home body .page_home_intro_content_text-sub {
+    max-width: none !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html.page_home body .page_home_intro_content_text-sub a {
+    color: var(--rym-ext-home-link) !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline-strong) !important;
+}
+
+html.page_home body .page_home_intro_content_text-sub a:hover {
+    border-bottom-color: var(--rym-ext-home-accent-line) !important;
+}
+
+html.page_home body .page_home_section_follow_icons {
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 16px !important;
+    height: auto !important;
+}
+
+html.page_home body .page_home_section_follow_icons a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html.page_home body .page_home_section_follow_icons a :is(i, img) {
+    width: 18px !important;
+    height: 18px !important;
+    color: inherit !important;
+    opacity: 0.8;
+}
+
+html.page_home body .page_home_section_follow_icons a:hover :is(i, img) {
+    opacity: 1;
+}
+
+/* Site stats: one ruled row, figures spread across the intro width */
+
+html.page_home body .page_stats {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)) !important;
+    gap: 8px 16px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 16px 0 0 !important;
+    padding: 10px 0 !important;
+    border-color: var(--rym-ext-home-hairline) !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+html.page_home body .page_stat {
+    margin: 0 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_home body .page_stat_count {
+    margin-right: 4px !important;
+    font-size: 14px !important;
+    letter-spacing: 0 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+/* Section headers */
+
+html.page_home body .page_home_section_header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 36px !important;
+    margin: 0 0 16px !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_home body .page_home_section_featured_content_content > .page_home_section_header,
+html.page_home body .page_home_section_features > .page_home_section_header {
+    margin-bottom: 8px !important;
+}
+
+html.page_home body .page_home_section_featured_content_content > .page_home_section_header > div {
+    order: 2 !important;
+    float: none !important;
+    margin-left: 0 !important;
+}
+
+html.page_home body .page_home_section_featured_content_content > .page_home_section_header h2 {
+    order: 1 !important;
+}
+
+html.page_home body #page_featured_items_section > .page_home_section_featured_content_content_item:first-child {
+    padding-top: 4px !important;
+}
+
+html.page_home body .page_home_section_features_feature.feature_first .page_home_section_features_feature_inner {
+    margin-top: 0 !important;
+}
+
+html.page_home body .page_home_section_header h2 {
+    margin: 0 !important;
+    padding: 0 2px !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    color: var(--rym-ext-home-accent-label) !important;
+}
+
+html.page_home body .page_home_section_header > div a {
+    font-size: 12px !important;
+    line-height: 1 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_home body .page_home_section_header > div a:hover {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+html.page_home body .page_home_section {
+    margin-top: 0 !important;
+    margin-bottom: 32px !important;
+}
+
+html.page_home body :is(#column_container_left, #column_container_right).page_home_section_column_left,
+html.page_home body :is(#column_container_left, #column_container_right).page_home_section_column_right {
+    padding-top: 0 !important;
+}
+
+@media (min-width: 48.1em) {
+    html.page_home body #column_container_left.page_home_section_column_left {
+        padding-right: 24px !important;
+        border-right: 1px solid var(--rym-ext-home-hairline-strong) !important;
+    }
+
+    html.page_home body #column_container_right.page_home_section_column_right {
+        padding-left: 24px !important;
+    }
+}
+
+/* Featured reviews: each content item is one entry, with a hairline rule and a cover/text row */
+
+html.page_home body .page_home_section_featured_content_content_item {
+    margin: 0 !important;
+    padding: 14px 0 16px !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_home body .page_home_section_featured_content_content_item:has(.ui_featured_content_comment) {
+    padding-top: 16px !important;
+}
+
+html.page_home body .page_home_section_featured_content_item_inner {
+    --rym-ext-home-feature-cover: 240px;
+    position: relative !important;
+    padding-top: 0 !important;
+}
+
+html.page_home body .ui_featured_content_review {
+    padding: 0 !important;
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+html.page_home body .page_feature_item {
+    padding: 0 !important;
+}
+
+html.page_home body .page_feature_main.row {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 32px !important;
+}
+
+html.page_home body .page_feature_main.row::before,
+html.page_home body .page_feature_main.row::after {
+    display: none !important;
+}
+
+html.page_home body .page_feature_art_column {
+    float: none !important;
+    flex: 0 0 var(--rym-ext-home-feature-cover) !important;
+    width: var(--rym-ext-home-feature-cover) !important;
+    max-width: var(--rym-ext-home-feature-cover) !important;
+    padding: 0 !important;
+}
+
+html.page_home body .page_feature_art {
+    padding-bottom: 0 !important;
+}
+
+html.page_home body .page_feature_art img {
+    position: static !important;
+    width: var(--rym-ext-home-feature-cover) !important;
+    height: var(--rym-ext-home-feature-cover) !important;
+    object-fit: cover !important;
+    border-radius: var(--rym-ext-home-cover-radius) !important;
+    box-shadow: var(--rym-ext-home-cover-shadow) !important;
+}
+
+html.page_home body #content .page_feature_main_inner {
+    float: none !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+html.page_home body .ui_featured_content_review > table.color_bar {
+    display: none !important;
+}
+
+html.page_home body .page_home_section_featured_content_content_item_banner {
+    display: none !important;
+}
+
+html.page_home body .ui_featured_content_comment {
+    margin: 0 0 20px !important;
+    padding: 0 0 0 12px !important;
+    background: transparent !important;
+    border-left: 2px solid var(--rym-ext-home-accent-line) !important;
+}
+
+html.page_home body .ui_featured_content_comment h4 {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .ui_featured_content_comment h4 b {
+    font-weight: inherit !important;
+}
+
+/* The title and artist wrappers keep RYM's oversized font, which padded each line; they take their links' sizes.
+   The title's box starts at its capitals, so the cover's top edge lines up with the lettering. */
+html.page_home body .page_feature_main_info {
+    margin: 0 0 8px !important;
+}
+
+html.page_home body .page_feature_title {
+    margin: 0 0 8px !important;
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    text-box: trim-start cap alphabetic;
+}
+
+html.page_home body .page_feature_artist {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+html.page_home body .page_feature_title a.album {
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .page_feature_title_year {
+    font-size: 13px !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_home body .page_feature_artist a.artist {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+}
+
+html.page_home body .page_review_feature_author {
+    margin-bottom: 20px !important;
+    font-size: 12px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_home body .page_review_feature_author img {
+    border-radius: 999px !important;
+}
+
+html.page_home body .page_review_feature_author a.user {
+    font-weight: 600 !important;
+}
+
+html.page_home body .page_review_feature_body {
+    max-width: 640px !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_home body .page_review_feature_body .rendered_text {
+    line-height: 1.6 !important;
+    color: inherit !important;
+}
+
+/* The host fade overlay is painted in the old card color. Instead, the collapsed body reserves a gutter
+   for the expand button and the text box shrinks into the space above it, so no text sits behind the button.
+   The text box must not clip with overflow: RYM only collapses a review when the body's scrollHeight shows overflow,
+   and the mask already hides whatever paints outside the box. */
+html:is(.page_home, .page_featured_page) body .page_section_dynamic_fade_cover {
+    display: none !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_review_feature_body.page_section_dynamic_fade:not(.expanded) {
+    display: flex !important;
+    flex-direction: column !important;
+    padding-bottom: 44px !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_review_feature_body.page_section_dynamic_fade:not(.expanded) .page_review_feature_body_inner {
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent);
+}
+
+html:is(.page_home, .page_featured_page) body .page_section_dynamic_fade_expand_button {
+    right: auto !important;
+    width: auto !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_section_dynamic_fade_expand_button:hover {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_rating_final {
+    margin-bottom: 12px !important;
+    font-size: 13px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_rating_final b {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_header {
+    margin: 12px 0 4px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+    color: color-mix(in srgb, var(--rym-ext-home-accent) 68%, transparent) !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_genres_primary,
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_genres_primary a.genre {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_genres_secondary,
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_genres_secondary a.genre {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+/* Streaming buttons are wider than the cover column and were centered out past its edges. */
+html:is(.page_home, .page_featured_page) body .page_feature_art_column .media_link_container,
+html:is(.page_home, .page_featured_page) body .page_feature_art_column .ui_media_links_container,
+html:is(.page_home, .page_featured_page) body .page_feature_art_column .ui_media_links {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: flex-start !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_feature_art_column .ui_media_links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin: 12px 0 0 !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_feature_art_column .ui_media_link_btn {
+    margin: 0 !important;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_descriptors {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+/* Secondary genres and descriptors rest at two lines, the last one fading out at its end, and open in place on hover
+   or when a link inside takes keyboard focus. The second mask layer only covers the bottom line; widening it pushes
+   its fade past the right edge, so the fade slides away as the list opens. The open delay ignores a passing pointer. */
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata {
+    --rym-ext-home-meta-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --rym-ext-home-meta-duration: 360ms;
+    --rym-ext-home-meta-delay: 120ms;
+}
+
+html:is(.page_home, .page_featured_page) body :is(.page_features_secondary_metadata_genres_secondary, .page_features_secondary_metadata_descriptors) {
+    display: block !important;
+    overflow: hidden !important;
+    height: calc-size(auto, min(size, 2lh));
+    -webkit-mask:
+        linear-gradient(#000, #000) left top / 100% calc(100% - 1lh) no-repeat,
+        linear-gradient(to right, #000 50%, transparent) left bottom / 100% 1lh no-repeat;
+    mask:
+        linear-gradient(#000, #000) left top / 100% calc(100% - 1lh) no-repeat,
+        linear-gradient(to right, #000 50%, transparent) left bottom / 100% 1lh no-repeat;
+    transition:
+        height var(--rym-ext-home-meta-duration) var(--rym-ext-home-meta-ease),
+        -webkit-mask-size var(--rym-ext-home-meta-duration) var(--rym-ext-home-meta-ease),
+        mask-size var(--rym-ext-home-meta-duration) var(--rym-ext-home-meta-ease),
+        color 200ms ease-out;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_genres_secondary a.genre {
+    transition: color 200ms ease-out;
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_field:is(:hover, :focus-within) > :is(.page_features_secondary_metadata_genres_secondary, .page_features_secondary_metadata_descriptors) {
+    height: calc-size(auto, size);
+    -webkit-mask-size: 100% calc(100% - 1lh), 300% 1lh;
+    mask-size: 100% calc(100% - 1lh), 300% 1lh;
+    transition-delay: var(--rym-ext-home-meta-delay);
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_field:is(:hover, :focus-within) > .page_features_secondary_metadata_genres_secondary a.genre {
+    color: var(--rym-ext-home-text) !important;
+    transition-delay: var(--rym-ext-home-meta-delay);
+}
+
+html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_field:is(:hover, :focus-within) > .page_features_secondary_metadata_descriptors {
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:is(.page_home, .page_featured_page) body :is(.page_features_secondary_metadata_genres_secondary, .page_features_secondary_metadata_descriptors),
+    html:is(.page_home, .page_featured_page) body .page_features_secondary_metadata_genres_secondary a.genre {
+        transition: none;
+    }
+}
+
+/* "See more" buttons */
+
+html.page_home body :is(#column_container_left, #column_container_right) .expand_button {
+    margin: 16px 0 !important;
+    background: transparent !important;
+    border: 1px solid var(--rym-ext-home-hairline-strong) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 36px !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html.page_home body :is(#column_container_left, #column_container_right) .expand_button:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: var(--rym-ext-home-accent-line) !important;
+    color: var(--rym-ext-home-accent) !important;
+}
+
+/* Features */
+
+/* The host adds side margins on top of a full-width box, which pushed every image past the column edge. */
+html.page_home body .page_home_section_features_feature_inner {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+html.page_home body .page_home_section_features_feature_inner_img {
+    border-radius: 6px !important;
+}
+
+/* New releases: a plain list on the page navy, headed like Features, with the tabs on the header line */
+
+html.page_home body .page_home_section_new_releases {
+    --rym-ext-home-nr-cover: 64px;
+    --rym-ext-home-nr-gap: 12px;
+    --rym-ext-home-nr-score: 40px;
+    --rym-ext-home-nr-options: 20px;
+    position: relative !important;
+    container-type: inline-size;
+    background: transparent !important;
+}
+
+html.page_home body .page_home_section_new_releases > .page_home_section_header {
+    margin-bottom: 0 !important;
+}
+
+/* Below this width the title and both tabs no longer fit on one line, so the tabs drop under the rule. */
+@container (min-width: 340px) {
+    html.page_home body .page_home_section_new_releases > .page_home_section_header {
+        padding-right: 220px !important;
+    }
+
+    html.page_home body .page_home_section_new_releases .page_new_releases_selector {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        height: 36px !important;
+        margin: 0 !important;
+        z-index: 1;
+    }
+}
+
+html.page_home body .page_new_releases_selector {
+    margin: 10px 0 0 !important;
+}
+
+html.page_home body .page_new_releases_selector_options {
+    float: none !important;
+    height: auto !important;
+}
+
+html.page_home body .page_home_section_new_releases .subsection_selector {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 0 !important;
+}
+
+html.page_home body .page_home_section_new_releases .subsection_selector_btn {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    cursor: pointer;
+}
+
+html.page_home body .page_home_section_new_releases .subsection_selector_btn:hover {
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .page_home_section_new_releases .subsection_selector_btn.subsection_selector_btn_active {
+    color: var(--rym-ext-home-accent-label) !important;
+}
+
+/* RYM words this link differently between page loads; it reads like the "View all features" button above. */
+html.page_home body :is(#column_container_left, #column_container_right) .page_home_section_new_releases > a.expand_button {
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+html.page_home body :is(#column_container_left, #column_container_right) .page_home_section_new_releases > a.expand_button::after {
+    content: "View all new releases";
+    display: block;
+    font-size: 12px;
+    line-height: 36px;
+}
+
+/* Rows spell their counts out, so the column labels have nothing left to head. */
+html.page_home body .frontpage_newreleases_info_headers {
+    display: none !important;
+}
+
+html.page_home body .newreleases_itembox {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: var(--rym-ext-home-nr-cover) minmax(0, 1fr) var(--rym-ext-home-nr-options) !important;
+    column-gap: var(--rym-ext-home-nr-gap) !important;
+    align-items: start !important;
+    margin: 0 !important;
+    padding: 12px 0 !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rym-ext-home-hairline) !important;
+}
+
+html.page_home body .newreleases_item_artbox {
+    width: var(--rym-ext-home-nr-cover) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.page_home body .newreleases_item_artbox a {
+    display: block !important;
+    width: var(--rym-ext-home-nr-cover) !important;
+    height: var(--rym-ext-home-nr-cover) !important;
+}
+
+html.page_home body .newreleases_item_art {
+    display: block !important;
+    width: var(--rym-ext-home-nr-cover) !important;
+    height: var(--rym-ext-home-nr-cover) !important;
+    object-fit: cover !important;
+    border-radius: var(--rym-ext-home-cover-radius) !important;
+    box-shadow: var(--rym-ext-home-cover-shadow) !important;
+}
+
+/* One flow of lines: title, artist, then date and genres sharing a line, then the counts.
+   The right padding keeps long titles clear of the score. */
+html.page_home body .newreleases_text_stats_container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    align-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 calc(var(--rym-ext-home-nr-score) + var(--rym-ext-home-nr-gap)) 0 0 !important;
+}
+
+html.page_home body .newreleases_item_textbox_artistalbum,
+html.page_home body .newreleases_itembox_genres_stats {
+    display: contents !important;
+}
+
+html.page_home body #content .newreleases_item_title {
+    display: -webkit-box !important;
+    flex: 0 0 100% !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    width: auto !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .newreleases_item_artist {
+    display: block !important;
+    flex: 0 0 100% !important;
+    overflow: hidden !important;
+    width: auto !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text) !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_home body #content .newreleases_item_artist a {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_home body #content :is(.newreleases_item_title, .newreleases_item_artist a):hover {
+    color: var(--rym-ext-home-accent) !important;
+}
+
+/* A collaboration's credit name can repeat the release title word for word, so the line lists the credited artists. */
+html.page_home body .newreleases_item_artist .credited_name {
+    font-size: 0 !important;
+}
+
+html.page_home body .newreleases_item_artist .credited_list,
+html.page_home body .newreleases_item_artist .credited_name:hover .credited_list,
+html.page_home body .newreleases_item_artist .credited_list_inner {
+    position: static !important;
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html.page_home body .newreleases_item_artist .credited_list br {
+    display: none !important;
+}
+
+html.page_home body .newreleases_item_artist .credited_list a:not(:last-child)::after {
+    content: ",\00a0";
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_home body .newreleases_item_releasedate {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 4px 0 0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_home body .newreleases_item_textbox_genre {
+    display: block !important;
+    flex: 1 1 0 !important;
+    overflow: hidden !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 4px 0 0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_home body .newreleases_item_textbox_genre:has(.newreleases_item_genres)::before {
+    content: "\00b7";
+    margin: 0 6px;
+}
+
+html.page_home body .newreleases_item_genres {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: inherit !important;
+}
+
+html.page_home body .newreleases_item_statbox {
+    display: block !important;
+    flex: 0 0 100% !important;
+    width: auto !important;
+    margin: 4px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text-muted) !important;
+}
+
+html.page_home body .newreleases_stat {
+    display: inline !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rym-ext-home-text-soft) !important;
+}
+
+html.page_home body .newreleases_ratings_stat::after,
+html.page_home body .newreleases_wishlist_stat::after {
+    font-weight: 400;
+    color: var(--rym-ext-home-text-muted);
+}
+
+html.page_home body .newreleases_ratings_stat::after {
+    content: " ratings,";
+}
+
+html.page_home body .newreleases_wishlist_stat::after {
+    content: " want it";
+}
+
+/* Positioned against the row, so the score sits level with the title, right-aligned beside the menu dots. */
+html.page_home body .newreleases_stat.newreleases_avg_rating_stat {
+    position: absolute !important;
+    top: 12px !important;
+    right: calc(var(--rym-ext-home-nr-options) + var(--rym-ext-home-nr-gap)) !important;
+    display: block !important;
+    width: var(--rym-ext-home-nr-score) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 18px !important;
+    text-align: right !important;
+    color: var(--rym-ext-home-accent-label) !important;
+}
+
+html.page_home body .newreleases_item_filterbtn {
+    display: flex !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: var(--rym-ext-home-nr-options) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+html.page_home body #content .newreleases_item_filterbtn > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: var(--rym-ext-home-nr-options) !important;
+    height: 18px !important;
+    border-radius: 4px !important;
+    color: var(--rym-ext-home-text-muted) !important;
+    cursor: pointer;
+}
+
+html.page_home body .newreleases_item_filterbtn > a i {
+    padding: 0 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    color: inherit !important;
+}
+
+html.page_home body #content .newreleases_item_filterbtn > a:hover {
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .page_new_releases_list_item_info_options_menu {
+    min-width: 200px !important;
+    padding: 4px !important;
+    background: var(--rym-ext-home-bg) !important;
+    border: 1px solid var(--rym-ext-home-hairline-strong) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.5) !important;
+}
+
+html.page_home body .page_new_releases_list_item_info_options_menu_item {
+    padding: 7px 10px !important;
+    border: none !important;
+    border-radius: 5px !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_home body .page_new_releases_list_item_info_options_menu_item b {
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+html.page_home body .page_new_releases_list_item_info_options_menu_item:hover {
+    background: var(--rym-ext-home-hover) !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+/* Sonemic blurb */
+
+html.page_home body .page_home_section_development_content p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    color: var(--rym-ext-home-text) !important;
+}
+
+html.page_home body .page_home_site_name {
+    font-weight: 600 !important;
+    color: var(--rym-ext-home-text-strong) !important;
+}
+
+@media (max-width: 900px) {
+    html.page_home body .page_home_intro {
+        flex-wrap: wrap !important;
+        gap: 16px !important;
+    }
+
+    html.page_home body .page_home_section_follow_icons {
+        width: 100% !important;
+        justify-content: flex-start !important;
+    }
+}
+
+@media (max-width: 700px) {
+    html.page_home body .page_feature_main.row {
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+
+    html.page_home body .page_feature_art_column,
+    html.page_home body .page_feature_main_inner {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+}

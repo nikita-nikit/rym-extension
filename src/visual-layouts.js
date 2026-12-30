@@ -136,47 +136,173 @@ function layoutVisualSpectrum(items, ctx) {
   return {
     positions,
     scales,
-    camera: {
-      projection: 'perspective',
-      fov: 18,
-      theta: 0,
-      phi: 0,
-      billboard: false,
-      spin: false
-    }
+    camera: flatCamera()
   };
 }
 
-// Golden-angle spiral. Radius grows with the square root, and z falls off
-// so the later covers sit deeper.
-function layoutVisualSpiral(items) {
-  const count = items.length;
-  const positions = new Float32Array(count * 3);
-  const scales = new Float32Array(count);
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const depth = Math.min(16, 3 + count / 90);
+// Horizontal hue bands. Each row is a slice of the spectrum, bright on the
+// left and dark on the right. Near-grayscale covers sit in rows underneath.
+function layoutVisualRibbons(items, ctx) {
+  const tile = ctx && ctx.tile != null ? ctx.tile : VISUAL_LAYOUT_TILE;
+  const gap = ctx && ctx.gap != null ? ctx.gap : VISUAL_LAYOUT_GAP;
+  const cell = tile + gap;
+  const positions = new Float32Array(items.length * 3);
+  const scales = new Float32Array(items.length);
+  const color = [];
+  const gray = [];
 
-  for (let index = 0; index < count; index += 1) {
-    const radius = 0.55 * Math.sqrt(index + 0.5);
-    const angle = index * golden;
-    const along = count > 1 ? index / (count - 1) : 0;
-    positions[index * 3] = Math.cos(angle) * radius;
-    positions[index * 3 + 1] = Math.sin(angle) * radius;
-    positions[index * 3 + 2] = (0.5 - along) * depth;
-    scales[index] = 0.92;
-  }
+  items.forEach((item, index) => {
+    const hsl = coverHsl(item);
+    const entry = { index, h: hsl.h, l: hsl.l };
+    if (hsl.s < 0.12) gray.push(entry);
+    else color.push(entry);
+    scales[index] = tile;
+  });
+
+  color.sort((a, b) => a.h - b.h || b.l - a.l);
+  gray.sort((a, b) => b.l - a.l);
+
+  const bands = Math.max(6, Math.min(18, Math.round(Math.sqrt(Math.max(color.length, 1)) / 2.2)));
+  const rows = Array.from({ length: bands }, () => []);
+  color.forEach((entry, index) => {
+    const row = color.length ? Math.min(bands - 1, Math.floor(index * bands / color.length)) : 0;
+    rows[row].push(entry);
+  });
+  rows.forEach((row) => row.sort((a, b) => b.l - a.l));
+
+  const widest = rows.reduce((highest, row) => Math.max(highest, row.length), 1);
+  const grayColumns = Math.max(widest, 1);
+  let cursorY = ((bands - 1) * cell) / 2;
+
+  rows.forEach((row) => {
+    const originX = -((row.length * cell) - gap) / 2 + tile / 2;
+    row.forEach((entry, column) => {
+      positions[entry.index * 3] = originX + column * cell;
+      positions[entry.index * 3 + 1] = cursorY;
+      positions[entry.index * 3 + 2] = 0;
+    });
+    cursorY -= cell;
+  });
+
+  const grayTop = cursorY - cell * 0.8;
+  const grayOriginX = -((Math.min(grayColumns, Math.max(gray.length, 1)) * cell) - gap) / 2 + tile / 2;
+  const grayWidth = Math.min(grayColumns, Math.max(gray.length, 1));
+  gray.forEach((entry, index) => {
+    const column = index % grayWidth;
+    const row = Math.floor(index / grayWidth);
+    positions[entry.index * 3] = grayOriginX + column * cell;
+    positions[entry.index * 3 + 1] = grayTop - row * cell;
+    positions[entry.index * 3 + 2] = 0;
+  });
 
   return {
     positions,
     scales,
-    camera: {
-      projection: 'perspective',
-      fov: 30,
-      theta: 0.18,
-      phi: 0.34,
-      billboard: false,
-      spin: false
-    }
+    camera: flatCamera()
+  };
+}
+
+// One brightness ramp, dark at the top-left and light at the bottom-right.
+function layoutVisualBrightness(items, ctx) {
+  const tile = ctx && ctx.tile != null ? ctx.tile : VISUAL_LAYOUT_TILE;
+  const gap = ctx && ctx.gap != null ? ctx.gap : VISUAL_LAYOUT_GAP;
+  const cell = tile + gap;
+  const count = items.length;
+  const positions = new Float32Array(count * 3);
+  const scales = new Float32Array(count);
+  const order = items.map((item, index) => ({ index, l: coverHsl(item).l }));
+  order.sort((a, b) => a.l - b.l);
+
+  const columns = Math.max(1, Math.ceil(Math.sqrt(count * 1.7)));
+  const rows = Math.ceil(count / columns);
+  const width = columns * cell - gap;
+  const height = rows * cell - gap;
+  const originX = -width / 2 + tile / 2;
+  const originY = height / 2 - tile / 2;
+
+  order.forEach((entry, index) => {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    positions[entry.index * 3] = originX + column * cell;
+    positions[entry.index * 3 + 1] = originY - row * cell;
+    positions[entry.index * 3 + 2] = 0;
+    scales[entry.index] = tile;
+  });
+
+  return {
+    positions,
+    scales,
+    camera: flatCamera()
+  };
+}
+
+function flatCamera() {
+  return {
+    projection: 'perspective',
+    fov: 18,
+    theta: 0,
+    phi: 0,
+    billboard: false,
+    spin: false
+  };
+}
+
+// Hue around the circle, brightness out from the middle. Grayscale covers
+// sit in the hole at the center.
+function layoutVisualWheel(items, ctx) {
+  const tile = ctx && ctx.tile != null ? ctx.tile : VISUAL_LAYOUT_TILE;
+  const gap = ctx && ctx.gap != null ? ctx.gap : VISUAL_LAYOUT_GAP;
+  const cell = tile + gap;
+  const positions = new Float32Array(items.length * 3);
+  const scales = new Float32Array(items.length);
+  const color = [];
+  const gray = [];
+
+  items.forEach((item, index) => {
+    const hsl = coverHsl(item);
+    scales[index] = tile * 0.9;
+    const entry = { index, h: hsl.h, l: hsl.l };
+    if (hsl.s < 0.12) gray.push(entry);
+    else color.push(entry);
+  });
+
+  const slices = 48;
+  const buckets = Array.from({ length: slices }, () => []);
+  color.forEach((entry) => {
+    const slice = Math.min(slices - 1, Math.floor(entry.h * slices));
+    buckets[slice].push(entry);
+  });
+  buckets.forEach((bucket) => bucket.sort((a, b) => a.l - b.l));
+
+  const grayColumns = Math.max(1, Math.ceil(Math.sqrt(Math.max(gray.length, 1))));
+  const grayRows = Math.max(1, Math.ceil(gray.length / grayColumns));
+  const core = gray.length ? 0.5 * Math.hypot(grayColumns * cell, grayRows * cell) + cell : cell * 2;
+
+  buckets.forEach((bucket, slice) => {
+    const angle = ((slice + 0.5) / slices) * Math.PI * 2 - Math.PI / 2;
+    bucket.forEach((entry, depth) => {
+      const radius = core + depth * cell;
+      positions[entry.index * 3] = Math.cos(angle) * radius;
+      positions[entry.index * 3 + 1] = Math.sin(angle) * radius;
+      positions[entry.index * 3 + 2] = 0;
+    });
+  });
+
+  gray.sort((a, b) => a.l - b.l);
+  const originX = -((grayColumns * cell) - gap) / 2 + tile * 0.45;
+  const originY = ((grayRows * cell) - gap) / 2 - tile * 0.45;
+  gray.forEach((entry, index) => {
+    const column = index % grayColumns;
+    const row = Math.floor(index / grayColumns);
+    positions[entry.index * 3] = originX + column * cell;
+    positions[entry.index * 3 + 1] = originY - row * cell;
+    positions[entry.index * 3 + 2] = 0;
+  });
+
+  return {
+    positions,
+    scales,
+    camera: flatCamera()
   };
 }
 
@@ -205,8 +331,8 @@ function layoutVisualSphere(items) {
     camera: {
       projection: 'perspective',
       fov: 35,
-      theta: 0.55,
-      phi: 0.22,
+      theta: 0,
+      phi: 0,
       billboard: true,
       spin: true
     }
@@ -216,7 +342,9 @@ function layoutVisualSphere(items) {
 const VISUAL_LAYOUTS = [
   { id: 'grid', name: 'Grid', compute: layoutVisualGrid },
   { id: 'spectrum', name: 'Spectrum', compute: layoutVisualSpectrum },
-  { id: 'spiral', name: 'Spiral', compute: layoutVisualSpiral },
+  { id: 'wheel', name: 'Wheel', compute: layoutVisualWheel },
+  { id: 'ribbons', name: 'Ribbons', compute: layoutVisualRibbons },
+  { id: 'brightness', name: 'Brightness', compute: layoutVisualBrightness },
   { id: 'sphere', name: 'Sphere', compute: layoutVisualSphere }
 ];
 
