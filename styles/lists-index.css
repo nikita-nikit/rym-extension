@@ -1,0 +1,778 @@
+/* Lists index (/lists/): a two-column directory in the same quiet style as a single list. */
+
+html:is(.page_list_index, .rym-ext-list-cats) body {
+    --li-bg: var(--rym-bg-primary, #0a0a0f);
+    --li-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --li-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.92));
+    --li-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --li-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --li-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 45%, transparent);
+    --li-line: color-mix(in srgb, var(--rym-text-primary, #fff) 9%, transparent);
+    --li-accent: var(--rym-primary, rgb(var(--rym-ext-accent-rgb)));
+    --li-cover: 120px;
+    --li-preview: 105px;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body:not(.rym-ext-release-palette),
+html:is(.page_list_index, .rym-ext-list-cats) body:not(.rym-ext-release-palette) :is(#content_wrapper, #content_wrapper_outer, #content, footer) {
+    background: var(--li-bg) !important;
+    background-image: none !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body.rym-ext-release-palette #content {
+    background: color-mix(in srgb, var(--li-bg) 35%, rgba(8, 8, 12, 0.72)) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 32px 24px 56px !important;
+    color: var(--li-text) !important;
+    font-family: var(--li-font) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+    color: var(--li-text) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container :is(h1, a, span, div, p, b, strong, em, i, button):not(.fa, .fas, .far, .fab) {
+    font-family: var(--li-font) !important;
+    -webkit-text-fill-color: currentColor;
+}
+
+/* Header */
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_mobile_header {
+    display: block !important;
+    margin: 0 0 16px !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal.header_text h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    color: var(--li-strong) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0 24px !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 1px solid var(--li-line) !important;
+    text-align: left !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_link_item {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    color: var(--li-muted) !important;
+    transition: color 0.15s ease-out !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container a.listportal_link_item:hover {
+    color: var(--li-accent) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_link_item.nolink {
+    box-shadow: inset 0 -2px 0 var(--li-accent) !important;
+    color: var(--li-strong) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container a.listportal_link_item:not([href]) {
+    margin-left: auto !important;
+}
+
+/* Directory */
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_main_content {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_main_content > * {
+    grid-column: 1 / -1 !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_main_content > .clearfix,
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_nav:not(:has(*)) {
+    display: none !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_itembox {
+    grid-column: auto !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 24px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--li-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    scroll-margin-top: 80px;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_itembox.rym-ext-lists-brief {
+    align-items: center !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_artbox {
+    display: block !important;
+    flex: 0 0 var(--li-cover) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_artbox a {
+    display: block !important;
+    width: var(--li-cover) !important;
+    height: var(--li-cover) !important;
+    overflow: hidden !important;
+    background: var(--li-line) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 16px var(--rym-shadow-strong, rgba(0, 0, 0, 0.28)) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_art {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    object-fit: cover !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    transition: opacity 0.15s ease-out !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_artbox a:hover .listportal_item_art {
+    opacity: 0.85 !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_artbox a:has(.rym-ext-lists-noart) {
+    display: grid !important;
+    place-items: center !important;
+    box-shadow: none !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_artbox a:has(.rym-ext-lists-noart)::before {
+    content: "\f0ca";
+    font-family: FontAwesome, "Font Awesome 5 Free", sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--li-faint);
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_art.rym-ext-lists-noart {
+    display: none !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_textbox {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    line-height: 1.5 !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container a.listportal_item_title {
+    align-self: flex-start !important;
+    margin: 0 0 8px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+    text-decoration: none !important;
+    color: var(--li-strong) !important;
+    transition: color 0.15s ease-out !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_authorbox {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 0 !important;
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    line-height: 20px !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-avatar {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-right: 8px !important;
+    overflow: hidden !important;
+    background: var(--li-line) !important;
+    border-radius: 50% !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_profilepic {
+    position: static !important;
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container a.listportal_item_author {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    color: var(--li-text) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container :is(a.listportal_item_title, a.listportal_item_author):hover {
+    color: var(--li-accent) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container :is(.listportal_item_numitems, .listportal_item_date) {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--li-muted) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container :is(.listportal_item_numitems, .listportal_item_date)::before {
+    content: "\00b7";
+    margin: 0 8px;
+    color: var(--li-faint);
+}
+
+/* Description */
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_item_description {
+    margin: 10px 0 0 !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body,
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body .rendered_text {
+    font-size: 13.5px !important;
+    line-height: 21px !important;
+    overflow-wrap: anywhere !important;
+    color: var(--li-muted) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-gap {
+    display: block !important;
+    height: 8px !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-desc.is-open .rym-ext-lists-body,
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-desc.is-open .rym-ext-lists-body .rendered_text {
+    color: var(--li-text) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-desc.is-clamped:not(.is-open) .rym-ext-lists-body {
+    max-height: var(--li-preview) !important;
+    overflow: hidden !important;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent) !important;
+    mask-image: linear-gradient(#000 60%, transparent) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body .rendered_text :is(b, strong) {
+    font-weight: 600 !important;
+    color: var(--li-text) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body .rendered_text a {
+    text-decoration: underline !important;
+    text-decoration-color: color-mix(in srgb, var(--li-accent) 50%, transparent) !important;
+    text-underline-offset: 2px !important;
+    color: var(--li-text) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body .rendered_text a:hover {
+    color: var(--li-accent) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body :is(img, iframe, .youtube_container) {
+    max-width: 100% !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-body img {
+    height: auto !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-more {
+    display: none !important;
+    margin: 6px 0 0 !important;
+    padding: 2px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--li-accent) !important;
+    cursor: pointer !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-desc.is-clamped .rym-ext-lists-more {
+    display: inline-block !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .rym-ext-lists-more:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: var(--li-strong) !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container :is(a, button):focus {
+    outline: none !important;
+}
+
+html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container :is(a, button):focus-visible {
+    outline: 1px solid var(--li-accent) !important;
+    outline-offset: 2px !important;
+}
+
+@media (max-width: 900px) {
+    html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_main_content {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    html:is(.page_list_index, .rym-ext-list-cats) body {
+        --li-cover: 80px;
+        --li-preview: 84px;
+    }
+
+    html:is(.page_list_index, .rym-ext-list-cats) body #content {
+        padding: 20px 16px 40px !important;
+    }
+
+    html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_links {
+        gap: 0 16px !important;
+    }
+
+    html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container a.listportal_link_item:not([href]) {
+        margin-left: 0 !important;
+    }
+
+    html:is(.page_list_index, .rym-ext-list-cats) body #content .listportal_page_container .listportal_itembox {
+        gap: 14px !important;
+        padding: 18px 0 !important;
+    }
+}
+
+/* List categories (/list_classifier/) */
+
+html.rym-ext-list-cats body.rym-ext-release-palette #content .rym-ext-cat-edits {
+    background: color-mix(in srgb, var(--li-bg) 35%, rgb(8, 8, 12)) !important;
+    box-shadow: -10px 0 10px color-mix(in srgb, var(--li-bg) 35%, rgb(8, 8, 12)) !important;
+}
+
+html.rym-ext-list-cats body #content > .clear {
+    display: none !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .listportal_link_item.is-parent {
+    box-shadow: inset 0 -2px 0 var(--li-accent) !important;
+    color: var(--li-strong) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container [hidden] {
+    display: none !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-tools {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px 24px !important;
+    margin: 20px 0 28px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-filter {
+    box-sizing: border-box !important;
+    width: min(320px, 100%) !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: color-mix(in srgb, var(--li-strong) 4%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--li-strong) 16%, transparent) !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: var(--li-font) !important;
+    font-size: 13px !important;
+    color: var(--li-strong) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-filter::placeholder {
+    color: var(--li-faint) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-filter:focus {
+    border-color: var(--li-accent) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-actions {
+    display: flex !important;
+    gap: 20px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container :is(.rym-ext-cats-actions, .rym-ext-cat-edits) a {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    color: var(--li-muted) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container :is(.rym-ext-cats-actions, .rym-ext-cat-edits, .rym-ext-cat-name, .rym-ext-cat-desc) a:hover {
+    color: var(--li-accent) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-tree {
+    columns: 3 280px !important;
+    column-gap: 48px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-group.is-top {
+    margin: 0 0 36px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-group.is-top > .rym-ext-cat-line {
+    padding: 0 0 10px !important;
+    margin-bottom: 8px !important;
+    border-bottom: 1px solid var(--li-line) !important;
+    break-after: avoid !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-group.is-top > .rym-ext-cat-line .rym-ext-cat-name a {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: var(--li-accent) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-group.is-top > .rym-ext-cat-line .rym-ext-cat-name a:hover {
+    color: var(--li-strong) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids > .rym-ext-cat-group {
+    margin: 14px 0 12px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids > .rym-ext-cat-group:first-child {
+    margin-top: 4px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids > .rym-ext-cat-group > .rym-ext-cat-line {
+    break-after: avoid !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids > .rym-ext-cat-group > .rym-ext-cat-line .rym-ext-cat-name a {
+    font-weight: 600 !important;
+    color: var(--li-strong) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids > .rym-ext-cat-group > .rym-ext-cat-line .rym-ext-cat-name a:hover {
+    color: var(--li-accent) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids .rym-ext-cat-kids {
+    margin: 4px 0 0 1px !important;
+    padding-left: 14px !important;
+    border-left: 1px solid var(--li-line) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat {
+    break-inside: avoid !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-line {
+    position: relative !important;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 3px 0 !important;
+    line-height: 1.45 !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-name {
+    min-width: 0 !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-name a {
+    background: none !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    color: var(--li-text) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-count {
+    margin-left: 8px !important;
+    font-size: 11.5px !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--li-faint) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-edits {
+    position: absolute !important;
+    top: 2px !important;
+    right: 0 !important;
+    z-index: 1 !important;
+    display: flex !important;
+    gap: 10px !important;
+    padding: 1px 0 1px 10px !important;
+    background: var(--li-bg) !important;
+    box-shadow: -10px 0 10px var(--li-bg) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.15s ease-out !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-group.is-top > .rym-ext-cat-line .rym-ext-cat-edits {
+    top: -2px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids.is-compact {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .is-compact .rym-ext-cat-edits {
+    top: 100% !important;
+    right: auto !important;
+    left: 0 !important;
+    z-index: 2 !important;
+    padding: 2px 8px !important;
+    border: 1px solid var(--li-line) !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-edits a {
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container :is(.rym-ext-cat:hover, .rym-ext-cat-line:hover, .rym-ext-cat-line:focus-within) .rym-ext-cat-edits {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+@media (hover: none) {
+    html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-edits {
+        position: static !important;
+        padding: 0 !important;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-kids.is-compact {
+        display: block !important;
+    }
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc,
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc .rendered_text {
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    color: var(--li-muted) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc .rendered_text {
+    margin: 0 !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc a {
+    text-decoration: underline !important;
+    text-decoration-color: var(--li-faint) !important;
+    text-underline-offset: 2px !important;
+    color: var(--li-text) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc.is-intro,
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc.is-intro .rendered_text {
+    max-width: 680px !important;
+    font-size: 14px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cat-desc.is-intro {
+    margin-bottom: 16px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-empty {
+    padding: 28px 0 !important;
+    font-size: 13px !important;
+    color: var(--li-muted) !important;
+}
+
+/* One category */
+
+html.rym-ext-list-cats body #content .listportal_page_container .ui_breadcrumb {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container :is(.ui_breadcrumb_item, .ui_breadcrumb_link, .ui_breadcrumb_item > span) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    color: var(--li-muted) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .ui_breadcrumb_item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .ui_breadcrumb_item::before {
+    content: none !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .ui_breadcrumb_item + .ui_breadcrumb_item::before {
+    content: "/" !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    background: none !important;
+    filter: none !important;
+    color: var(--li-faint) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .ui_breadcrumb_item > span {
+    color: var(--li-text) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .ui_breadcrumb_link:hover {
+    color: var(--li-accent) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .listportal.header_text {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 4px 14px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .shortcut {
+    font-size: 11px !important;
+    color: var(--li-faint) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .rym-ext-cats-pager {
+    display: flex !important;
+    justify-content: flex-end !important;
+    margin: 0 !important;
+    padding: 14px 0 !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .listportal_links + .rym-ext-cats-pager {
+    border-bottom: 1px solid var(--li-line) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .navspan {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 2px 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .navpage {
+    display: none !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container :is(.navlinkcurrent, .navlinknum, .navlinknext, .navlinkprev, .navdot) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 26px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    color: var(--li-muted) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .navdot {
+    padding: 0 2px !important;
+    color: var(--li-faint) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .navlinkcurrent {
+    box-shadow: inset 0 -2px 0 var(--li-accent) !important;
+    font-weight: 600 !important;
+    color: var(--li-strong) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container :is(.navlinknum, .navlinknext, .navlinkprev):hover {
+    color: var(--li-accent) !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .navlinkprev {
+    margin-right: 8px !important;
+}
+
+html.rym-ext-list-cats body #content .listportal_page_container .navlinknext {
+    margin-left: 8px !important;
+}

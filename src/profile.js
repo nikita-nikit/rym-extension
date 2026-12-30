@@ -2893,9 +2893,174 @@ function watchGlobeUpcomingSwap(attempt = 0) {
   setTimeout(() => watchGlobeUpcomingSwap(attempt + 1), 400);
 }
 
+/** Mass-edit collection page: action panels above a selectable table, in the collection page's style. */
+function polishMassEditPage() {
+  const form = document.getElementById('mass_tag_form');
+  const table = form && form.querySelector(':scope > table.mbgen');
+  if (!table || table.dataset.rymCatalog === '1') return;
+  table.dataset.rymCatalog = '1';
+  document.documentElement.classList.add('rym-ext-catalog-page', 'rym-ext-music-collection', 'rym-ext-mass-edit');
+  table.classList.add('rym-ext-catalog-table');
+
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const stars = (value, label) => {
+    const mark = make('span', 'rym-ext-catalog-stars');
+    mark.style.setProperty('--rym-stars', String(value));
+    mark.setAttribute('aria-label', label);
+    return mark;
+  };
+
+  const shell = make('div', 'rym-ext-catalog-shell');
+  const bar = make('div', 'bubble_header bubble_header_venue-section rym-ext-catalog-bar');
+  bar.appendChild(make('span', 'rym-ext-music-title-label', 'Mass edit'));
+  const count = make('span', 'rym-ext-mass-count');
+  count.setAttribute('aria-live', 'polite');
+  bar.appendChild(count);
+  const pager = form.querySelector(':scope > .medium');
+  if (pager && pager.querySelector('.navspan')) bar.appendChild(pager);
+  const back = make('a', 'btn', 'Back to collection');
+  back.href = location.pathname.replace(/^\/(film_)?collection_t\//, '/$1collection/');
+  const actions = make('div', 'rym-ext-catalog-actions');
+  actions.appendChild(back);
+  bar.appendChild(actions);
+  shell.appendChild(bar);
+
+  const boxes = [...form.querySelectorAll('.mass_tag_box')];
+  const layout = boxes[0] && boxes[0].closest('#mass_tag_form > table');
+  if (layout) {
+    const panels = make('div', 'rym-ext-mass-panels');
+    boxes.forEach((box) => {
+      const inner = box.querySelector('table');
+      if (inner) {
+        const list = make('div', 'rym-ext-mass-list');
+        let item = null;
+        [...inner.rows].forEach((row) => {
+          if (row.cells.length === 2) {
+            item = make('div', 'rym-ext-mass-item');
+            const head = make('div', 'rym-ext-mass-head');
+            head.appendChild(make('span', 'rym-ext-mass-label', row.cells[0].textContent.trim().replace(/:$/, '')));
+            const controls = make('div', 'rym-ext-mass-controls');
+            while (row.cells[1].firstChild) controls.appendChild(row.cells[1].firstChild);
+            head.appendChild(controls);
+            item.appendChild(head);
+            list.appendChild(item);
+          } else if (item && row.textContent.trim()) {
+            const note = make('div', 'rym-ext-mass-note');
+            const src = row.querySelector('.small') || row.cells[0];
+            while (src.firstChild) note.appendChild(src.firstChild);
+            item.appendChild(note);
+          }
+        });
+        list.querySelectorAll('a.btn').forEach((btn) => {
+          btn.textContent = btn.textContent.trim().replace(/\.{2,}$/, '…');
+        });
+        inner.replaceWith(list);
+      }
+      panels.appendChild(box);
+    });
+    const warning = document.querySelector('#content > .error');
+    if (warning) panels.appendChild(warning);
+    layout.remove();
+    shell.appendChild(panels);
+  }
+
+  form.prepend(shell);
+  shell.appendChild(table);
+
+  const head = table.rows[0];
+  const current = (location.pathname.match(/ss\.([a-z])/) || [])[1] || 'a';
+  const rows = [...table.rows].slice(1);
+  const items = rows.filter((row) => row.querySelector(':scope > td > input[type="checkbox"]'));
+
+  // RYM drops the ownership cell on the default view and parks tags beside the review.
+  rows.forEach((row) => {
+    const review = row.querySelector(':scope > td.or_q_review_td');
+    const item = row.previousElementSibling;
+    if (!review || !item || !items.includes(item)) return;
+    [...row.cells].filter((cell) => cell !== review).forEach((cell) => item.appendChild(cell));
+  });
+  items.forEach((row) => {
+    const tags = row.querySelector(':scope > td.or_q_tags_td');
+    if (tags && head && row.cells.length === head.cells.length - 1 && !row.querySelector('.or_q_ownership')) {
+      tags.before(make('td', 'or_q_ownership'));
+    }
+    row.cells[0].classList.add('rym-ext-mass-check');
+  });
+  const columns = head ? head.cells.length : 0;
+  table.querySelectorAll(':scope > tbody > tr > td.or_q_review_td').forEach((cell) => {
+    const gutter = make('td', 'rym-ext-catalog-review-gutter');
+    cell.before(gutter);
+    if (columns > 1) cell.colSpan = columns - 1;
+    cell.parentElement.previousElementSibling.classList.add('rym-ext-catalog-has-review');
+  });
+
+  if (head) {
+    [...head.cells].forEach((th, i) => {
+      const sample = items[0] && items[0].cells[i];
+      if (sample && sample.classList[0]) th.classList.add(`rym-ext-mass-col-${sample.classList[0].replace(/^(or_q_|rym-ext-mass-)/, '')}`);
+      const link = th.querySelector('a[href*="ss."]');
+      if (!link) return;
+      link.href = link.getAttribute('href').replace(/^\/(film_)?collection\//, '/$1collection_t/');
+      if ((link.getAttribute('href').match(/ss\.([a-z])/) || [])[1] === current) link.classList.add('is-active');
+    });
+  }
+
+  const paintRating = (cell) => {
+    if (cell.querySelector('.rym-ext-catalog-stars')) return;
+    const text = cell.textContent.trim();
+    const value = parseFloat(text);
+    if (!/^\d(\.\d+)?$/.test(text) || !value) return;
+    cell.replaceChildren(stars(value, `${text} stars`), make('span', 'rym-ext-mass-score', text));
+  };
+  const ratingCells = [...table.querySelectorAll('td.or_q_rating')];
+  ratingCells.forEach(paintRating);
+  const watcher = new MutationObserver((records) => {
+    new Set(records.map((r) => (r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest('td.or_q_rating'))).forEach((cell) => cell && paintRating(cell));
+  });
+  ratingCells.forEach((cell) => watcher.observe(cell, { childList: true, characterData: true, subtree: true }));
+
+  table.querySelectorAll('img[alt*="star"]').forEach((img) => {
+    const value = parseFloat(img.getAttribute('alt') || '');
+    if (value) img.replaceWith(stars(value, img.getAttribute('alt') || ''));
+  });
+  polishMusicCatalogReviews(table);
+
+  const boxesInRows = items.map((row) => row.querySelector('input[type="checkbox"]'));
+  const sync = () => {
+    const n = boxesInRows.filter((box) => box.checked).length;
+    count.textContent = n ? `${n} selected` : 'Select releases to edit';
+    form.classList.toggle('rym-ext-mass-active', n > 0);
+  };
+  form.addEventListener('change', sync);
+  form.addEventListener('click', (event) => {
+    const cell = event.target.closest && event.target.closest('td.rym-ext-mass-check');
+    if (cell && event.target === cell) cell.querySelector('input').click();
+    sync();
+  });
+  sync();
+
+  boxes.forEach((box) => {
+    const intro = box.querySelector(':scope > p strong');
+    intro?.childNodes.forEach((node) => { if (node.nodeType === Node.TEXT_NODE) node.textContent = node.textContent.trim(); });
+  });
+  const tagForm = document.querySelector('#tagger1 .tagger_add form');
+  tagForm?.childNodes.forEach((node) => { if (node.nodeType === Node.TEXT_NODE) node.textContent = ''; });
+  const newTag = document.getElementById('newtag');
+  if (newTag) {
+    newTag.placeholder = 'New tag';
+    newTag.setAttribute('aria-label', 'New tag');
+  }
+}
+
 /** Collection and wishlist tables: gold section bar, split artist and title, gold stars. */
 function polishCatalogPage() {
   const path = location.pathname;
+  if (/^\/(film_)?collection_t\/[^/]+/.test(path)) return polishMassEditPage();
   if (!/^\/(film_)?collection\/[^/]+/.test(path)) return;
   if (/\/visual\/?$/.test(path)) return;
   const table = document.querySelector('#content > table.mbgen');
@@ -3392,24 +3557,363 @@ function hideEmptyFilmCatalogColumns(table) {
   });
 }
 
-/** Genre index: gold section label. Expand and share controls are styled in CSS. */
+/** Genre index: filter field, keyboard toggles, and a tidier news header. */
 function polishGenresIndex() {
   if (location.pathname !== '/genres' && location.pathname !== '/genres/') return;
   document.documentElement.classList.add('rym-ext-genres-page');
-  const heading = document.querySelector('#page_genre_index_section_hierarchy > h2');
+  const section = document.getElementById('page_genre_index_section_hierarchy');
+  const heading = section?.querySelector(':scope > h2');
   if (!heading || heading.dataset.rymGenres === '1') return;
-  const label = document.createElement('span');
-  label.className = 'rym-ext-music-title-label';
-  label.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
-  heading.replaceChildren(label);
-  heading.classList.add('rym-ext-genres-heading');
   heading.dataset.rymGenres = '1';
+
+  document.querySelectorAll('.page_genre_index_news_item_main_header').forEach((head) => {
+    [...head.childNodes].forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE && /^[\s|]*$/.test(node.textContent)) node.remove();
+    });
+  });
+
+  const items = [...section.querySelectorAll('.page_genre_index_hierarchy_item')];
+  items.forEach((item) => {
+    const toggle = item.querySelector('.page_genre_index_hierarchy_item_expand');
+    if (!toggle) return;
+    toggle.setAttribute('role', 'button');
+    toggle.tabIndex = 0;
+    const sync = () => toggle.setAttribute('aria-expanded', String(item.classList.contains('expanded')));
+    sync();
+    new MutationObserver(sync).observe(item, { attributes: true, attributeFilter: ['class'] });
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      toggle.click();
+    });
+  });
+
+  const bar = document.createElement('div');
+  bar.className = 'rym-ext-gi-bar';
+  heading.before(bar);
+  const input = document.createElement('input');
+  input.type = 'search';
+  input.className = 'rym-ext-gi-filter';
+  input.placeholder = 'Filter genres';
+  input.setAttribute('aria-label', 'Filter genres');
+  bar.append(heading, input);
+
+  const empty = document.createElement('p');
+  empty.className = 'rym-ext-gi-empty';
+  empty.textContent = 'No genres match that filter.';
+  empty.hidden = true;
+  bar.after(empty);
+
+  const text = new Map(items.map((item) => [item, item.querySelector('.page_genre_index_hierarchy_item_main_inner')?.textContent.toLowerCase() || '']));
+  const group = section.querySelector('.page_genre_index_hierarchy_uncategorized');
+  const groupHeading = group?.previousElementSibling;
+  input.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((item) => {
+      const match = !query || text.get(item).includes(query);
+      item.classList.toggle('rym-ext-gi-hidden', !match);
+      if (match) shown++;
+    });
+    const groupEmpty = group && !group.querySelector('.page_genre_index_hierarchy_item:not(.rym-ext-gi-hidden)');
+    group?.classList.toggle('rym-ext-gi-hidden', Boolean(groupEmpty));
+    if (groupHeading?.tagName === 'H3') groupHeading.classList.toggle('rym-ext-gi-hidden', Boolean(groupEmpty));
+    empty.hidden = shown > 0;
+  });
 }
 
 /** Lists portal: mark the page so expand bars and the top gap can be restyled. */
 function polishListsIndex() {
-  if (!/^\/lists(\/|$)/.test(location.pathname)) return;
+  if (/^\/list_classifier(\/|$)/.test(location.pathname)) polishListCategories();
+  else if (!/^\/lists(\/|$)/.test(location.pathname)) return;
   document.documentElement.classList.add('rym-ext-lists-index-page');
+  const missing = (img) => /artwork_missing/.test(img.getAttribute('src') || img.dataset.src || '');
+  const keyboard = (el) => {
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+    el.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      el.click();
+    });
+  };
+  document.querySelectorAll('a.listportal_link_item:not([href])').forEach(keyboard);
+
+  const previews = [];
+  document.querySelectorAll('.listportal_itembox').forEach((item) => {
+    if (item.dataset.rymListsIndex === '1') return;
+    item.dataset.rymListsIndex = '1';
+
+    const meta = item.querySelector('.listportal_item_authorbox');
+    const avatar = item.querySelector('.listportal_item_profilepic');
+    if (meta && avatar) {
+      const link = avatar.closest('a') || avatar;
+      if (missing(avatar)) link.remove();
+      else {
+        link.classList.add('rym-ext-lists-avatar');
+        link.tabIndex = -1;
+        meta.prepend(link);
+      }
+    }
+    const art = item.querySelector('.listportal_item_art');
+    if (art && missing(art)) art.classList.add('rym-ext-lists-noart');
+
+    const desc = item.querySelector('.listportal_item_description');
+    const body = desc && desc.querySelector(':scope > div > div:first-child');
+    if (!body) return;
+    if (!body.textContent.trim() && !body.querySelector('img, iframe, .youtube_container')) {
+      desc.remove();
+      item.classList.add('rym-ext-lists-brief');
+      return;
+    }
+    const text = body.querySelector(':scope > .rendered_text');
+    if (text) {
+      let run = [];
+      let seen = false;
+      const flush = (edge) => {
+        run.filter((n) => n.nodeName === 'BR').forEach((br, i) => {
+          if (edge || i > 1) br.remove();
+          else if (i === 1) {
+            const gap = document.createElement('span');
+            gap.className = 'rym-ext-lists-gap';
+            br.replaceWith(gap);
+          }
+        });
+        run = [];
+      };
+      [...text.childNodes].forEach((node) => {
+        if (node.nodeName === 'BR' || (node.nodeType === Node.TEXT_NODE && !node.textContent.trim())) run.push(node);
+        else { flush(!seen); seen = true; }
+      });
+      flush(true);
+    }
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'rym-ext-lists-more';
+    const set = (open) => {
+      desc.classList.toggle('is-open', open);
+      toggle.textContent = open ? 'Show less' : 'Read more';
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => {
+      const open = !desc.classList.contains('is-open');
+      set(open);
+      if (!open && item.getBoundingClientRect().top < 0) item.scrollIntoView({ block: 'start' });
+    });
+    set(false);
+    desc.classList.add('rym-ext-lists-desc');
+    body.classList.add('rym-ext-lists-body');
+    desc.replaceChildren(body, toggle);
+    previews.push({ desc, body });
+  });
+
+  const measure = () => previews.forEach(({ desc, body }) => {
+    if (desc.classList.contains('is-open')) return;
+    desc.classList.add('is-clamped');
+    desc.classList.toggle('is-clamped', body.scrollHeight > body.clientHeight + 24);
+  });
+  measure();
+  window.addEventListener('load', measure);
+  let timer = 0;
+  window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(measure, 150); });
+}
+
+/** List categories (/list_classifier/): rebuilt in the lists index frame so both share one style. */
+function polishListCategories() {
+  const content = document.getElementById('content');
+  if (!content || content.querySelector('.listportal_page_container')) return;
+  const make = (tag, cls, ...kids) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.append(...kids.filter(Boolean));
+    return el;
+  };
+  const link = (href, text, cls) => {
+    const a = make('a', cls, text);
+    a.setAttribute('href', href);
+    return a;
+  };
+  const isGroup = (el) => el.nodeName === 'DIV' && el.querySelector(':scope > b > a.genre');
+  const isDesc = (el) => el.nodeName === 'DIV' && !isGroup(el) && el.querySelector(':scope > .rendered_text');
+  const groups = [...content.children].filter(isGroup);
+  const table = content.querySelector(':scope > table.mbgen');
+  const crumb = content.querySelector(':scope > div:has(.ui_breadcrumb)');
+  const index = /^\/list_classifier\/?$/.test(location.pathname);
+  if (index ? !groups.length : !table) return;
+
+  const shell = make('div', 'listportal_page_container rym-ext-cats');
+  const title = index ? 'Lists' : (crumb?.querySelector('.ui_breadcrumb_item:last-child')?.textContent.trim() || 'Lists');
+  const header = make('div', 'listportal_mobile_header', make('div', 'listportal header_text', make('h1', '', title)));
+  const tabs = make('div', 'listportal_links',
+    link('/lists/featured/', 'Featured lists', 'listportal_link_item'),
+    link('/lists/popular/', 'Popular lists', 'listportal_link_item'),
+    index ? make('span', 'listportal_link_item nolink', 'By category') : link('/list_classifier/', 'By category', 'listportal_link_item is-parent'),
+    link('/lists/recent/', 'Recently updated', 'listportal_link_item'));
+
+  const anchor = crumb || groups[0] || table;
+  anchor.before(shell);
+  document.documentElement.classList.add('rym-ext-list-cats');
+
+  if (index) {
+    crumb?.remove();
+    shell.append(header, tabs);
+    const tools = make('div', 'rym-ext-cats-tools');
+    const filter = make('input', 'rym-ext-cats-filter');
+    filter.type = 'search';
+    filter.placeholder = 'Filter categories';
+    filter.setAttribute('aria-label', 'Filter categories');
+    const actions = make('div', 'rym-ext-cats-actions');
+    content.querySelectorAll(':scope > a[href*="/admin/"]').forEach((a) => {
+      a.textContent = a.textContent.replace(/New List classifier/i, 'New category').replace(/List classifier profile queue/i, 'Edit queue');
+      actions.appendChild(a);
+    });
+    [...content.childNodes].forEach((n) => { if (n.nodeType === Node.TEXT_NODE && /^[\s|]*$/.test(n.textContent)) n.remove(); });
+    tools.append(filter, actions);
+
+    const entry = (a, cls) => {
+      const name = make('span', 'rym-ext-cat-name', a);
+      a.removeAttribute('title');
+      return make('div', cls, make('div', 'rym-ext-cat-line', name));
+    };
+    const addEdit = (item, a) => {
+      const line = item.firstElementChild;
+      let edits = line.querySelector('.rym-ext-cat-edits');
+      if (!edits) line.appendChild((edits = make('span', 'rym-ext-cat-edits')));
+      if (/history/i.test(a.textContent)) a.textContent = 'history';
+      edits.appendChild(a);
+    };
+    const addDesc = (item, div) => {
+      div.removeAttribute('style');
+      div.className = 'rym-ext-cat-desc';
+      item.firstElementChild.after(div);
+    };
+    const fill = (src, host, owner) => {
+      let item = owner;
+      [...src.children].forEach((el) => {
+        if (isGroup(el)) host.appendChild(group(el, false));
+        else if (isDesc(el)) { if (item) addDesc(item, el); }
+        else if (el.matches('a.genre')) host.appendChild((item = entry(el, 'rym-ext-cat')));
+        else if (el.matches('a.smallgray')) { if (item) addEdit(item, el); }
+        else if (el.matches('blockquote')) fill(el, host, item);
+      });
+    };
+    const group = (src, top) => {
+      const item = entry(src.querySelector(':scope > b > a.genre'), top ? 'rym-ext-cat-group is-top' : 'rym-ext-cat-group');
+      const kids = make('div', 'rym-ext-cat-kids');
+      [...src.children].forEach((el) => {
+        if (el.matches('a.smallgray')) addEdit(item, el);
+        else if (isDesc(el)) addDesc(item, el);
+        else if (el.matches('blockquote')) fill(el, kids, null);
+      });
+      const n = kids.querySelectorAll('.rym-ext-cat-name').length;
+      if (n) item.querySelector('.rym-ext-cat-name').appendChild(make('span', 'rym-ext-cat-count', String(n)));
+      if (n > 12 && [...kids.children].every((k) => k.matches('.rym-ext-cat') && !k.querySelector('.rym-ext-cat-desc') && k.querySelector('.rym-ext-cat-name').textContent.length <= 6)) {
+        kids.classList.add('is-compact');
+      }
+      item.appendChild(kids);
+      src.remove();
+      return item;
+    };
+    const tree = make('div', 'rym-ext-cats-tree', ...groups.map((g) => group(g, true)));
+    const empty = make('div', 'rym-ext-cats-empty', 'No categories match.');
+    empty.hidden = true;
+
+    const apply = (item, term, inherited) => {
+      const own = item.querySelector(':scope > .rym-ext-cat-line a').textContent.toLowerCase();
+      const hit = inherited || !term || own.includes(term);
+      let any = hit;
+      item.querySelectorAll(':scope > .rym-ext-cat-kids > *').forEach((kid) => { if (apply(kid, term, hit)) any = true; });
+      item.hidden = !any;
+      return any;
+    };
+    filter.addEventListener('input', () => {
+      const term = filter.value.trim().toLowerCase();
+      let any = false;
+      [...tree.children].forEach((g) => { if (apply(g, term, false)) any = true; });
+      empty.hidden = any;
+    });
+    filter.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { filter.value = ''; filter.dispatchEvent(new Event('input')); }
+      if (e.key === 'Enter') {
+        const term = filter.value.trim().toLowerCase();
+        const first = term && [...tree.querySelectorAll('.rym-ext-cat-name a')].find((a) => a.textContent.toLowerCase().includes(term));
+        if (first) first.click();
+      }
+    });
+    shell.append(tools, tree, empty);
+    return;
+  }
+
+  const crumbs = crumb?.querySelector('.ui_breadcrumb');
+  if (crumbs) {
+    const li = make('li', 'ui_breadcrumb_item', link('/list_classifier/', 'Categories', 'ui_breadcrumb_link'));
+    crumbs.lastElementChild?.before(li);
+    shell.appendChild(crumbs);
+    crumb.remove();
+  }
+  const code = content.querySelector(':scope > .shortcut');
+  if (code) {
+    code.removeAttribute('style');
+    header.firstElementChild.appendChild(code);
+  }
+  shell.append(header, tabs);
+  [...content.children].filter(isDesc).forEach((div) => {
+    div.removeAttribute('style');
+    div.className = 'rym-ext-cat-desc is-intro';
+    tabs.before(div);
+  });
+
+  const pagers = [...content.querySelectorAll(':scope > .medium')].filter((p) => p.querySelector('.navspan'));
+  pagers.forEach((p) => {
+    p.removeAttribute('style');
+    p.className = 'rym-ext-cats-pager';
+    p.querySelectorAll('.navlinknext').forEach((a) => { a.textContent = 'Next'; });
+    p.querySelectorAll('.navlinkprev').forEach((a) => { a.textContent = 'Previous'; });
+    p.querySelectorAll('.navdot').forEach((d) => { d.textContent = '…'; });
+  });
+  const main = make('div', 'listportal_main_content');
+  [...table.rows].forEach((row) => {
+    const name = row.querySelector('b > a.list');
+    if (!name || row.cells.length !== 2) return;
+    const [artCell, cell] = row.cells;
+    const href = name.getAttribute('href');
+    let img = artCell.querySelector('img');
+    if (img) { img.removeAttribute('style'); img.removeAttribute('width'); }
+    else { img = make('img'); img.dataset.src = 'artwork_missing'; }
+    img.classList.add('listportal_item_art');
+    const art = link(href, '', '');
+    art.appendChild(img);
+    name.className = 'listportal_item_title';
+
+    const meta = make('div', 'listportal_item_authorbox');
+    const quote = cell.querySelector(':scope > blockquote');
+    const host = quote || cell;
+    const author = [...host.querySelectorAll(':scope > a.user')].pop();
+    if (author) {
+      let tail = '';
+      for (let n = author.nextSibling; n; n = n.nextSibling) tail += n.textContent;
+      author.className = 'listportal_item_author';
+      meta.appendChild(author);
+      tail = tail.replace(/^[\s;,]+/, '').trim();
+      if (tail) meta.appendChild(make('span', 'listportal_item_numitems', tail));
+    }
+    const body = make('div');
+    if (quote) {
+      for (const n of [...quote.childNodes]) {
+        if (n.nodeType === Node.TEXT_NODE && /Author:\s*$/.test(n.textContent)) break;
+        body.appendChild(n);
+      }
+      while (body.lastChild && (body.lastChild.nodeName === 'BR' || (body.lastChild.nodeType === 3 && !body.lastChild.textContent.trim()))) body.lastChild.remove();
+    }
+    const text = make('div', 'listportal_textbox', name, meta, make('div', 'listportal_item_description', make('div', '', body)));
+    main.appendChild(make('div', 'listportal_itembox', make('div', 'listportal_item_artbox', art), text));
+  });
+  if (!main.childElementCount) main.appendChild(make('div', 'rym-ext-cats-empty', 'No lists in this category yet.'));
+  table.remove();
+  if (pagers[0]) shell.appendChild(pagers[0]);
+  shell.appendChild(main);
+  if (pagers[1]) shell.appendChild(pagers[1]);
 }
 
 /** A member's list directory, which is still the old blue table header. */
@@ -3767,6 +4271,10 @@ function polishMessagesPage() {
     polishMessageViewPage();
     return;
   }
+  if (/^\/messages\/compose\/?$/.test(location.pathname)) {
+    polishMessageComposePage();
+    return;
+  }
   if (!/^\/messages\/inbox\/?$/.test(location.pathname)) return;
   if (document.documentElement.dataset.rymMessages === '1') return;
   document.documentElement.dataset.rymMessages = '1';
@@ -3848,6 +4356,94 @@ function polishMessageViewPage() {
     const match = date.textContent.trim().match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
     if (match) date.textContent = `${Number(match[2])} ${match[1]} ${match[3]}`;
   });
+}
+
+/** Compose and reply: the single-message layout with the fields kept inside RYM's form. */
+function polishMessageComposePage() {
+  const container = document.getElementById('pmcontainer');
+  const info = document.getElementById('pminfo');
+  const body = document.getElementById('pmbody');
+  const message = document.getElementById('body');
+  const form = container && container.closest('form');
+  const layout = container && container.closest('form > table');
+  const send = body && body.querySelector('input[type="submit"]');
+  if (!info || !message || !form || !layout || !send || document.documentElement.dataset.rymMessages === '1') return;
+  const make = (tag, cls, ...kids) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.append(...kids.filter(Boolean));
+    return el;
+  };
+
+  const infoTable = info.querySelector(':scope > table');
+  if (infoTable) {
+    const extras = [];
+    [...infoTable.querySelectorAll('td')].forEach((cell) => {
+      [...cell.children].forEach((el) => {
+        if (el.matches('a, p') && cell.cellIndex === 0) infoTable.before(el);
+        else extras.push(el);
+      });
+      if (cell.cellIndex > 0 && !cell.children.length && cell.textContent.trim()) extras.push(make('p', '', cell.textContent.trim()));
+    });
+    extras.forEach((el) => infoTable.before(make('p', 'rym-ext-compose-extra', el)));
+    infoTable.remove();
+  }
+  info.querySelectorAll(':scope > p').forEach((p) => {
+    p.childNodes.forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.textContent = n.textContent.replace(/^\s*(To|From):\s*/i, '$1 '); });
+  });
+
+  const fields = make('div', 'rym-ext-compose-fields');
+  const field = (text, input) => {
+    if (!input.id) input.id = `rym-ext-compose-${input.name}`;
+    const label = make('label', 'rym-ext-compose-label', text);
+    label.htmlFor = input.id;
+    fields.appendChild(make('div', 'rym-ext-compose-field', label, input));
+  };
+  const subject = body.querySelector('input[name="subject"]');
+  const preview = body.querySelector('input[onclick*="updatePreview"]');
+  const quote = document.getElementById('add_quote');
+  const save = body.querySelector('label[for="save_sent"]');
+  const hidden = [...body.querySelectorAll('#quoted_message, input[type="hidden"]')];
+
+  if (subject) {
+    subject.placeholder = 'Optional';
+    field('Subject', subject);
+  }
+  field('Message', message);
+  if (quote) fields.appendChild(make('div', 'rym-ext-compose-quote', quote));
+  if (save) {
+    const box = save.querySelector('input');
+    save.replaceChildren(box, make('span', '', 'Save a copy in Sent'));
+    save.classList.add('rym-ext-compose-check');
+  }
+  send.value = send.value.replace(/\s*»|\s*>>/, '').trim();
+  fields.appendChild(make('div', 'rym-ext-compose-actions', save, make('div', 'rym-ext-compose-buttons', preview, send)));
+  fields.append(...hidden);
+  // Anything unexpected stays in the form so it is still submitted.
+  body.querySelectorAll('input, select, textarea').forEach((el) => { if (!fields.contains(el)) fields.appendChild(el); });
+  body.replaceChildren(fields);
+
+  const main = make('div', 'rym-ext-compose-main', ...container.parentElement.children);
+  const history = document.getElementById('conversation_history');
+  const shell = make('div', 'rym-ext-compose', main);
+  if (history) {
+    shell.appendChild(make('aside', 'rym-ext-compose-side', history));
+    history.addEventListener('click', (event) => {
+      if (event.target.closest('a') || String(getSelection())) return;
+      event.target.closest('td')?.querySelector('a[href*="/messages/view"]')?.click();
+    });
+  }
+  layout.replaceWith(shell);
+
+  const previewBox = document.getElementById('body_preview');
+  if (previewBox) {
+    const sync = () => previewBox.parentElement.classList.toggle('is-empty', !previewBox.textContent.trim() && !previewBox.querySelector('img'));
+    sync();
+    new MutationObserver(sync).observe(previewBox, { childList: true, subtree: true, characterData: true });
+  }
+
+  polishMessageViewPage();
+  document.documentElement.classList.add('rym-ext-message-compose');
 }
 
 function formatMailboxDate(text) {

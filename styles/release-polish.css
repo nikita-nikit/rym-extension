@@ -2017,6 +2017,1819 @@ html body :is(#column_container_right, .release_right_column) .review .review_pu
     box-shadow: none !important;
 }
 
+/* Review editor: an open writing area with the same hairlines and labels as the rest of the page. */
+
+html body :is(#my_review, #my_track_ratings, #release_play_selection, #shortcut, #modal_parent_frame) {
+    --rw-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    --rw-strong: rgba(255, 255, 255, 0.94);
+    --rw-text: rgba(255, 255, 255, 0.78);
+    --rw-muted: rgba(255, 255, 255, 0.62);
+    --rw-faint: rgba(255, 255, 255, 0.4);
+    --rw-line: rgba(255, 255, 255, 0.09);
+    --rw-edge: rgba(255, 255, 255, 0.14);
+    --rw-edge-hover: rgba(255, 255, 255, 0.26);
+    --rw-field: rgba(0, 0, 0, 0.2);
+    --rw-field-focus: rgba(0, 0, 0, 0.28);
+    --rw-accent: rgb(var(--rym-ext-accent-rgb, 214 178 110));
+    --rw-accent-soft: rgb(var(--rym-ext-accent-rgb, 214 178 110) / 0.85);
+    --rw-accent-wash: rgb(var(--rym-ext-accent-rgb, 214 178 110) / 0.14);
+    --rw-on-accent: #14110c;
+    --rw-panel: #15161c;
+    --rw-warn: #ff9d94;
+    --rw-radius: 3px;
+    --rw-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html body.rym-ext-release-palette :is(#my_review, #my_track_ratings, #release_play_selection, #shortcut, #modal_parent_frame) {
+    --rw-on-accent: var(--rym-text-inverse);
+    --rw-panel: color-mix(in srgb, var(--rym-bg-primary) 82%, #000);
+}
+
+html body #my_catalog:has(> #my_review[style*="display: block"]) .release_my_catalog #review_btn,
+html body #my_catalog:has(> #my_review[style*="display:block"]) .release_my_catalog #review_btn {
+    color: var(--rw-strong, #fff) !important;
+    box-shadow: inset 0 -2px 0 rgb(var(--rym-ext-accent-rgb, 214 178 110) / 0.95) !important;
+}
+
+html body #my_catalog #my_review {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 16px !important;
+    padding: 24px 2px !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid var(--rw-line) !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    container: rw / inline-size;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #my_review.edit_mode #review_edit {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto auto !important;
+    align-items: start !important;
+    max-width: 720px !important;
+}
+
+html body #my_catalog #my_review #review_edit > * {
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+}
+
+html body #my_catalog #my_review #review_edit > br,
+html body #my_catalog #my_review #review_edit > label > br,
+html body #my_catalog #my_review #review_edit > div:empty {
+    display: none !important;
+}
+
+html body #my_catalog #my_review #review_edit > label {
+    display: block !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    color: var(--rw-text) !important;
+    cursor: default !important;
+}
+
+html body #my_catalog #my_review #review_edit > div:has(> textarea) + label {
+    margin-top: 28px !important;
+}
+
+html body #my_catalog #my_review #review_edit .review_label {
+    display: block !important;
+    font-family: var(--rw-font) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+    color: var(--rw-accent-soft) !important;
+}
+
+html body #my_catalog #my_review #review_edit :is(.subtext, .inline_subtext) {
+    display: block !important;
+    max-width: 80ch !important;
+    margin: 6px 0 0 !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #my_review #review_edit > label[for="title"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    gap: 4px 12px !important;
+}
+
+html body #my_catalog #my_review #review_edit .inline_subtext {
+    margin: 0 !important;
+}
+
+html body #my_catalog #my_review #review_edit .subtext b {
+    font-weight: 600 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #my_review #review_edit .subtext ul {
+    margin: 6px 0 10px !important;
+    padding: 0 0 0 14px !important;
+    list-style: none !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #my_review #review_edit .subtext li {
+    position: relative !important;
+    margin: 0 0 4px !important;
+    padding: 0 !important;
+    list-style: none !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #my_review #review_edit .subtext li::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0.72em !important;
+    left: -12px !important;
+    width: 5px !important;
+    height: 1px !important;
+    background: var(--rw-faint) !important;
+}
+
+html body #my_catalog #my_review #review_edit .subtext a {
+    color: var(--rw-strong) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--rw-edge-hover) !important;
+    text-underline-offset: 2px !important;
+}
+
+html body #my_catalog #my_review #review_edit .subtext a:hover {
+    color: var(--rw-accent) !important;
+    text-decoration-color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_review #published_rules[style*="display"]:not([style*="none"]) {
+    display: block !important;
+    margin: 12px 0 0 !important;
+    padding: 0 0 0 12px !important;
+    border-left: 1px solid var(--rw-accent-soft) !important;
+    font-weight: 500 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #my_review #published_rules ul {
+    margin-bottom: 0 !important;
+    font-weight: 400 !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #my_review #published_rules li span {
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #my_review #published_rules li span[style*="red"] {
+    font-weight: 500 !important;
+    color: var(--rw-warn) !important;
+}
+
+/* Fields */
+
+html body #my_catalog #my_review #review_edit :is(#review_title, #review_attribution, textarea) {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    background: var(--rw-field) !important;
+    border: 1px solid var(--rw-edge) !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: var(--rw-strong) !important;
+    caret-color: var(--rw-accent) !important;
+    transition: border-color 0.15s ease-out, background-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_review #review_edit :is(#review_title, #review_attribution) {
+    height: 40px !important;
+    padding: 0 12px !important;
+    line-height: 1.3 !important;
+}
+
+html body #my_catalog #my_review #review_edit #review_title {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+html body #my_catalog #my_review #review_edit textarea {
+    min-height: 120px !important;
+    padding: 12px 14px !important;
+    border-top: none !important;
+    border-radius: 0 0 var(--rw-radius) var(--rw-radius) !important;
+    resize: vertical !important;
+    color-scheme: dark;
+}
+
+html body #my_catalog #my_review #review_edit :is(#review_title, #review_attribution, textarea):hover {
+    border-color: var(--rw-edge-hover) !important;
+}
+
+html body #my_catalog #my_review #review_edit :is(#review_title, #review_attribution, textarea):focus {
+    background: var(--rw-field-focus) !important;
+    border-color: var(--rw-accent-soft) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html body #my_catalog #my_review #review_edit :is(input, textarea)::selection {
+    background: rgb(var(--rym-ext-accent-rgb, 214 178 110) / 0.35) !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    box-sizing: border-box !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    background: var(--rw-field) !important;
+    border: 1px solid var(--rw-edge) !important;
+    border-bottom-color: var(--rw-line) !important;
+    border-radius: var(--rw-radius) var(--rw-radius) 0 0 !important;
+    transition: border-color 0.15s ease-out, background-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_review #review_edit div:has(> textarea:hover) > .textarea_toolbar {
+    border-color: var(--rw-edge-hover) var(--rw-edge-hover) var(--rw-line) !important;
+}
+
+html body #my_catalog #my_review #review_edit div:has(> textarea:focus) > .textarea_toolbar {
+    background: var(--rw-field-focus) !important;
+    border-color: var(--rw-accent-soft) var(--rw-accent-soft) var(--rw-line) !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 2px !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    color: var(--rw-muted) !important;
+    transition: color 0.15s ease-out, background-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar a :is(b, i) {
+    color: inherit !important;
+    font-size: inherit !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar a b {
+    font-weight: 700 !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar a i {
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 14px !important;
+    font-style: italic !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar a[id^="ta_connectArtist"] {
+    margin-left: auto !important;
+    padding: 0 8px !important;
+    font-size: 12px !important;
+}
+
+html body #my_catalog #my_review #review_edit .textarea_toolbar a:hover {
+    background: var(--rw-line) !important;
+    color: var(--rw-strong) !important;
+}
+
+/* Publish toggle */
+
+html body #my_catalog #my_review #review_edit > label[for="review_publish"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    justify-self: start !important;
+    margin: 16px 0 2px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--rw-strong) !important;
+    cursor: pointer !important;
+}
+
+html body #my_catalog #my_review #review_edit #review_publish {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-grid !important;
+    place-content: center !important;
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--rw-field) !important;
+    border: 1px solid var(--rw-faint) !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_review #review_edit #review_publish::before {
+    content: "" !important;
+    width: 10px !important;
+    height: 10px !important;
+    background: var(--rw-on-accent) !important;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%) !important;
+    opacity: 0 !important;
+}
+
+html body #my_catalog #my_review #review_edit label[for="review_publish"]:hover #review_publish {
+    border-color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_review #review_edit #review_publish:checked {
+    background: var(--rw-accent) !important;
+    border-color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_review #review_edit #review_publish:checked::before {
+    opacity: 1 !important;
+}
+
+html body #my_catalog #my_review #review_edit > .smallgray {
+    display: block !important;
+    margin: 0 0 28px !important;
+    padding-left: 26px !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: var(--rw-muted) !important;
+}
+
+/* Actions */
+
+html body #my_catalog #my_review :is(.review_save_btn, #review_edit_btn, #review_delete_btn) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    color: var(--rw-muted) !important;
+    cursor: pointer !important;
+    transition: color 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_review :is(.review_save_btn, #review_edit_btn, #review_delete_btn):hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #my_review #review_edit > .review_save_btn {
+    margin-top: 24px !important;
+}
+
+html body #my_catalog #my_review #review_edit > #review_cancel_btn {
+    grid-column: -4 !important;
+}
+
+html body #my_catalog #my_review #review_edit > #review_preview_btn {
+    grid-column: -3 !important;
+}
+
+html body #my_catalog #my_review #review_edit > #review_preview_btn:hover {
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_review #review_edit > #review_save_btn {
+    grid-column: -2 !important;
+    margin-left: 8px !important;
+    padding: 0 18px !important;
+    background: var(--rw-accent) !important;
+    border-color: var(--rw-accent) !important;
+    font-weight: 600 !important;
+    color: var(--rw-on-accent) !important;
+}
+
+html body #my_catalog #my_review #review_edit > #review_save_btn:hover {
+    background: color-mix(in srgb, var(--rw-accent) 82%, #fff) !important;
+    border-color: color-mix(in srgb, var(--rw-accent) 82%, #fff) !important;
+    color: var(--rw-on-accent) !important;
+}
+
+html body #my_catalog #my_review #review_edit > #review_save_btn:disabled,
+html body #my_catalog #my_review #review_edit > #review_save_btn:disabled:hover {
+    background: var(--rw-line) !important;
+    border-color: var(--rw-line) !important;
+    color: var(--rw-faint) !important;
+    opacity: 1 !important;
+    cursor: default !important;
+}
+
+html body #my_catalog #my_review :is(.review_save_btn, #review_edit_btn, #review_delete_btn, .textarea_toolbar a, .subtext a, #review_publish):focus {
+    outline: none !important;
+}
+
+html body #my_catalog #my_review :is(.review_save_btn, #review_edit_btn, #review_delete_btn, .textarea_toolbar a, .subtext a, #review_publish):focus-visible {
+    outline: 1px solid var(--rw-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Wide columns: the guidance lists flow in two columns so the writing area stays close. */
+
+@container rw (min-width: 680px) {
+    html body #my_catalog #my_review.edit_mode #review_edit {
+        max-width: 860px !important;
+    }
+
+    html body #my_catalog #my_review #review_edit label[for="review"] .subtext {
+        max-width: none !important;
+    }
+
+    html body #my_catalog #my_review #review_edit label[for="review"] .subtext ul {
+        columns: 2 !important;
+        column-gap: 36px !important;
+        margin-left: 14px !important;
+        padding-left: 0 !important;
+    }
+
+    html body #my_catalog #my_review #review_edit label[for="review"] .subtext li {
+        break-inside: avoid !important;
+    }
+}
+
+/* Saved review */
+
+html body #my_catalog #my_review #saved_review {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #my_catalog #my_review #saved_review .review {
+    padding: 0 0 12px !important;
+    border: none !important;
+}
+
+html body #my_catalog #my_review #saved_review .review .review_body.my_review {
+    width: 100% !important;
+    margin: 10px 0 0 !important;
+    border: none !important;
+}
+
+html body #my_catalog #my_review #saved_review .review_publish_status {
+    text-align: left !important;
+}
+
+html body #my_catalog #my_review #saved_review .review_publish_status,
+html body #my_catalog #my_review #saved_review .review_publish_status * {
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #my_review #saved_review .review_publish_status input.review_shortcut {
+    margin-left: 6px !important;
+    text-align: left !important;
+}
+
+html body #my_catalog #my_review #review_edit_btn {
+    height: 26px !important;
+    margin: 0 20px 0 42px !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_review #review_delete_btn {
+    height: 26px !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+}
+
+html body #my_catalog #my_review #review_delete_btn:hover {
+    color: var(--rw-warn) !important;
+}
+
+html body :is(#saved_review, #modal_body) .review_supplement {
+    margin: 14px 0 0 !important;
+    padding: 0 0 0 12px !important;
+    border-left: 1px solid var(--rw-edge) !important;
+    color: var(--rw-muted) !important;
+}
+
+html body :is(#saved_review, #modal_body) .review .review_body .review_supplement .rendered_text {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    color: var(--rw-muted) !important;
+}
+
+html body :is(#saved_review, #modal_body) .review_attribution {
+    margin: 12px 0 0 !important;
+    font-size: 12px !important;
+    color: var(--rw-muted) !important;
+}
+
+html body :is(#saved_review, #modal_body) .review .review_body .review_attribution .rendered_text {
+    font-size: 12px !important;
+}
+
+/* Review preview dialog */
+
+html body #modal_parent_frame_inner:has(.review_body.my_review) {
+    align-self: flex-start !important;
+    width: min(680px, calc(100vw - 32px)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 40px auto !important;
+}
+
+html body #modal_content:has(.review_body.my_review) {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+html body .modal_outer_frame:has(.review_body.my_review) {
+    max-width: none !important;
+}
+
+html body #modal_frame:has(.review_body.my_review) {
+    background: var(--rw-panel) !important;
+    border: 1px solid var(--rw-edge) !important;
+    border-radius: 6px !important;
+    box-shadow: var(--rw-shadow) !important;
+    color: var(--rw-text) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) {
+    padding: 24px 28px 28px !important;
+    font-family: var(--rw-font) !important;
+    font-size: 14px !important;
+    color: var(--rw-text) !important;
+}
+
+html body #modal_body:has(.review_body.my_review)::before {
+    content: "Preview" !important;
+    display: block !important;
+    margin: 0 0 20px !important;
+    padding: 0 0 14px !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    color: var(--rw-accent-soft) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_header > a:first-child {
+    display: block !important;
+    flex: 0 0 auto !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_header_img {
+    float: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background-color: var(--rw-line) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_header > a:has(> .review_header_img.lazyload) {
+    display: none !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_header:has(.review_header_img.lazyload) + .review_body.my_review {
+    padding-left: 0 !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_user a.user {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_date,
+html body #modal_body:has(.review_body.my_review) .review_date a {
+    margin: 0 !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_header > :is(.review_rating, span:has(> .review_rating)) {
+    display: flex !important;
+    float: none !important;
+    margin: 0 0 0 auto !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_rating img {
+    display: block !important;
+}
+
+html body #modal_body:has(.review_body.my_review) [id^="review_voting_"],
+html body #modal_body:has(.review_body.my_review) .review_publish_status {
+    display: none !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_body.my_review {
+    display: block !important;
+    width: 100% !important;
+    margin: 12px 0 0 !important;
+    padding: 0 0 0 42px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    color: var(--rw-text) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_body > span,
+html body #modal_body:has(.review_body.my_review) .review_body .rendered_text,
+html body #modal_body:has(.review_body.my_review) .review_body .rendered_text :is(ul, ol, li, p, em, i) {
+    color: var(--rw-text) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_title {
+    margin: 0 0 6px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_body b {
+    font-weight: 600 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #modal_body:has(.review_body.my_review) .review_body a {
+    color: var(--rw-strong) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--rw-edge-hover) !important;
+    text-underline-offset: 2px !important;
+}
+
+html body #modal_body:has(.review_body.my_review) :is(.review_body a, .review_user a.user, .review_date a):hover {
+    color: var(--rw-accent) !important;
+}
+
+/* Insert link picker opened from the editor toolbar. Its results live in a frame styled by shortcut-frame.css. */
+
+html body #shortcut {
+    --rw-picker: 400px;
+    width: var(--rw-picker) !important;
+    height: auto !important;
+    margin: 0 0 0 calc(-1 * var(--rw-picker) - 32px) !important;
+    font-family: var(--rw-font) !important;
+}
+
+html body #shortcut #shortcutshell {
+    position: static !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: hidden !important;
+    background: #17181e !important;
+    border: 1px solid var(--rw-edge) !important;
+    border-radius: 6px !important;
+    box-shadow: var(--rw-shadow) !important;
+}
+
+html body #shortcut #shortcutinner {
+    padding: 0 !important;
+}
+
+html body #shortcut #shortcutinner > .small {
+    padding: 6px 8px 0 14px !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+}
+
+html body #shortcut :is(table, tbody, tr, td) {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html body #shortcut tr {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+}
+
+html body #shortcut td:last-child {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+
+html body #shortcut .musictoolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html body #shortcut .musictoolbar a,
+html body #shortcut .musictoolbar a:is(:hover, :focus, [style*="background"]) {
+    height: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    outline: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: var(--rw-muted) !important;
+    transition: color 0.15s ease-out !important;
+}
+
+html body #shortcut .musictoolbar a::before {
+    display: none !important;
+}
+
+html body #shortcut .musictoolbar a:hover {
+    color: var(--rw-strong) !important;
+}
+
+html body #shortcut .musictoolbar a[style*="187, 187, 255"],
+html body #shortcut .musictoolbar a[style*="187, 187, 255"]:is(:hover, :focus) {
+    box-shadow: inset 0 -2px 0 var(--rw-accent) !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #shortcut a.btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    outline: none !important;
+    font-size: 0 !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #shortcut a.btn::before {
+    content: "\00d7" !important;
+    font-family: var(--rw-font) !important;
+    font-size: 20px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+}
+
+html body #shortcut a.btn:hover {
+    background: var(--rw-line) !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #shortcut .musictoolbar a:focus-visible,
+html body #shortcut a.btn:focus-visible {
+    outline: 1px solid var(--rw-accent) !important;
+    outline-offset: 2px !important;
+}
+
+html body #shortcut #shortcutsearch {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+html body #shortcut #shortcutsearchframe {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+}
+
+html body #shortcut #shortcutsearch:has(> iframe[src="about:blank"]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 120px !important;
+}
+
+html body #shortcut #shortcutsearch:has(> iframe[src="about:blank"])::before {
+    content: "Choose what to insert" !important;
+    font-size: 13px !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #shortcut #shortcutsearchframe[src="about:blank"] {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    html body #shortcut {
+        position: fixed !important;
+        top: 80px !important;
+        left: 50% !important;
+        width: min(var(--rw-picker), calc(100vw - 24px)) !important;
+        margin: 0 0 0 calc(min(var(--rw-picker), calc(100vw - 24px)) / -2) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    html body #my_catalog #my_review {
+        padding: 20px 0 !important;
+    }
+
+    html body #my_catalog #my_review #review_edit :is(.review_save_btn) {
+        padding: 0 10px !important;
+    }
+
+    html body #my_catalog #my_review #review_edit > #review_save_btn {
+        margin-left: 4px !important;
+        padding: 0 14px !important;
+    }
+
+    html body #modal_body:has(.review_body.my_review) {
+        padding: 20px !important;
+    }
+
+    html body #modal_body:has(.review_body.my_review) .review_body.my_review {
+        padding-left: 0 !important;
+    }
+}
+
+/* Track ratings editor: shares the review editor's frame, type, and controls. */
+
+html body #my_catalog:has(> #my_track_ratings[style*="display"]:not([style*="none"])) .release_my_catalog #track_rating_btn {
+    color: #fff !important;
+    box-shadow: inset 0 -2px 0 rgb(var(--rym-ext-accent-rgb, 214 178 110) / 0.95) !important;
+}
+
+html body #my_catalog #my_track_ratings {
+    --tk-width: 860px;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 0 16px !important;
+    padding: 16px 2px 20px !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid var(--rw-line) !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+    container: tk / inline-size;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #my_track_ratings[style*="display"]:not([style*="none"]) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: center !important;
+}
+
+html body #my_catalog #my_track_ratings > * {
+    grid-column: 1 / -1 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: var(--tk-width) !important;
+    min-width: 0 !important;
+}
+
+/* Header: label, save status, autosave */
+
+html body #my_catalog #my_track_ratings > .track_rating_title_autosave_frame {
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 32px !important;
+    margin: 0 0 8px !important;
+    padding: 0 0 8px !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+    font-size: 12.5px !important;
+}
+
+html body #my_catalog #my_track_ratings .track_rating_title_autosave_frame::before {
+    content: "Track ratings" !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    color: var(--rw-accent-soft) !important;
+}
+
+html body #my_catalog #my_track_ratings .track_ratings_autosave_frame {
+    margin-left: auto !important;
+    padding: 0 !important;
+}
+
+html body #my_catalog #my_track_ratings .track_ratings_autosave_frame label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    color: var(--rw-muted) !important;
+    cursor: pointer !important;
+    transition: color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_track_ratings .track_ratings_autosave_frame label:hover,
+html body #my_catalog #my_track_ratings.autosave_enabled .track_ratings_autosave_frame label {
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_autosave {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-grid !important;
+    place-content: center !important;
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--rw-field) !important;
+    border: 1px solid var(--rw-faint) !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_autosave::before {
+    content: "" !important;
+    width: 9px !important;
+    height: 9px !important;
+    background: var(--rw-on-accent) !important;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%) !important;
+    opacity: 0 !important;
+}
+
+html body #my_catalog #my_track_ratings .track_ratings_autosave_frame label:hover #track_ratings_autosave {
+    border-color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_autosave:checked {
+    background: var(--rw-accent) !important;
+    border-color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_autosave:checked::before {
+    opacity: 1 !important;
+}
+
+html body #my_catalog #my_track_ratings > #track_rating_status {
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    height: auto !important;
+    margin: 0 0 8px !important;
+    padding: 0 104px 9px 0 !important;
+    pointer-events: none !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #my_track_ratings:not(.autosave_enabled) > #track_rating_status {
+    display: none !important;
+}
+
+html body #my_catalog #my_track_ratings #track_rating_status .saving {
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #my_track_ratings #track_rating_status .saved {
+    color: var(--rw-accent) !important;
+}
+
+/* Rows */
+
+html body #my_catalog #my_track_ratings > ul#track_ratings {
+    grid-row: 2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #my_track_ratings ul#track_ratings li.track {
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 2px 0 2px 4px !important;
+    overflow: visible !important;
+    list-style: none !important;
+    break-inside: avoid !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-size: 13.5px !important;
+    color: var(--rw-text) !important;
+    transition: background-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_track_ratings ul#track_ratings li.track:last-child {
+    border-bottom-color: transparent !important;
+}
+
+html body #my_catalog #my_track_ratings ul#track_ratings li.track:is(:hover, :focus-within) {
+    background: rgba(255, 255, 255, 0.04) !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_line {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_num {
+    order: 1 !important;
+    flex: 0 0 30px !important;
+    float: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_title {
+    order: 2 !important;
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px 8px 6px 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_title :is(a, .rendered_text) {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_title a.song.bolded {
+    font-weight: 600 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_title a.artist {
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_title a:hover {
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_track_ratings .tracklist_track_rating {
+    order: 3 !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* RYM maps the pointer to a rating from this box's left edge, so the 10px inset and 90px stars stay fixed. */
+html body #my_catalog #my_track_ratings ul#track_ratings .my_catalog_rating {
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    width: 140px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 0 4px 0 10px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    opacity: 1 !important;
+}
+
+/* Hovering moves focus here, so the row highlight stands in for an outline. */
+html body #my_catalog #my_track_ratings ul#track_ratings .my_catalog_rating:is(:focus, :focus-visible) {
+    outline: none !important;
+}
+
+html body #my_catalog #my_track_ratings .rating_stars {
+    flex: 0 0 90px !important;
+    float: none !important;
+    width: 90px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    transition: opacity 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_track_ratings .rating_stars.star-0m {
+    opacity: 0.55 !important;
+}
+
+html body #my_catalog #my_track_ratings li.track:is(:hover, :focus-within) .rating_stars.star-0m {
+    opacity: 1 !important;
+}
+
+html body #my_catalog #my_track_ratings .rating_num {
+    flex: 1 1 auto !important;
+    float: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 16px !important;
+    text-align: right !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #my_track_ratings .rating_stars.star-0m ~ .rating_num {
+    color: rgba(255, 255, 255, 0.25) !important;
+}
+
+html body #my_catalog #my_track_ratings .my_catalog_rating.inrate .rating_num {
+    color: var(--rw-accent) !important;
+}
+
+/* Manual save */
+
+html body #my_catalog #my_track_ratings:not(.autosave_enabled) > .track_ratings_actions {
+    grid-row: 3 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 16px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid var(--rw-line) !important;
+    text-align: right !important;
+}
+
+html body #my_catalog #my_track_ratings #track_rating_success {
+    order: -1 !important;
+    margin-right: auto !important;
+    font-size: 12.5px !important;
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #my_track_ratings .review_save_btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1 !important;
+    color: var(--rw-muted) !important;
+    cursor: pointer !important;
+    transition: color 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #my_track_ratings .review_save_btn:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #my_track_ratings .review_save_btn:disabled,
+html body #my_catalog #my_track_ratings .review_save_btn:disabled:hover {
+    color: rgba(255, 255, 255, 0.3) !important;
+    opacity: 1 !important;
+    cursor: default !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_save_btn {
+    padding: 0 18px !important;
+    background: var(--rw-accent) !important;
+    border-color: var(--rw-accent) !important;
+    font-weight: 600 !important;
+    color: var(--rw-on-accent) !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_save_btn:hover {
+    background: color-mix(in srgb, var(--rw-accent) 82%, #fff) !important;
+    border-color: color-mix(in srgb, var(--rw-accent) 82%, #fff) !important;
+    color: var(--rw-on-accent) !important;
+}
+
+html body #my_catalog #my_track_ratings #track_ratings_save_btn:disabled,
+html body #my_catalog #my_track_ratings #track_ratings_save_btn:disabled:hover {
+    background: var(--rw-line) !important;
+    border-color: var(--rw-line) !important;
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #my_track_ratings :is(.review_save_btn, .tracklist_title a, #track_ratings_autosave):focus {
+    outline: none !important;
+}
+
+html body #my_catalog #my_track_ratings :is(.review_save_btn, .tracklist_title a, #track_ratings_autosave):focus-visible {
+    outline: 1px solid var(--rw-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Long tracklists split into two columns when there is room. */
+@container tk (min-width: 760px) {
+    html body #my_catalog #my_track_ratings > ul#track_ratings:has(> li:nth-child(8)) {
+        columns: 2 !important;
+        column-gap: 40px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    html body #my_catalog #my_track_ratings {
+        padding: 12px 0 16px !important;
+    }
+
+    html body #my_catalog #my_track_ratings .tracklist_line {
+        gap: 4px !important;
+    }
+
+    html body #my_catalog #my_track_ratings .tracklist_num {
+        flex-basis: 26px !important;
+    }
+}
+
+/* Set listening panel: shares the review editor's frame, type, and controls. */
+
+html body #my_catalog:has(> #release_play_selection[style*="display"]:not([style*="none"])) .release_my_catalog #listening_btn {
+    color: #fff !important;
+    box-shadow: inset 0 -2px 0 rgb(var(--rym-ext-accent-rgb, 214 178 110) / 0.95) !important;
+}
+
+html body #my_catalog #release_play_selection {
+    --ls-width: 860px;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 0 16px !important;
+    padding: 20px 2px !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid var(--rw-line) !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    container: ls / inline-size;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #release_play_selection > * {
+    box-sizing: border-box !important;
+    max-width: var(--ls-width) !important;
+}
+
+html body #my_catalog #release_play_selection .listening_header {
+    margin: 0 0 12px !important;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid var(--rw-line) !important;
+    font-family: var(--rw-font) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+    color: var(--rw-accent-soft) !important;
+}
+
+/* Currently playing */
+
+html body #my_catalog #release_play_selection #listening_current {
+    margin: 0 0 24px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: 13.5px !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #release_play_selection #listening_current:not(:has(*)) {
+    margin-bottom: 12px !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_item {
+    align-items: center !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_artbox {
+    flex: 0 0 auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_artbox a {
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_item img,
+html body #my_catalog #release_play_selection .play_history_item img:hover {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    animation: none !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_infobox {
+    flex: 1 1 auto !important;
+    gap: 4px !important;
+    max-height: none !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_item_date {
+    order: 2 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_infobox_lower {
+    gap: 2px !important;
+}
+
+html body #my_catalog #release_play_selection :is(.play_history_item_song, .play_history_song_label, .play_history_item_artist),
+html body #my_catalog #release_play_selection .play_history_infobox .rendered_text {
+    font-family: var(--rw-font) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_infobox a,
+html body #my_catalog #release_play_selection .play_history_infobox a:first-child {
+    display: inline !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_infobox .play_history_item_artist a {
+    font-weight: 400 !important;
+    color: var(--rw-text) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_infobox a:hover {
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_separator {
+    margin: 0 4px !important;
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_interpunct {
+    display: none !important;
+}
+
+html body #my_catalog #release_play_selection :is(.play_history_comment, .play_history_comment .rendered_text, .play_history_item_comment_only) {
+    max-height: none !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    line-height: 1.45 !important;
+    white-space: normal !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_item_delete {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_item_delete a.btn,
+html body #my_catalog #release_play_selection #listening_current .play_history_item_delete a.btn.blue_btn.btn_small:not(.rym-ext-profile-link, .rym-ext-island-set-btn, .rym-ext-island-edit-save, .rym-ext-island-edit-cancel, .contrib_btn, .profile_view_play_history_btn .btn) {
+    display: inline-flex !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #release_play_selection .play_history_item_delete a.btn:hover,
+html body #my_catalog #release_play_selection #listening_current .play_history_item_delete a.btn.blue_btn.btn_small:not(.rym-ext-profile-link, .rym-ext-island-set-btn, .rym-ext-island-edit-save, .rym-ext-island-edit-cancel, .contrib_btn, .profile_view_play_history_btn .btn):hover {
+    color: var(--rw-warn) !important;
+}
+
+/* Track picker */
+
+html body #my_catalog #release_play_selection ul.listening_tracks {
+    margin: -4px 0 16px !important;
+    padding: 0 !important;
+    list-style: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #release_play_selection ul.listening_tracks li {
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    break-inside: avoid !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 0 !important;
+    font-size: 13.5px !important;
+    color: var(--rw-text) !important;
+    transition: background-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #release_play_selection .listening_tracklist_line {
+    align-items: baseline !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 9px 10px !important;
+}
+
+html body #my_catalog #release_play_selection .listening_tracklist_num {
+    flex: 0 0 30px !important;
+    padding: 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #release_play_selection :is(.listening_tracklist_title, .listening_entire_album) {
+    min-width: 0 !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #release_play_selection .listening_entire_album {
+    font-weight: 500 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #release_play_selection ul.listening_tracks :is(a, .rendered_text) {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+html body #my_catalog #release_play_selection ul.listening_tracks a.artist {
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #release_play_selection ul.listening_tracks li:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #release_play_selection ul.listening_tracks .listening_selected,
+html body #my_catalog #release_play_selection ul.listening_tracks .listening_selected:hover {
+    background: var(--rw-accent-wash) !important;
+    box-shadow: inset 2px 0 0 var(--rw-accent) !important;
+    font-weight: 600 !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #release_play_selection ul.listening_tracks .listening_selected :is(.listening_tracklist_num, .listening_entire_album) {
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #release_play_selection .listening_tracks_dropdown {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--rw-muted) !important;
+}
+
+html body #my_catalog #release_play_selection .listening_tracks_dropdown:is(:hover, :focus-visible) {
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #release_play_selection .listening_no_track_ratings {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    font-size: 13px !important;
+    font-style: normal !important;
+    color: var(--rw-muted) !important;
+}
+
+@container ls (min-width: 760px) {
+    html body #my_catalog #release_play_selection ul.listening_tracks:has(> li:nth-child(9)) {
+        columns: 2 !important;
+        column-gap: 40px !important;
+    }
+}
+
+/* Comment and actions */
+
+html body #my_catalog #release_play_selection .listening_comments_container {
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    text-align: left !important;
+}
+
+html body #my_catalog #release_play_selection :is(#listening_comments, .listening_comments_inputbox) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    background: var(--rw-field) !important;
+    border: 1px solid var(--rw-edge) !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    color: var(--rw-strong) !important;
+    caret-color: var(--rw-accent) !important;
+    transition: border-color 0.15s ease-out, background-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #release_play_selection :is(#listening_comments, .listening_comments_inputbox)::placeholder {
+    color: var(--rw-faint) !important;
+}
+
+html body #my_catalog #release_play_selection :is(#listening_comments, .listening_comments_inputbox):hover {
+    border-color: var(--rw-edge-hover) !important;
+}
+
+html body #my_catalog #release_play_selection :is(#listening_comments, .listening_comments_inputbox):focus {
+    background: var(--rw-field-focus) !important;
+    border-color: var(--rw-accent-soft) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html body #my_catalog #release_play_selection .listening_comment_btns_container {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html body #my_catalog #release_play_selection #listening_success {
+    order: -1 !important;
+    margin-right: auto !important;
+    font-size: 12.5px !important;
+    color: var(--rw-accent) !important;
+}
+
+html body #my_catalog #release_play_selection :is(.listening_comment_btns_container :is(input, button, a), [onclick*="RYMPlayHistory.cancel"], [onclick*="RYMPlayHistory.save"]) {
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--rw-radius) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: var(--rw-font) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 32px !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    color: var(--rw-muted) !important;
+    cursor: pointer !important;
+    transition: color 0.15s ease-out, background-color 0.15s ease-out, border-color 0.15s ease-out !important;
+}
+
+html body #my_catalog #release_play_selection :is(.listening_comment_btns_container :is(input, button, a), [onclick*="RYMPlayHistory.cancel"]):hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: var(--rw-strong) !important;
+}
+
+html body #my_catalog #release_play_selection [onclick*="RYMPlayHistory.save"] {
+    padding: 0 18px !important;
+    background: var(--rw-accent) !important;
+    border-color: var(--rw-accent) !important;
+    font-weight: 600 !important;
+    color: var(--rw-on-accent) !important;
+}
+
+html body #my_catalog #release_play_selection [onclick*="RYMPlayHistory.save"]:hover {
+    background: color-mix(in srgb, var(--rw-accent) 82%, #fff) !important;
+    border-color: color-mix(in srgb, var(--rw-accent) 82%, #fff) !important;
+    color: var(--rw-on-accent) !important;
+}
+
+html body #my_catalog #release_play_selection :is(.listening_comment_btns_container :is(input, button, a), [onclick*="RYMPlayHistory"]):focus {
+    outline: none !important;
+}
+
+html body #my_catalog #release_play_selection :is(.listening_comment_btns_container :is(input, button, a), [onclick*="RYMPlayHistory"]):focus-visible {
+    outline: 1px solid var(--rw-accent) !important;
+    outline-offset: 2px !important;
+}
+
+@media (max-width: 600px) {
+    html body #my_catalog #release_play_selection {
+        padding: 16px 0 !important;
+    }
+
+    html body #my_catalog #release_play_selection .listening_tracklist_line {
+        gap: 4px !important;
+        padding: 9px 6px !important;
+    }
+
+    html body #my_catalog #release_play_selection .listening_tracklist_num {
+        flex-basis: 26px !important;
+    }
+}
+
 /* Catalog stats: rating distribution + trend as quiet labelled charts, no cards */
 
 html body :is(#column_container_right, .release_right_column) .catalog_stats {
@@ -3928,6 +5741,7 @@ html.page_artist .artist_page_section {
 }
 
 html.page_artist .artist_page_section_active_music,
+html.page_artist .artist_page_section_active_film,
 html.page_artist .artist_page_section_button_music,
 html.page_artist .artist_page_section_button_film {
     float: none !important;
@@ -3946,7 +5760,8 @@ html.page_artist .artist_page_section_button_film {
     text-decoration: none !important;
 }
 
-html.page_artist .artist_page_section_active_music {
+html.page_artist .artist_page_section_active_music,
+html.page_artist .artist_page_section_active_film {
     box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--rym-primary) 90%, transparent) !important;
 }
 
@@ -3996,7 +5811,7 @@ html.page_artist .disco_search {
     align-items: center !important;
     box-sizing: border-box !important;
     height: 32px !important;
-    margin: 0 0 10px !important;
+    margin: 0 !important;
     padding: 0 !important;
     background: transparent !important;
     background-image: none !important;
@@ -4066,18 +5881,14 @@ html.page_artist #disco_remove i {
 
 html.page_artist #discography .disco_header_top {
     display: flex !important;
-    align-items: baseline !important;
+    align-items: center !important;
     gap: 8px !important;
     height: auto !important;
-    margin: 14px 0 0 !important;
-    padding: 0 0 5px !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
     font-size: 11px !important;
     line-height: 1.2 !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-html.page_artist #discography > .disco_header_top:first-child {
-    margin-top: 2px !important;
 }
 
 html.page_artist .disco_header_label {
@@ -4143,7 +5954,7 @@ html.page_artist #discography .disco_avg_rating {
 }
 
 html.page_artist #discography .disco_header_title {
-    margin: 0 6px 0 56px !important;
+    margin: 0 6px 0 62px !important;
     text-align: left !important;
 }
 
@@ -4245,7 +6056,10 @@ html.page_artist #discography .disco_cat_catalog_msg {
 
 html.page_artist #discography .disco_release {
     clear: both !important;
+    height: auto !important;
     margin: 0 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
     background: transparent !important;
     background-image: none !important;
     border: none !important;
@@ -4307,6 +6121,30 @@ html.page_artist .section_artist_discography .disco_cat_inner {
     padding: 0 !important;
     color: color-mix(in srgb, var(--rym-primary) 90%, transparent) !important;
     font-variant-numeric: tabular-nums !important;
+}
+
+html.page_artist #discography :is(.disco_info, .disco_expandcat) {
+    height: auto !important;
+}
+
+html.page_artist #discography .disco_info img.image_release {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 14px 0 0 !important;
+    object-fit: cover !important;
+}
+
+html.page_artist #discography .disco_mainline {
+    margin-top: 6px !important;
+}
+
+html.page_artist #discography .disco_subline {
+    margin-top: 2px !important;
+}
+
+html.page_artist #discography :is(.disco_avg_rating, .disco_ratings, .disco_reviews, .disco_expandissues, .disco_cat, .disco_cat_inner, .expand_num, .expand_arrow) {
+    height: 48px !important;
+    line-height: 48px !important;
 }
 
 html.page_artist .section_artist_discography .disco_expand_section_btn {
@@ -4521,21 +6359,37 @@ html.page_artist #discography .issue_countries {
 }
 
 html.page_artist .section_artist_filmography {
+    --fm-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.9));
+    --fm-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --fm-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 40%, transparent);
+    --fm-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 7%, transparent);
+    --fm-poster-w: 44px;
+    --fm-poster-h: 64px;
+    --fm-gap: 16px;
     margin: 0 !important;
     padding-top: 0 !important;
-    padding-bottom: 8px !important;
+    padding-bottom: 24px !important;
+}
+
+html.page_artist #filmography {
+    min-height: 0 !important;
+    border-top: 1px solid var(--fm-hairline) !important;
 }
 
 html.page_artist #filmography .disco_header_top {
     display: flex !important;
-    align-items: baseline !important;
+    align-items: center !important;
     gap: 8px !important;
     height: auto !important;
-    margin: 2px 0 0 !important;
-    padding: 0 0 5px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid var(--fm-hairline) !important;
     font-size: 11px !important;
     line-height: 1.2 !important;
+}
+
+html.page_artist #filmography li ~ .disco_header_top {
+    margin-top: 16px !important;
 }
 
 html.page_artist #filmography .disco_header_section {
@@ -4555,17 +6409,23 @@ html.page_artist #filmography .disco_header {
     overflow: visible !important;
     white-space: nowrap !important;
     line-height: 1.2 !important;
+    color: var(--fm-faint) !important;
+}
+
+html.page_artist #filmography .disco_header[onclick]:hover {
+    color: var(--rym-primary) !important;
+    cursor: pointer !important;
 }
 
 html.page_artist #filmography .disco_header_title {
-    margin: 0 6px 0 56px !important;
+    margin: 0 6px 0 calc(var(--fm-poster-w) + var(--fm-gap)) !important;
     text-align: left !important;
 }
 
 html.page_artist #filmography .disco_header_divider {
     margin: 0 6px 0 0 !important;
     letter-spacing: 0 !important;
-    color: rgba(255, 255, 255, 0.22) !important;
+    color: color-mix(in srgb, var(--rym-text-primary, #fff) 22%, transparent) !important;
 }
 
 html.page_artist #filmography .disco_header_release_date {
@@ -4581,68 +6441,89 @@ html.page_artist #films {
 }
 
 html.page_artist #films > li {
+    position: relative !important;
     display: flow-root !important;
+    height: auto !important;
+    min-height: 0 !important;
     margin: 0 !important;
-    padding: 0 !important;
-    min-height: 44px !important;
+    padding: 8px 0 !important;
     list-style: none !important;
     background: transparent !important;
     background-image: none !important;
     border: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 1px solid var(--fm-hairline) !important;
+    border-radius: 0 !important;
+    line-height: 1.4 !important;
 }
 
 html.page_artist #films > li:hover {
-    background: rgba(255, 255, 255, 0.03) !important;
+    background: color-mix(in srgb, var(--rym-text-primary, #fff) 3%, transparent) !important;
 }
 
 html.page_artist #films .film_rel_img,
 html.page_artist #films .film_rel_no_img {
     float: left !important;
-    width: 44px !important;
-    height: 44px !important;
-    margin: 0 12px 0 0 !important;
+    width: var(--fm-poster-w) !important;
+    height: var(--fm-poster-h) !important;
+    margin: 0 var(--fm-gap) 0 0 !important;
     border: none !important;
     border-radius: 4px !important;
-    background-color: rgba(255, 255, 255, 0.06) !important;
+    background-color: color-mix(in srgb, var(--rym-text-primary, #fff) 6%, transparent) !important;
     background-size: cover !important;
     background-position: center !important;
+    box-shadow: 0 4px 10px var(--rym-shadow-strong, rgba(0, 0, 0, 0.25)) !important;
+}
+
+html.page_artist #films .film_rel_no_img {
     box-shadow: none !important;
 }
 
+html.page_artist #films .film_info {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    height: var(--fm-poster-h) !important;
+    padding-right: 16px !important;
+}
+
 html.page_artist #films .film_mainline {
-    margin: 6px 0 0 !important;
-    font-size: 13px !important;
+    height: auto !important;
+    margin: 0 !important;
+    font-size: 14px !important;
     font-weight: 500 !important;
-    line-height: 1.2 !important;
+    line-height: 1.35 !important;
 }
 
 html.page_artist #films .film_mainline a {
-    font-size: 13px !important;
+    font-size: 14px !important;
+    font-style: normal !important;
     font-weight: 500 !important;
-    line-height: 1.2 !important;
-    color: rgba(255, 255, 255, 0.88) !important;
+    line-height: 1.35 !important;
+    color: var(--fm-strong) !important;
     text-decoration: none !important;
 }
 
-html.page_artist #films .film_mainline a:hover {
-    color: color-mix(in srgb, var(--rym-primary) 95%, transparent) !important;
+html.page_artist #films .film_mainline.recommended a {
+    font-weight: 700 !important;
 }
 
-html.page_artist #films .film_subline {
+html.page_artist #films .film_mainline a:hover {
+    color: var(--rym-primary) !important;
+}
+
+html.page_artist #films .film_subline,
+html.page_artist #films .film_subline * {
+    height: auto !important;
     margin: 0 !important;
     font-size: 12px !important;
-    line-height: 16px !important;
-    color: rgba(255, 255, 255, 0.4) !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    color: var(--fm-muted) !important;
 }
 
 html.page_artist #films .disco_reviews,
-html.page_artist #filmography .disco_header_num_reviews {
-    width: 56px !important;
-    margin: 0 18px 0 0 !important;
-    text-align: center !important;
-}
-
+html.page_artist #filmography .disco_header_num_reviews,
 html.page_artist #films .disco_ratings,
 html.page_artist #filmography .disco_header_num_ratings {
     width: 56px !important;
@@ -4663,8 +6544,19 @@ html.page_artist #filmography .disco_header_rating_film {
 }
 
 html.page_artist #films :is(.disco_reviews, .disco_ratings, .disco_avg_rating) {
-    height: 44px !important;
-    line-height: 44px !important;
+    height: var(--fm-poster-h) !important;
+    line-height: var(--fm-poster-h) !important;
+    color: var(--fm-muted) !important;
+}
+
+html.page_artist #films .disco_avg_rating {
+    color: var(--fm-strong) !important;
+    font-size: 14px !important;
+}
+
+html.page_artist #films .disco_avg_rating .rating_not_enough_data {
+    color: var(--fm-faint) !important;
+    font-weight: 500 !important;
 }
 
 html.page_artist #films .disco_cat_inner {
@@ -4675,7 +6567,7 @@ html.page_artist #films .disco_cat_inner {
     gap: 6px !important;
     box-sizing: border-box !important;
     width: 96px !important;
-    height: 44px !important;
+    height: var(--fm-poster-h) !important;
     margin: 0 !important;
     padding: 0 6px 0 0 !important;
     background: transparent !important;
@@ -4684,13 +6576,98 @@ html.page_artist #films .disco_cat_inner {
     box-shadow: none !important;
     font-size: 12px !important;
     font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
     line-height: 1 !important;
     color: color-mix(in srgb, var(--rym-primary) 90%, transparent) !important;
+    cursor: pointer !important;
 }
 
 html.page_artist #films .disco_cat_inner .fa {
     font-size: 11px !important;
-    color: rgba(255, 255, 255, 0.32) !important;
+    color: var(--fm-faint) !important;
+}
+
+html.page_artist #films .disco_cat_inner:hover,
+html.page_artist #films .disco_cat_inner:hover .fa {
+    color: var(--fm-strong) !important;
+}
+
+html.page_artist #films .film_cataloger {
+    top: 50% !important;
+    right: 0 !important;
+    max-width: 100% !important;
+    transform: translateY(-50%) !important;
+    background: var(--rym-bg-primary, #16161e) !important;
+    border: 1px solid color-mix(in srgb, var(--rym-text-primary, #fff) 14%, transparent) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 12px 28px var(--rym-shadow-strong, rgba(0, 0, 0, 0.45)) !important;
+    color: var(--fm-strong) !important;
+}
+
+html.page_artist #films .film_cataloger_close,
+html.page_artist #films .film_cataloger_close .fa {
+    color: var(--fm-muted) !important;
+}
+
+html.page_artist #films .film_cataloger_close:hover .fa {
+    color: var(--rym-primary) !important;
+}
+
+html.page_artist .section_artist_biography {
+    margin: 12px 0 24px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--rym-text-secondary, rgba(255, 255, 255, 0.72)) !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+}
+
+html.page_artist #column_container_right .section_artist_biography .artist_page_header {
+    margin-bottom: 12px !important;
+}
+
+html.page_artist .section_artist_biography .rendered_text {
+    color: inherit !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+}
+
+html.page_artist .section_artist_biography .rendered_text a {
+    color: var(--rym-text-primary, rgba(255, 255, 255, 0.9)) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.page_artist .section_artist_biography .rendered_text a:hover {
+    color: var(--rym-primary) !important;
+}
+
+html.page_artist .artist_page.scope_film .artist_left_col > div:has(> .page_creative_frame.pw-video-target) {
+    display: none !important;
+}
+
+@media (max-width: 48.1em) {
+    html.page_artist #films .disco_reviews,
+    html.page_artist #filmography .disco_header_num_reviews,
+    html.page_artist #films .disco_ratings,
+    html.page_artist #filmography .disco_header_num_ratings {
+        display: none !important;
+    }
+
+    html.page_artist #films .disco_avg_rating {
+        width: 44px !important;
+        margin-right: 4px !important;
+    }
+
+    html.page_artist #filmography .disco_header_rating_film {
+        width: 44px !important;
+        margin-right: 64px !important;
+    }
+
+    html.page_artist #films .disco_cat_inner {
+        width: 60px !important;
+    }
 }
 
 html.page_artist .works_toolbar {
@@ -4836,6 +6813,362 @@ html.page_artist :is(#discography, .section_artist_credits) ul.issues.expanded .
     margin: 0 8px 0 0 !important;
     padding: 0 !important;
     line-height: 16px !important;
+}
+
+/* Artist credits */
+
+html.page_artist .section_artist_credits {
+    --cr-strong: var(--rym-text-primary, rgba(255, 255, 255, 0.9));
+    --cr-text: var(--rym-text-secondary, rgba(255, 255, 255, 0.72));
+    --cr-muted: var(--rym-text-muted, rgba(255, 255, 255, 0.5));
+    --cr-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 40%, transparent);
+    --cr-hairline: color-mix(in srgb, var(--rym-text-primary, #fff) 7%, transparent);
+    --cr-art: 48px;
+    --cr-gap: 14px;
+    margin: 0 !important;
+    padding: 0 17px 24px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits :is(ul.release_credits, div.release_credits, .disco_search_results) {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    background: transparent !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_search_results {
+    border-top: 1px solid var(--cr-hairline) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_release {
+    display: flow-root !important;
+    clear: both !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--cr-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_release:hover {
+    background: color-mix(in srgb, var(--rym-text-primary, #fff) 3%, transparent) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_info {
+    height: auto !important;
+    min-height: var(--cr-art) !important;
+    padding-right: 16px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_info img.image_release {
+    float: left !important;
+    width: var(--cr-art) !important;
+    height: var(--cr-art) !important;
+    margin: 0 var(--cr-gap) 0 0 !important;
+    object-fit: cover !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_info img.image_release_blank {
+    background: color-mix(in srgb, var(--rym-text-primary, #fff) 6%, transparent) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline {
+    height: auto !important;
+    margin: 6px 0 0 !important;
+    overflow: hidden !important;
+    color: var(--cr-strong) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 19px !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline:has(.credited_list) {
+    overflow: visible !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline a.album {
+    color: var(--cr-strong) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 19px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline_recommended a.album {
+    font-weight: 700 !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline > span,
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline .subtext,
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline :is(.disco_sub_artist, .credited_name) {
+    color: var(--cr-muted) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_mainline a:hover {
+    color: var(--rym-primary) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .credited_list_inner {
+    padding: 8px 10px !important;
+    background: var(--rym-bg-primary, #16161e) !important;
+    border: 1px solid color-mix(in srgb, var(--rym-text-primary, #fff) 14%, transparent) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 12px 28px var(--rym-shadow-strong, rgba(0, 0, 0, 0.45)) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_subline,
+html.page_artist body #column_container_left .section_artist_credits .disco_subline * {
+    color: var(--cr-muted) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 17px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_subline {
+    height: auto !important;
+    margin: 2px 0 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_subline [class^="disco_year"] {
+    color: var(--cr-faint) !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_subline .disco_classical_role {
+    display: inline !important;
+    margin: 0 !important;
+    color: var(--cr-text) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_subline [class^="disco_year"]:not(:empty) + .disco_classical_role:not(:empty)::before {
+    content: "\00b7" !important;
+    margin: 0 6px 0 0 !important;
+    color: var(--cr-faint) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits :is(.disco_reviews, .disco_ratings, .disco_avg_rating) {
+    float: right !important;
+    width: 56px !important;
+    height: var(--cr-art) !important;
+    margin: 0 18px 0 0 !important;
+    padding: 0 !important;
+    color: var(--cr-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: var(--cr-art) !important;
+    text-align: center !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_avg_rating {
+    margin-right: 22px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_avg_rating.enough_data {
+    color: var(--cr-strong) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_expandcat {
+    width: auto !important;
+    height: var(--cr-art) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_expandissues {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    width: 56px !important;
+    min-width: 0 !important;
+    height: var(--cr-art) !important;
+    margin: 0 !important;
+    padding: 0 6px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    line-height: var(--cr-art) !important;
+    cursor: pointer !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits :is(.expand_num, .expand_arrow) {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: var(--cr-art) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--cr-faint) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: var(--cr-art) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .expand_arrow i {
+    color: inherit !important;
+    font-size: 12px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_expandissues:hover :is(.expand_num, .expand_arrow),
+html.page_artist body #column_container_left .section_artist_credits .disco_release:has(+ .disco_issues_section:not([style*=none]) ul.issues) :is(.expand_num, .expand_arrow) {
+    color: var(--cr-strong) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_release:has(+ .disco_issues_section:not([style*=none]) ul.issues) .expand_arrow i {
+    transform: rotate(180deg) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_cat {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 72px !important;
+    min-width: 0 !important;
+    height: var(--cr-art) !important;
+    margin: 0 12px 0 0 !important;
+    overflow: visible !important;
+    line-height: var(--cr-art) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits :is(.disco_cat_inner, .disco_cat_catalog_msg) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: var(--cr-art) !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: color-mix(in srgb, var(--rym-primary) 90%, transparent) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: var(--cr-art) !important;
+    white-space: nowrap !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_issues_section {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits .disco_issues_section ul.issues.expanded > li.issue_info {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 0 8px calc(var(--cr-art) + var(--cr-gap)) !important;
+    border-bottom: 1px solid var(--cr-hairline) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_img {
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 12px 0 0 !important;
+    background-color: color-mix(in srgb, var(--rym-text-primary, #fff) 6%, transparent) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .disco_cat_inner_issue {
+    height: 36px !important;
+    cursor: pointer !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .disco_cat_inner_issue .fa {
+    color: var(--cr-faint) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_info_top {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 19px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_title a {
+    color: var(--cr-text) !important;
+    -webkit-text-fill-color: currentColor !important;
+    opacity: 1 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded :is(.primary_indicator, .issue_attributes, .attribute) {
+    color: var(--cr-faint) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_info_bottom,
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_info_bottom :is(span, a) {
+    color: var(--cr-muted) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 17px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_info_bottom {
+    height: 17px !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_countries img {
+    display: inline-block !important;
+    width: 14px !important;
+    height: auto !important;
+    vertical-align: -1px !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded :is(.issue_title, .issue_info_bottom) a:hover {
+    color: var(--rym-primary) !important;
+}
+
+html.page_artist body #column_container_left .section_artist_credits ul.issues.expanded .issue_cataloger {
+    top: 50% !important;
+    max-width: 100% !important;
+    transform: translateY(-50%) !important;
+    background: var(--rym-bg-primary, #16161e) !important;
+    border: 1px solid color-mix(in srgb, var(--rym-text-primary, #fff) 14%, transparent) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 12px 28px var(--rym-shadow-strong, rgba(0, 0, 0, 0.45)) !important;
+}
+
+@media (max-width: 48.1em) {
+    html.page_artist body #column_container_left .section_artist_credits :is(.disco_reviews, .disco_ratings, .disco_stats_mobile) {
+        display: none !important;
+    }
+
+    html.page_artist body #column_container_left .section_artist_credits .disco_avg_rating {
+        width: 44px !important;
+        margin-right: 4px !important;
+    }
+
+    html.page_artist body #column_container_left .section_artist_credits .disco_issues_section ul.issues.expanded > li.issue_info {
+        padding-left: 16px !important;
+    }
 }
 
 html.page_artist #column_container_right .section_lists {

@@ -563,3 +563,429 @@ html.rym-ext-message-view #conversation_history a.rym-ext-msg-empty {
     color: var(--rym-ext-msg-muted) !important;
     font-weight: 400 !important;
 }
+
+/* Compose and reply */
+
+html.rym-ext-message-compose body {
+    --cp-edge: color-mix(in srgb, var(--rym-text-primary, #fff) 16%, transparent);
+    --cp-faint: color-mix(in srgb, var(--rym-text-primary, #fff) 42%, transparent);
+    --cp-on-accent: var(--rym-text-inverse, #111);
+}
+
+html.rym-ext-message-compose body #content > form {
+    margin: 0 !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 40px 48px !important;
+    align-items: start !important;
+    max-width: 720px !important;
+    margin: 24px 0 0 !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose:has(.rym-ext-compose-side) {
+    grid-template-columns: minmax(0, 1fr) 320px !important;
+    max-width: none !important;
+}
+
+html.rym-ext-message-compose body #content :is(.rym-ext-compose-main, .rym-ext-compose-side) {
+    min-width: 0 !important;
+}
+
+html.rym-ext-message-compose body #content #pmcontainer {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo {
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+    align-content: center !important;
+    margin: 0 !important;
+    padding: 0 0 20px !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo:not(:has(> a)) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo > a {
+    grid-row: 1 / span 2 !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo img {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 50% !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo p {
+    align-self: end !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    color: var(--rym-ext-msg-muted) !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo p:nth-of-type(n+2) {
+    display: block !important;
+    align-self: start !important;
+    margin-top: 4px !important;
+    font-size: 12.5px !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo p:nth-of-type(n+2) a.user {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--rym-ext-msg-text) !important;
+}
+
+html.rym-ext-message-compose body #content #pminfo a.user:hover {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-compose body #content #pmbody {
+    margin: 0 !important;
+    padding: 20px 0 0 !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-fields {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-label,
+html.rym-ext-message-compose body #content #pmpreviewcontainer h4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+    color: var(--rym-ext-msg-accent-label) !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-field :is(input[type="text"], textarea#body) {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 40px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: var(--rym-ext-msg-hover) !important;
+    border: 1px solid var(--cp-edge) !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: var(--rym-ext-msg-text-strong) !important;
+    caret-color: var(--rym-ext-msg-accent) !important;
+    transition: border-color 0.15s ease-out !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-field textarea#body {
+    height: auto !important;
+    min-height: 260px !important;
+    field-sizing: content;
+    padding: 12px 14px !important;
+    resize: vertical !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-field input::placeholder {
+    color: var(--cp-faint) !important;
+    -webkit-text-fill-color: var(--cp-faint) !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-field :is(input[type="text"], textarea#body):hover {
+    border-color: var(--cp-faint) !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-field :is(input[type="text"], textarea#body):focus {
+    border-color: var(--rym-ext-msg-accent) !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-quote {
+    margin-top: -10px !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-quote:has(> a[style*="none"]) {
+    display: none !important;
+}
+
+html.rym-ext-message-compose body #content #add_quote {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-compose body #content #add_quote:hover {
+    color: var(--rym-ext-msg-text-strong) !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px 20px !important;
+    margin-top: -4px !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-check {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    color: var(--rym-ext-msg-muted) !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-check span {
+    color: inherit !important;
+}
+
+html.rym-ext-message-compose body #content #save_sent {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-grid !important;
+    place-content: center !important;
+    box-sizing: border-box !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 1px solid var(--cp-faint) !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+}
+
+html.rym-ext-message-compose body #content #save_sent::before {
+    content: "" !important;
+    width: 9px !important;
+    height: 9px !important;
+    background: var(--cp-on-accent) !important;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%) !important;
+    opacity: 0 !important;
+}
+
+html.rym-ext-message-compose body #content #save_sent:checked {
+    background: var(--rym-ext-msg-accent) !important;
+    border-color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-compose body #content #save_sent:checked::before {
+    opacity: 1 !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-buttons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-buttons input {
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 3px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: var(--rym-ext-msg-font) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    color: var(--rym-ext-msg-muted) !important;
+    cursor: pointer !important;
+    transition: color 0.15s ease-out, background-color 0.15s ease-out !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-buttons input:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-buttons input[type="submit"] {
+    padding: 0 22px !important;
+    background: var(--rym-ext-msg-accent) !important;
+    font-weight: 600 !important;
+    color: var(--cp-on-accent) !important;
+}
+
+html.rym-ext-message-compose body #content .rym-ext-compose-buttons input[type="submit"]:hover {
+    background: color-mix(in srgb, var(--rym-ext-msg-accent) 85%, var(--rym-text-primary, #fff)) !important;
+    color: var(--cp-on-accent) !important;
+}
+
+html.rym-ext-message-compose body #content :is(.rym-ext-compose-buttons input, #save_sent, #add_quote):focus {
+    outline: none !important;
+}
+
+html.rym-ext-message-compose body #content :is(.rym-ext-compose-buttons input, #save_sent, #add_quote):focus-visible {
+    outline: 1px solid var(--rym-ext-msg-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Preview */
+
+html.rym-ext-message-compose body #content #pmpreviewcontainer {
+    float: none !important;
+    width: auto !important;
+    margin: 28px 0 0 !important;
+    padding: 20px 0 0 !important;
+    border-top: 1px solid var(--rym-ext-msg-hairline) !important;
+}
+
+html.rym-ext-message-compose body #content #pmpreviewcontainer.is-empty {
+    display: none !important;
+}
+
+html.rym-ext-message-compose body #content #body_preview {
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere !important;
+    color: var(--rym-ext-msg-text) !important;
+}
+
+html.rym-ext-message-compose body #content #body_preview a {
+    color: var(--rym-ext-msg-text-strong) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--cp-faint) !important;
+    text-underline-offset: 2px !important;
+}
+
+html.rym-ext-message-compose body #content #body_preview img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* History */
+
+html.rym-ext-message-compose body #content #body_preview .pmquote {
+    display: block !important;
+    margin: 8px 0 0 !important;
+    padding: 0 0 0 12px !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid var(--cp-edge) !important;
+    color: var(--rym-ext-msg-muted) !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history,
+html.rym-ext-message-compose body #content #conversation_history > tbody,
+html.rym-ext-message-compose body #content #conversation_history tr,
+html.rym-ext-message-compose body #content #conversation_history td.medium {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history td:not(.medium) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 12px !important;
+    padding: 12px 0 !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history :is(.ch_subject_i, .ch_subject_o) {
+    display: contents !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history :is(.ch_subject_i, .ch_subject_o)::before {
+    grid-area: 1 / 1 !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    line-height: 16px !important;
+    letter-spacing: 0.12em !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history .ch_subject_i::before {
+    color: var(--rym-ext-msg-accent-label) !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history .ch_date {
+    grid-area: 1 / 2 !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    line-height: 16px !important;
+    color: var(--cp-faint) !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history :is(.ch_subject_i, .ch_subject_o) > span {
+    grid-area: 2 / 1 / 3 / 3 !important;
+    margin: 4px 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history :is(.ch_subject_i, .ch_subject_o) > span:has(> .rym-ext-msg-empty) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history .ch_body {
+    grid-area: 3 / 1 / 4 / 3 !important;
+    margin: 4px 0 0 !important;
+    padding: 0 !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history td:has(.rym-ext-msg-empty) .ch_body {
+    color: var(--rym-ext-msg-text) !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history .ch_body .rendered_text {
+    color: inherit !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history td:has(a[href*="/messages/view"]) {
+    cursor: pointer !important;
+}
+
+html.rym-ext-message-compose body #content #conversation_history td:hover :is(.ch_subject_i, .ch_subject_o) a,
+html.rym-ext-message-compose body #content #conversation_history td:has(.rym-ext-msg-empty):hover .ch_body {
+    color: var(--rym-ext-msg-accent) !important;
+}
+
+@media (max-width: 860px) {
+    html.rym-ext-message-compose body #content .rym-ext-compose:has(.rym-ext-compose-side) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

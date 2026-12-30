@@ -43,7 +43,13 @@
         "src/theme-controller.js",
         "src/main.js"
       ],
-      "css": ["styles/themes.css", "styles/rym-elements.css", "styles/header.css", "styles/search.css", "styles/listening.css", "styles/profile.css", "styles/body.css", "styles/musicmap.css", "styles/ratings-polish.css", "styles/release.css", "styles/release-navigation.css", "styles/release-tracklist.css", "styles/release-comments.css", "styles/review.css", "styles/release-catalog.css", "styles/release-polish.css", "styles/visual-collection.css", "styles/charts.css", "styles/home.css", "styles/feature.css", "styles/new-music.css", "styles/film-collection.css", "styles/music-collection.css", "styles/user-lists.css", "styles/list-page.css", "styles/messages.css", "styles/play-history.css", "styles/contributions.css"]
+      "css": ["styles/themes.css", "styles/rym-elements.css", "styles/header.css", "styles/search.css", "styles/listening.css", "styles/profile.css", "styles/body.css", "styles/musicmap.css", "styles/ratings-polish.css", "styles/release.css", "styles/release-navigation.css", "styles/release-tracklist.css", "styles/release-comments.css", "styles/review.css", "styles/release-catalog.css", "styles/release-polish.css", "styles/visual-collection.css", "styles/charts.css", "styles/home.css", "styles/feature.css", "styles/new-music.css", "styles/film-collection.css", "styles/music-collection.css", "styles/user-lists.css", "styles/list-page.css", "styles/lists-index.css", "styles/messages.css", "styles/play-history.css", "styles/contributions.css", "styles/genres.css", "styles/genre-page.css"]
+    },
+    {
+      "matches": ["*://*.rateyourmusic.com/go/search*", "*://*.rateyourmusic.com/go/artist*"],
+      "css": ["styles/shortcut-frame.css"],
+      "all_frames": true,
+      "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [

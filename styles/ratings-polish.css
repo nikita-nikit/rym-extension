@@ -6142,8 +6142,7 @@ html.rym-ext-user-lists-page .rym-ext-catalog-bar {
 }
 
 html.rym-ext-catalog-page .rym-ext-catalog-bar .rym-ext-music-title-label,
-html.rym-ext-user-lists-page .rym-ext-catalog-bar .rym-ext-music-title-label,
-html.rym-ext-genres-page .rym-ext-genres-heading .rym-ext-music-title-label {
+html.rym-ext-user-lists-page .rym-ext-catalog-bar .rym-ext-music-title-label {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif !important;
     font-size: 11px !important;
     font-weight: 600 !important;
@@ -6163,7 +6162,6 @@ html.rym-ext-user-lists-page .rym-ext-catalog-actions {
 
 html.rym-ext-catalog-page body #content .rym-ext-catalog-actions a.btn,
 html.rym-ext-user-lists-page body #content .rym-ext-catalog-actions a.btn,
-html.rym-ext-genres-page a.btn.shortcut_link_btn,
 html.rym-ext-list-page .rym-ext-gold-btn {
     display: inline-flex !important;
     align-items: center !important;
@@ -6194,7 +6192,6 @@ html.rym-ext-list-page .rym-ext-gold-btn {
 
 html.rym-ext-catalog-page body #content .rym-ext-catalog-actions a.btn:hover,
 html.rym-ext-user-lists-page body #content .rym-ext-catalog-actions a.btn:hover,
-html.rym-ext-genres-page a.btn.shortcut_link_btn:hover,
 html.rym-ext-list-page .rym-ext-gold-btn:hover {
     background: color-mix(in srgb, var(--rym-primary) 8%, transparent) !important;
     color: color-mix(in srgb, var(--rym-primary) 100%, transparent) !important;
@@ -6203,7 +6200,6 @@ html.rym-ext-list-page .rym-ext-gold-btn:hover {
 
 html.rym-ext-catalog-page body #content .rym-ext-catalog-actions a.btn:focus-visible,
 html.rym-ext-user-lists-page body #content .rym-ext-catalog-actions a.btn:focus-visible,
-html.rym-ext-genres-page a.btn.shortcut_link_btn:focus-visible,
 html.rym-ext-list-page .rym-ext-gold-btn:focus-visible {
     outline: 1px solid color-mix(in srgb, var(--rym-primary) 70%, transparent) !important;
     outline-offset: 2px !important;
@@ -6516,34 +6512,6 @@ html.rym-ext-catalog-page body #content .rym-ext-catalog-table a.btn.btn_small:h
     background: transparent !important;
     border-color: rgba(255, 255, 255, 0.4) !important;
     color: rgba(255, 255, 255, 0.88) !important;
-    transform: none !important;
-}
-
-html.rym-ext-genres-page .rym-ext-genres-heading {
-    margin: 18px 0 12px !important;
-    padding: 0 !important;
-    border: none !important;
-    background: transparent !important;
-}
-
-html.rym-ext-genres-page .page_genre_index_hierarchy_item_expand {
-    display: block !important;
-    background: transparent !important;
-    background-image: none !important;
-    border: 1px solid color-mix(in srgb, var(--rym-primary) 28%, transparent) !important;
-    border-radius: 3px !important;
-    box-shadow: none !important;
-    color: color-mix(in srgb, var(--rym-primary) 80%, transparent) !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
-    text-align: center !important;
-    text-decoration: none !important;
-    transform: none !important;
-}
-
-html.rym-ext-genres-page .page_genre_index_hierarchy_item_expand:hover {
-    background: color-mix(in srgb, var(--rym-primary) 8%, transparent) !important;
-    color: color-mix(in srgb, var(--rym-primary) 100%, transparent) !important;
     transform: none !important;
 }
 

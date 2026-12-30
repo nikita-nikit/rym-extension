@@ -145,6 +145,7 @@
     border-radius: 12px 12px 12px 12px !important;
     box-shadow: 0 4px 12px var(--rym-shadow) !important;
     border: 1px solid var(--rym-border) !important;
+    border-bottom: none !important;
     font-size: 14px !important;
     color: var(--rym-text-primary) !important;
     width: 100% !important;
@@ -183,6 +184,7 @@
     color: var(--rym-text-primary) !important;
     position: relative !important;
     overflow: hidden !important;
+    border-bottom: none !important;
   }
   
   /* Hover state for selector items */
@@ -284,7 +286,7 @@
   .ui_search_results > div, 
   .ui_search_results > a {
     padding: 12px 16px !important;
-    border-bottom: 1px solid var(--rym-border-light) !important;
+    border-bottom: none !important;
     transition: all 0.2s ease !important;
     display: flex !important;
     align-items: center !important;
@@ -434,7 +436,7 @@
     font-style: normal !important;
     padding: 10px !important;
     text-shadow: 0 1px 1px var(--rym-shadow) !important;
-    border-bottom: 1px solid var(--rym-border-light) !important;
+    border-bottom: none !important;
   }
   
   /* Styling for the options */
@@ -534,3 +536,195 @@
     background: transparent !important;
     border: none !important;
   }
+
+/* Glass finish for the header search. */
+
+#ui_search_frame_main_search {
+    --sg-ink: var(--rym-text-primary, #fff);
+    --sg-tint: color-mix(in srgb, var(--rym-bg-primary, #0a0a0f) 52%, transparent);
+    --sg-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.07) 100%);
+    --sg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), inset 1px 0 0 rgba(255, 255, 255, 0.06), inset 0 0 22px rgba(255, 255, 255, 0.06);
+    --sg-drop: 0 18px 44px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.16);
+    --sg-blur: blur(28px) saturate(180%);
+    --sg-chip: color-mix(in srgb, var(--sg-ink) 10%, transparent);
+    --sg-chip-hover: color-mix(in srgb, var(--sg-ink) 7%, transparent);
+    --sg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+body:not(.theme_night, .theme_loveless, .rym-ext-release-palette) #ui_search_frame_main_search {
+    --sg-tint: rgba(255, 255, 255, 0.58);
+    --sg-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+    --sg-drop: 0 18px 44px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+html.modal_search_active #overlay_invisible {
+    background: rgba(0, 0, 0, 0.28) !important;
+}
+
+#page_header .header_search {
+    overflow: visible !important;
+}
+
+#ui_search_frame_main_search #ui_search_main_search,
+#ui_search_frame_main_search #ui_search_main_search:hover,
+#ui_search_frame_main_search #ui_search_main_search:focus-within {
+    background: var(--sg-sheen), color-mix(in srgb, var(--rym-header-text, #fff) 8%, transparent) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: var(--sg-rim), 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    backdrop-filter: var(--sg-blur) !important;
+    -webkit-backdrop-filter: var(--sg-blur) !important;
+}
+
+#ui_search_frame_main_search #ui_search_main_search:focus-within {
+    background: var(--sg-sheen), color-mix(in srgb, var(--rym-header-text, #fff) 14%, transparent) !important;
+}
+
+#ui_search_frame_main_search #ui_search_main_search:focus-within::after {
+    content: none !important;
+}
+
+#ui_search_frame_main_search #ui_search_input_main_search,
+#ui_search_frame_main_search #ui_search_input_main_search:focus {
+    font-family: var(--sg-font) !important;
+    font-size: 13.5px !important;
+    font-weight: 350 !important;
+    letter-spacing: 0.1px !important;
+    box-shadow: none !important;
+    margin-left: 0 !important;
+    padding-left: 22px !important;
+}
+
+#ui_search_frame_main_search #ui_search_input_main_search::placeholder {
+    font-weight: 300 !important;
+}
+
+#ui_search_frame_main_search #ui_search_icon_main_search,
+#ui_search_frame_main_search #ui_clear_icon_main_search {
+    font-size: 13px !important;
+    filter: none !important;
+}
+
+#ui_search_frame_main_search #ui_search_icon_main_search {
+    left: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#ui_search_frame_main_search .ui_search_rest {
+    margin-top: 8px !important;
+    overflow: hidden !important;
+    background: var(--sg-sheen), var(--sg-tint) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: var(--sg-rim), var(--sg-drop) !important;
+    backdrop-filter: var(--sg-blur) !important;
+    -webkit-backdrop-filter: var(--sg-blur) !important;
+}
+
+#ui_search_frame_main_search .ui_search_type,
+#ui_search_frame_main_search .ui_search_results_frame {
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+}
+
+#ui_search_frame_main_search .ui_search_type {
+    padding: 12px 14px 10px !important;
+    font-family: var(--sg-font) !important;
+    font-size: 13px !important;
+}
+
+#ui_search_frame_main_search .ui_search_object_label {
+    font-family: var(--sg-font) !important;
+    font-size: 12px !important;
+    font-weight: 350 !important;
+    letter-spacing: 0.1px !important;
+    text-shadow: none !important;
+    color: var(--rym-text-muted, var(--sg-ink)) !important;
+}
+
+#ui_search_frame_main_search .ui_search_scope_selector_item,
+#ui_search_frame_main_search .ui_search_scope_selector_item:hover {
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    border: none !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-family: var(--sg-font) !important;
+    font-size: 13px !important;
+    font-weight: 350 !important;
+    line-height: 1.3 !important;
+    text-shadow: none !important;
+}
+
+#ui_search_frame_main_search .ui_search_scope_selector_item:hover {
+    background: var(--sg-chip-hover) !important;
+}
+
+#ui_search_frame_main_search .ui_search_scope_selector_item.selected {
+    background: var(--sg-chip) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    font-weight: 450 !important;
+}
+
+#ui_search_frame_main_search .ui_search_object_select,
+#ui_search_frame_main_search .ui_search_object_select:is(:hover, :focus, :active) {
+    padding: 5px 28px 5px 11px !important;
+    background-color: var(--sg-chip) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    transform: none !important;
+    font-family: var(--sg-font) !important;
+    font-size: 13px !important;
+    font-weight: 350 !important;
+    letter-spacing: 0.1px !important;
+}
+
+body:not(.theme_night, .theme_loveless, .rym-ext-release-palette) #ui_search_frame_main_search .ui_search_object_select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='rgba(0,0,0,0.5)' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>") !important;
+}
+
+#ui_search_frame_main_search .ui_search_object_select:focus-visible {
+    outline: 1px solid var(--rym-primary) !important;
+    outline-offset: 1px !important;
+}
+
+#ui_search_frame_main_search .ui_search_results_frame {
+    padding: 4px 8px 8px !important;
+    scrollbar-color: color-mix(in srgb, var(--sg-ink) 22%, transparent) transparent !important;
+}
+
+#ui_search_frame_main_search button.ui_search_autocomplete_result,
+#ui_search_frame_main_search button.ui_search_autocomplete_result:is(:hover, :focus, :active) {
+    padding: 7px 10px !important;
+    border: none !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transform: none !important;
+    font-family: var(--sg-font) !important;
+    font-size: 14.5px !important;
+    font-weight: 350 !important;
+    line-height: 1.35 !important;
+    color: var(--sg-ink) !important;
+}
+
+#ui_search_frame_main_search button.ui_search_autocomplete_result:is(:hover, :focus, :active) {
+    background: var(--sg-chip) !important;
+}
+
+@media only screen and (max-width: 48.1em) {
+    #ui_search_frame_main_search.active .ui_search_rest {
+        background: transparent !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+}
